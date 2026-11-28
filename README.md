@@ -31,6 +31,7 @@ JC8012P4A1C_I_W_Y_CAN/
 │   └── can_power_2b/     # CAN board with J4 for the keypad LEDs (variant 2b)
 ├── mechanics/            # 3D printed frame designs (FreeCAD scripts, STL & STEP files)
 ├── assembly/             # Assembly drawings (A3 PDF), 3D render models & assembly scripts
+├── concepts/             # Ideas for future revisions (not designed yet)
 ├── assembly_bom.csv      # Complete mechanical parts, fasteners & cables BOM
 ├── mouser_order.csv      # Ordering list for non-Würth components
 └── README.md
@@ -48,7 +49,8 @@ JC8012P4A1C_I_W_Y_CAN/
 | Assembly Drawing | [assembly/JC8012P4A1C_assembly_variant1.pdf](assembly/JC8012P4A1C_assembly_variant1.pdf) | [assembly/JC8012P4A1C_assembly_variant2_keypad.pdf](assembly/JC8012P4A1C_assembly_variant2_keypad.pdf) | as variant 2, plus the 3 wire LED cable |
 
 Details on mechanics: [mechanics/README.md](mechanics/README.md).  
-Details on assembly: [assembly/README.md](assembly/README.md).
+Details on assembly: [assembly/README.md](assembly/README.md).  
+Concept for a future revision (keypad on FPC3, CAN board on FPC4): [concepts/connector_swap.md](concepts/connector_swap.md).
 
 ## Bills of Materials (BOM)
 
