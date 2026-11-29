@@ -161,6 +161,44 @@ with the cable slot. The FFC runs straight from the slot into J1.
 - The CAN FFC loop must not touch the orange flex just above FPC4. The TF card
   slot between the two FFCs must stay reachable.
 
+## USB to the outside (camera, updates)
+
+Proposal of the session that measured the camera PoCs (2026-11-15, repo
+JC8012P4A1C_I_W_Y_Compositor_PoC), agreed with Franz:
+
+| Socket outside | Source on the display board | Use |
+|---|---|---|
+| USB-C "Service/Update" | UART USB-C (CH340) | flashing and log, auto-reset via DTR/RTS |
+| USB-A "Camera HS" | USB 2.0 HS OTG (own HS PHY) | 2 HS webcams over a HS hub measured, 640x480 MJPEG 24-30 fps |
+| USB-A "Camera FS" | "Full Speed USB" (FS PHY 0, GPIO24/25), switched from USB-Serial-JTAG to host in firmware | FS cameras (they do not work behind the HS hub: no transaction translator in the esp-usb host) |
+
+- Do not use FS PHY 1 (GPIO26/27): GPIO27 is the LCD reset.
+- USB-JTAG is gone then, updates run over the UART socket.
+- Service socket: CC1/CC2 5.1 kΩ to GND, ESD at D+/D-. Make the auto-reset
+  switchable in the field (jumper or solder bridge in RTS/EN), opening the
+  serial port can reset the P4.
+- VBUS of both USB-A: current limited load switch each (TPS2051/AP2552 class,
+  1-1.5 A), fault output to a spare GPIO (FPC4 has GPIO31-33 left), fed from the
+  5 V regulator of the CAN board, **not** from `USB5V_IN` of the display board.
+  Webcam about 150-300 mA, hub with 2 cameras up to about 700 mA.
+- **Back feeding:** according to the display schematic all USB-C sockets sit on
+  `USB5V_IN`. With 5 V from the regulator and a PC on the service socket, both
+  feed each other: decouple VBUS of the service socket (diode / ideal diode),
+  or use it only for the CH340. To be checked whether this already applies to
+  today's board (5 V into CN2).
+- HS layout: 90 Ω differential, short, no stubs, low capacitance ESD.
+- Vehicle: USB-A with locking / strain relief. Safety relevant cameras (reversing)
+  wired; USB camera latency measured 70-100 ms.
+
+Mechanics (this session): only about 8 mm above the CAN board and the board sits
+in the middle of the display, far from any wall. USB sockets on the board would
+not be reachable. Plan: the HS, FS and UART signals leave the display board only
+at its USB-C sockets (to be confirmed), so short internal USB-C cables with
+angled plugs go from there to the carrier board (load switches, ESD, VBUS
+decoupling), and from there to **panel sockets with locking in the back plate**
+(FR4 1.6 mm, suits panel sockets) or the frame. Part numbers: Franz chooses
+(Würth).
+
 ## Open points
 
 1. **Voltage of GPIO28–33**: confirm 3.3 V in the schematic of the display board.
