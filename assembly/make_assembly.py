@@ -125,11 +125,11 @@ try:
         n = nut_step.copy(); n.translate(V(x, WALL_IN + 0.4 + 3.36, DSUB_Z)); nts.append(n)
     jack = Part.makeCompound(jps)
     dnuts = Part.makeCompound(nts)
-    # speaker XHXDZ-2828 on the inside of the back plate (LS1 at PCB 237 / 70), lugs with 4 holes
-    sx, sy = fx(237.0), fy(70.0)
+    # speaker XHXDZ-2828 on the inside of the back plate (LS1 at PCB 234.5 / 70), lugs with 4 holes
+    sx, sy = fx(234.5), fy(70.0)
     spk = box(sx - 13.75, sx + 13.75, sy - 13.75, sy + 13.75, 0, 1.5)
     spk = spk.fuse(Part.makeCylinder(12.0, 11.5, V(sx, sy, 1.5)))
-    spk_holes = [(fx(a), fy(b)) for a, b in ((225.5, 58.5), (248.5, 58.5), (225.5, 81.5), (248.5, 81.5))]
+    spk_holes = [(fx(a), fy(b)) for a, b in ((223.0, 58.5), (246.0, 58.5), (223.0, 81.5), (246.0, 81.5))]
     for hx, hy in spk_holes:
         spk = spk.cut(Part.makeCylinder(1.35, 2, V(hx, hy, -0.2)))
 
@@ -281,7 +281,7 @@ try:
             a = {"A": V(60, -40, 2.49), "B": V(0, 20, CAN_POS[2] - 1.6 - 7.0),
                  "C": V(-45, -79.0, 14), "3": V(-7, -70, 3.5), "7": V(-19.5, -79.35, 11.4),
                  "20": V(-19.5, -66.5, 11.5),
-                 "9": V(-106.4, -64.35, 11.0), "D": V(-100, -50, -1.6), "13": V(fx(237), fy(70) - 12, 6),
+                 "9": V(-106.4, -64.35, 11.0), "D": V(-100, -50, -1.6), "13": V(fx(234.5), fy(70) - 12, 6),
                  "14": V(spk_holes[2][0], spk_holes[2][1], -3.3), "15": V(spk_holes[0][0], spk_holes[0][1], 3.5),
                  "8": V(fx(34.3), fy(173.6), -3.8), "10": V(fx(100), fy(150), -4.2),
                  "1": V(CAN_POS[0] - 104, CAN_POS[1] - 150, CAN_POS[2] - 4.1 - 1.3)}

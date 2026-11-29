@@ -149,6 +149,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -160,6 +161,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -369,6 +371,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -380,6 +383,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1033,6 +1037,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1044,6 +1049,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -1638,7 +1644,7 @@
 	(footprint "Backplate:Speaker_XHXDZ-2828_Mount"
 		(layer "F.Cu")
 		(uuid "ac138517-c8a3-4d28-8ee7-e199efd3bead")
-		(at 237 70)
+		(at 234.5 70)
 		(descr "Mounting holes and sound holes for speaker XHXDZ-2828 (27.5 x 27.5 x 13 mm, 4 mounting holes 3.0 mm on 23 x 23 mm), speaker on the F side, M2.5 screws from the B side")
 		(tags "speaker")
 		(property "Reference" "LS1"
@@ -2045,6 +2051,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -2056,6 +2063,7 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
