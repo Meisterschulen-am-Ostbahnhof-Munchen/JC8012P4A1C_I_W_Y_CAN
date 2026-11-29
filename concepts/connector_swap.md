@@ -173,6 +173,13 @@ length differs.
 - Fewer different parts: the 3 pin header 653103131822 and housing 653003113322 drop out.
 - Pins 2/3 stay free on purpose: plugged into CN2 of the display by mistake, the
   cable still only carries 5 V/GND (CN2 pins 2/3 are UART0, they must not get 5 V or GND).
+- Path (Franz): through the **same groove** as the keypad FFC, the socket on the
+  keypad next to J1. Groove at the chamber end about PCB y = 56 .. 68.8 (12.8 mm
+  at z = 1), FFC 8 mm centred on J1 (y = 58.5 .. 66.5): the two wires lie beside
+  the FFC (about 2.3 mm free on each side) or on it (FFC 0.3 + wire about 1 mm
+  < 1.5 mm groove depth). Wire diameter of the pre-crimped WR-WTB wires to be checked.
+- Socket on the keypad beside J1 (beyond y = 69.7, e.g. y ≈ 75), opening to the
+  display side like J1, so both cables come straight out of the groove.
 - Current: check the contact rating of WR-WTB 1.25 mm in the datasheet; all 18
   LEDs at full white can exceed 1 A, the firmware limits the brightness anyway.
 
@@ -249,7 +256,7 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 1. ~~Voltage of GPIO28–33~~: 3.3 V (VDD_IO_4), confirmed from the schematic.
 2. ~~Position of FPC4~~: measured, J2 centre at x = 151.5 (see above).
 3. ~~Keypad FFC path~~: groove in the back face, checked in the frame model (see above).
-4. Path of the 2 wire 5 V cable (connectors fixed, see "5 V for the keypad").
+4. ~~Path of the 2 wire 5 V cable~~: through the same groove as the FFC (see "5 V for the keypad").
 5. Firmware: new pins for CAN, keypad and RMT, SD card at 3.3 V.
 6. USB cables: pockets in the frame and their position (top wall near the USB
    ports or bottom wall next to the D-Sub) when the cables are there (measure first).
