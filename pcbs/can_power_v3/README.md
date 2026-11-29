@@ -193,6 +193,8 @@ SMD pads (1.5 mm), labelled with the net name on the silkscreen:
   around J2, J4 and the moved buck converter).
 - Pours connect solid to SMD pads and to the spacer pads H1–H4 (reflow
   soldering, a hand soldering iron will not heat them).
+- Exception: the GND pads of J2 (pins 1, 2 and the two holding tabs) have
+  thermal reliefs, so the fine FPC contacts can be reworked with a soldering iron.
 - Net classes: Power 0.8 mm (12 V path and +5V), CAN 0.3 mm, Default 0.25 mm.
 
 ## Manufacturing
