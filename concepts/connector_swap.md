@@ -116,13 +116,16 @@ Consequences:
 - **J2 flush with the board edge** facing the display connectors (today it sits
   about 20 mm inside, at y = 125). The loop gets shorter, so the next shorter
   standard FFC fits instead of the 50 mm 687714050002.
-- **J2 in line with FPC4**: today J2 (x = 112.75) is about 4 mm off FPC3; FPC4 is
-  45 mm further towards J3. From the photo of the test assembly the new J2
-  centre is at about x = 152 .. 154 (CAN board coordinates), to be measured
-  (distance FPC4 centre ↔ right edge of the CAN board).
-- There the buck converter U2 (x about 141 .. 151) and the upper right spacer
-  (x about 160) are in the way today: U2 moves, J2 may sit 1-2 mm left of the
-  ideal line (the FFC is 8 mm wide and takes a small offset in the loop).
+- **J2 in line with FPC4**: measured with a folding rule along the display edge,
+  FPC4 centre is **8.6 mm left of the upper right spacer H2** (x = 162), i.e.
+  **x = 153.4** in CAN board coordinates (check: FPC3 = 153.4 - 45 = 108.4, today
+  J2 at 112.75 sits about 4 mm beside it, as seen in the photo).
+- J2 (courtyard 14.4 mm wide) centred at 153.4 would touch the H2 land
+  (x 159.07 .. 164.93). **J2 centre at x = 151.5** (1.9 mm left of the ideal
+  line, the 8 mm FFC takes it in the loop), opening to the top edge (y = 100),
+  flush with the edge.
+- U2 (buck converter, today x 141.7 .. 152.4, y 103.3 .. 117.6) is in the way
+  and moves.
 
 ## J1 on the keypad: under the cable slot, no 90° fold
 
