@@ -9,7 +9,7 @@ Today the CAN board hangs on FPC3 "EXTEND1" and the keypad on FPC4 "EXTEND2"
 (long FFC, about 250 mm). In the new layout the two are swapped:
 
 - **Keypad → FPC3 "EXTEND1"**: key matrix **and** LED data on one FFC.
-- **CAN board → FPC4 "EXTEND2"**: CAN only, 4 GPIOs spare.
+- **CAN board → FPC4 "EXTEND2"**: CAN only, 3 GPIOs spare (GPIO31-33; GPIO34 stays unused, strapping pin).
 - The CAN board still supplies the 5 V for the keypad LEDs, but the cable is
   only **2 wires** (+5 V, GND). The LED data no longer runs through the CAN board.
 
@@ -53,7 +53,11 @@ Voltage domains:
   keys do not react, but nothing is overdriven. The other way round (3.3 V
   outputs on 1.8 V inputs) is not allowed. IN3 (GPIO48) is in the same domain
   as the outputs.
-- Firmware rule: **SD card stays at 3.3 V** (no UHS-I). This is the ESP-IDF default.
+- Firmware rule: **VO4 must be switched on at 3.3 V before the matrix is
+  scanned.** ESP_LDO_VO4 (VDDPST_5, GPIO39-48) is off after reset and is only
+  enabled by software (LDO channel 4, e.g. `esp_ldo_acquire_channel()` with 3300
+  mV), also when the SD card is not used. Keep it at 3.3 V: SD card without
+  UHS-I (1.8 V switching).
 - **LED data on GPIO2** (fixed 3.3 V): the 74AHCT1G125 needs V_IH ≥ 2.0 V, so
   GPIO48 would fail at 1.8 V. R1 100k pull-down at the input as on `keypad_2b`.
 - 5 V for the LEDs: 2 pin cable from the CAN board. VDDA is not meant for the
