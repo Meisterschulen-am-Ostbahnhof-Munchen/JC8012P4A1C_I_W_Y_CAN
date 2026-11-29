@@ -30,7 +30,8 @@ Voltage domains:
 - GPIO2–5: VDDPST_1, fixed 3.3 V.
 - GPIO45–48: VDDPST_5 from `ESP_LDO_VO4`, the same supply as the SD card. The
   firmware **can switch it to 1.8 V** (SD UHS-I).
-- GPIO28–34: **to be checked** in the schematic of the display board (must be 3.3 V for the CAN transceiver).
+- GPIO28–34: VDD_IO_4 ("VDDPST_4", pin 62) on ESP_3V3, **fixed 3.3 V** (display schematic and
+  ESP32-P4 datasheet: GPIO24–38 on VDD_IO_4). GPIO32–34 have IE set after reset.
 - GPIO34 is a strapping pin (JTAG source, only with eFuse). Leave it unused.
 
 ## Keypad on FPC3
@@ -181,11 +182,23 @@ JC8012P4A1C_I_W_Y_Compositor_PoC), agreed with Franz:
   1-1.5 A), fault output to a spare GPIO (FPC4 has GPIO31-33 left), fed from the
   5 V regulator of the CAN board, **not** from `USB5V_IN` of the display board.
   Webcam about 150-300 mA, hub with 2 cameras up to about 700 mA.
-- **Back feeding:** according to the display schematic all USB-C sockets sit on
-  `USB5V_IN`. With 5 V from the regulator and a PC on the service socket, both
-  feed each other: decouple VBUS of the service socket (diode / ideal diode),
-  or use it only for the CH340. To be checked whether this already applies to
-  today's board (5 V into CN2).
+- **Back feeding:** all VBUS pins of the three USB-C sockets of the display
+  board sit directly on `USB5V_IN`, without switch or current limit (CC 5.1 kΩ,
+  wired as sink). CN2 pin 1 (VIN) reaches `USB5V_IN` through Q1 AO3401 (P-FET,
+  gate to GND, conducts both ways) and TVS D8. **This already applies to today's
+  board:** the 5 V regulator of the CAN board (J3 → CN2) and a PC on a USB-C
+  socket are in parallel. (Read from the schematic; check with a multimeter:
+  only a PC on USB-C, 5 V on CN2 pin 1?)
+- **Internal cables without VBUS:** the internal cables from the board sockets
+  carry only D+/D- and GND. The outer camera sockets get VBUS only from the load
+  switches on the carrier board (a short at a camera no longer reaches
+  `USB5V_IN`). The service socket gets no VBUS at all: the CH340 runs from
+  VCC3V3 of the board. CC1/CC2 5.1 kΩ to GND at the outer USB-C anyway, plus ESD
+  at D+/D- (the board has none at the CH340 socket; HS and FS have D9-D12).
+  The display board is then powered only through CN2.
+- CN2 also carries UART0 (pin 2 TX0 via R56, pin 3 RX0 via R57, R58 47k to GND),
+  the same UART0 as the CH340, whose TXD drives UART0_RXD all the time. Leave
+  J3 pins 2/3 open (as today).
 - HS layout: 90 Ω differential, short, no stubs, low capacitance ESD.
 - Vehicle: USB-A with locking / strain relief. Safety relevant cameras (reversing)
   wired; USB camera latency measured 70-100 ms.
@@ -193,7 +206,9 @@ JC8012P4A1C_I_W_Y_Compositor_PoC), agreed with Franz:
 Mechanics (this session): only about 8 mm above the CAN board and the board sits
 in the middle of the display, far from any wall. USB sockets on the board would
 not be reachable. Plan: the HS, FS and UART signals leave the display board only
-at its USB-C sockets (to be confirmed), so short internal USB-C cables with
+at its USB-C sockets (confirmed from the schematic: USB1 "USB-TTL" CH340, USB2
+"Full Speed" GPIO24/25, USB3 "High speed"), so short internal USB-C cables
+(≤ 15-20 cm for HS, 90 Ω pair without stubs, ESD < 1 pF) with
 angled plugs go from there to the carrier board (load switches, ESD, VBUS
 decoupling), and from there to **panel sockets with locking in the back plate**
 (FR4 1.6 mm, suits panel sockets) or the frame. Part numbers: Franz chooses
@@ -201,7 +216,7 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 
 ## Open points
 
-1. **Voltage of GPIO28–33**: confirm 3.3 V in the schematic of the display board.
+1. ~~Voltage of GPIO28–33~~: 3.3 V (VDD_IO_4), confirmed from the schematic.
 2. **Measure on the display board**: distance FPC4 ↔ upper left standoff of the
    CAN board and the free space between FPC4 and the orange flex above it (for
    the position of the new J2 and the FFC loop).
