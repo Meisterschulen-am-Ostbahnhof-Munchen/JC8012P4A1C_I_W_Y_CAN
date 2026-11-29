@@ -118,8 +118,8 @@ chosen on the real part.
 Same part and pinout as J3, cable with housing 653004113322 on both ends, only
 positions 1 and 4 fitted. Pins 2/3 stay free on purpose: plugged into CN2 of
 the display by mistake, the cable still only carries 5 V / GND (CN2 pins 2/3
-are UART0). J4 sits at the top edge (centre x = 121), so the 2 wire cable runs
-together with the keypad FFC from FPC3 to the cable groove of the frame.
+are UART0). J4 sits at the left edge (centre y = 113.5, opening to the edge,
+mirror image of J3), on the side of the keypad chamber.
 
 ### Back feeding over USB
 
@@ -181,7 +181,7 @@ SMD pads (1.5 mm), labelled with the net name on the silkscreen:
 | In4.Cu | GND plane, signals J2 ↔ U1 (CAN_RXD, CAN_TXD, CAN_NEN, +3V3) |
 | B.Cu | GND plane |
 
-- Vias 0.5 mm (two in the GND pad of J1: 0.6 mm, J4: 0.8 / 0.4 mm) / 0.3 mm drill (a 0.2 mm drill costs extra at JLCPCB). Many vias are placed in SMD pads (GND and
+- Vias 0.5 mm (two in the GND pad of J1: 0.6 mm, J4: 0.6 / 0.3 mm) / 0.3 mm drill (a 0.2 mm drill costs extra at JLCPCB). Many vias are placed in SMD pads (GND and
   +5V pads, 77 thermal vias under the exposed pad of U2), so the vias
   **must be epoxy filled and capped** (via-in-pad). Without this, solder
   is drawn into the holes during reflow.
