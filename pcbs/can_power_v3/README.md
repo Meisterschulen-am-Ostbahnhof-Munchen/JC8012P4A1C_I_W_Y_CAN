@@ -153,8 +153,12 @@ TBC_GND return for its terminator, fit R8 with a 0 Ω resistor (0603).
   DMP6050SSD (same SO-8 pinout S1 G1 S2 G2 D2 D2 D1 D1), which is used as
   the schematic symbol.
 - Buck converter Würth MagI³C 171030601: 5 V / 3 A for the transceiver, the display board and the keypad LEDs.
-  Compared with Rev B the converter with its capacitors, L2 and the feedback
-  network sits 3 mm lower (room for J2 at the top edge).
+  Compared with Rev B the whole buck block (U2, C4, C5, C8, C9, C11, C12, C13,
+  L2, R5-R7, R9, R10, C6, C7, TP5) sits 11.76 mm further left and 3 mm lower,
+  U2 at (135.24 / 111.5): about 3.6 mm free between the courtyards of U2 and J2
+  (left), so a soldering iron reaches the pins and tabs of J2. The block stops
+  1 mm right of J4. C10 (220 µF output) stands next to C11 in the row C5/C11,
+  + pad at the bottom like C11, at (151.08 / 119.22).
 
 ## Test points
 
@@ -166,7 +170,7 @@ SMD pads (1.5 mm), labelled with the net name on the silkscreen:
 | TP2 | GND | next to J3 |
 | TP3 | CAN_H | between D1 and J1 |
 | TP4 | CAN_L | between D1 and J1 |
-| TP5 | VIN_PROT (12 V after fuse and reverse polarity protection) | below L2, left of R9 |
+| TP5 | VIN_PROT (12 V after fuse and reverse polarity protection) | below L2, above F1 (121.0 / 126.9) |
 
 ## PCB
 
