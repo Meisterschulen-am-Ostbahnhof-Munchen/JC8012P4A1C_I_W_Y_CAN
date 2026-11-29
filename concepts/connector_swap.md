@@ -147,20 +147,19 @@ with the cable slot. The FFC runs straight from the slot into J1.
   **Groove middle 41.85 mm from the outer edge = frame y 37.5**. The pocket
   starts 4.05 mm inside the outer edge, the PCB another 0.3 mm:
   **J1 centre at y = 62.5** in keypad coordinates (today y = 30, it moves 32.5 mm).
-- Front side there: key S8 (y = 66.16) and the gap to S7 (y = 43.6). J1 is on the back, only the routing
-  has to go around the key pads.
-- The ledge behind the PCB (3 mm along the edge) must be cut at the new J1
-  position as it is today at the top end; check in the frame model.
-- Keep J1 clear of the ledge behind the PCB (3 mm wide along the edge), so the
-  body starts at about x ≥ 130.
-- Variant 2b: J2, U1, R1, R2, C1 sit in this area today (y 50 .. 74) and have to
-  move. In this concept J2 is only the 2 pin 5 V socket anyway.
-- Note: `mechanics/frame_keypad.step` in the repo shows no cable slot in its
-  sections (keypad chamber closed from z 2 to 16.5), although the README
-  describes one (y 48 .. 69, z 3.5 .. 16). The printed frame has one. Check
-  which model was printed before the slot position is taken from CAD.
-- The CAN FFC loop must not touch the orange flex just above FPC4. The TF card
-  slot between the two FFCs must stay reachable.
+- Checked in the updated `mechanics/frame_keypad.step` (#12): groove in the back
+  face (z = 0 .. 1.5, under the back plate), at z = 1 from y = 31.2 to 44.0, middle
+  y = 37.6 (frame coordinates), running from the display cavity over the
+  partition into the keypad chamber. Matches the measurement.
+- FFC path: from FPC3 flat in the groove under the back plate, over the edge of
+  the chamber down (z 1.5 → 17.6) to the back of the keypad PCB, flat into J1.
+  Only bends over edges, no fold in the plane.
+- The PCB rests on the partition shoulder along the long edge (frame x 124 ..
+  126.9, up to z = 17.6); the chamber is free from frame x 126.9 = PCB x 128.7
+  (frame x = PCB x - 1.8). **J1 body from PCB x ≥ about 129.2** (opening at the
+  display side), about 6.3 mm deep. Plenty of height (about 16 mm behind the PCB).
+- Front side there: key S8 (y = 66.16) and the gap to S7 (y = 43.6). J1 is on
+  the back, only the routing has to go around the key pads.
 
 ## USB to the outside (camera, updates)
 
