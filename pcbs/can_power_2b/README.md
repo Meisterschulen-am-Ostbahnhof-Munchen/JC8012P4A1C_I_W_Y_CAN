@@ -44,13 +44,22 @@ adapter cable 481595 (D-Sub 9 male to In-Cab CPC-9 female).
 
 CAN_L (1/2) and CAN_H (4/7) are connected on the board to loop the bus through.
 
+**Pin numbering:** J1 is numbered like the IDC socket 61201023021: pin 1 and
+all odd pins are in the upper row (away from the PCB, pin tips away from the
+body of J1), the even pins in the lower row. Pin 1 is at the end towards J3
+(silkscreen line next to the pad), pin 10 at the end towards U1 ("cut"). The Würth datasheet of 610110249121 numbers
+the two rows the other way round (pin 1 in the lower row); with that numbering
+every position of the IDC socket meets the neighbour pin of the other row
+(1↔2, 3↔4, ...). The footprint therefore deviates from the datasheet on
+purpose (since Rev B).
+
 **Polarisation:** J1 has no shroud (an 8 mm high part is the maximum under
 the cover, a box header with IDC socket would be too high). To prevent the
-IDC socket from being plugged in turned by 180°, cut off pin 10 of J1 and
-close position 10 of the IDC socket with a coding plug. Pin 10 is marked
-"cut" on the silkscreen. Pins 9 and 10 are
-not used. Plugged in turned, the bus TBC_PWR and ECU_PWR (12 V) would end up
-on the board GND and CAN_L.
+IDC socket from being plugged in turned by 180°, cut off pin 10 of J1 (lower
+row, end towards U1, marked "cut" on the silkscreen) and close position 10
+of the IDC socket with a coding plug. Pins 9 and 10 are not used. Plugged in
+turned, ECU_PWR (12 V) would end up on CAN_L and the board GND would stay
+open.
 
 ## Mechanics
 
@@ -101,7 +110,8 @@ J4 sits at the bottom notch of the board, the opening points into the notch.
 GPIO2 is in the 3.3 V domain (VDDPST_1). GPIO45-48 on FPC3 were not used: they are
 supplied from ESP_LDO_VO4 like the SD card and can be switched to 1.8 V.
 The level shifter to 5 V is on the keypad. Six GND stitching vias under J4 / R11
-were removed, the board text was moved up and reads "Rev 2b".
+were removed, the board text was moved up and reads "Rev 2b". Boards with the
+corrected J1 (rows swapped, see above) read "Rev 2b-B".
 
 ## Termination
 
@@ -153,7 +163,7 @@ SMD pads (1.5 mm), labelled with the net name on the silkscreen:
 | In4.Cu | GND plane |
 | B.Cu | GND plane, one short signal (CAN_NEN) |
 
-- Vias 0.5 mm / 0.3 mm drill (a 0.2 mm drill costs extra at JLCPCB). Many vias are placed in SMD pads (GND and
+- Vias 0.5 mm (two in the GND pad of J1: 0.6 mm) / 0.3 mm drill (a 0.2 mm drill costs extra at JLCPCB). Many vias are placed in SMD pads (GND and
   +5V pads, 77 thermal vias under the exposed pad of U2), so the vias
   **must be epoxy filled and capped** (via-in-pad). Without this, solder
   is drawn into the holes during reflow.
