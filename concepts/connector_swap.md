@@ -161,6 +161,21 @@ with the cable slot. The FFC runs straight from the slot into J1.
 - Front side there: key S8 (y = 66.16) and the gap to S7 (y = 43.6). J1 is on
   the back, only the routing has to go around the key pads.
 
+## 5 V for the keypad (Franz)
+
+No third pin is needed any more (LED data on the FFC), so the keypad gets the
+**same 4 pin socket as the 5 V of the display**: Würth WR-WTB 653104131822 with
+the same pinout as J3 (1 = +5V, 2/3 not connected, 4 = GND), on the CAN board
+and on the keypad. Cable: housing 653004113322 on both ends, only positions 1
+and 4 fitted, same pre-crimped wires as the 5 V cable of the display, only the
+length differs.
+
+- Fewer different parts: the 3 pin header 653103131822 and housing 653003113322 drop out.
+- Pins 2/3 stay free on purpose: plugged into CN2 of the display by mistake, the
+  cable still only carries 5 V/GND (CN2 pins 2/3 are UART0, they must not get 5 V or GND).
+- Current: check the contact rating of WR-WTB 1.25 mm in the datasheet; all 18
+  LEDs at full white can exceed 1 A, the firmware limits the brightness anyway.
+
 ## USB to the outside (camera, updates)
 
 Proposal of the session that measured the camera PoCs (2026-11-15, repo
@@ -234,7 +249,7 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 1. ~~Voltage of GPIO28–33~~: 3.3 V (VDD_IO_4), confirmed from the schematic.
 2. ~~Position of FPC4~~: measured, J2 centre at x = 151.5 (see above).
 3. ~~Keypad FFC path~~: groove in the back face, checked in the frame model (see above).
-4. Path of the 2 wire 5 V cable.
+4. Path of the 2 wire 5 V cable (connectors fixed, see "5 V for the keypad").
 5. Firmware: new pins for CAN, keypad and RMT, SD card at 3.3 V.
 6. USB cables: pockets in the frame and their position (top wall near the USB
    ports or bottom wall next to the D-Sub) when the cables are there (measure first).
