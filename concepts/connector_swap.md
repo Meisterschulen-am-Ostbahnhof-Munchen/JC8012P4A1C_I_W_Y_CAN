@@ -93,13 +93,35 @@ The rest of the CAN board (D-Sub/J1 with the Rev B pinout, termination, TBC,
 12 V → 5 V buck converter, 5 V to CN2 of the display board) stays as it is.
 New: a 2 pin 5 V socket for the keypad (instead of J4 with LED data and R11).
 
+## Position of FPC3 and FPC4 (photo of the test assembly, 2026-11-29)
+
+Seen from the back, keypad chamber at the bottom:
+
+- Both connectors are on the **same edge** of the display board (the edge with
+  the TF card), both open towards that edge, same orientation.
+- From the USB side down: FPC with the orange flex, **FPC4 "EXTEND2"**, TF card,
+  **FPC3 "EXTEND1"**.
+- FPC4 is next to the upper left screw of the CAN board, FPC3 next to the lower
+  left screw (today J2 of the CAN board sits there, the FFC makes the 180° loop
+  over the board edge).
+- FPC3 is about 4 cm closer to the cable slot of the keypad chamber than FPC4
+  (estimated from the folding rule in the photo, perspective not corrected).
+
+Consequences:
+
+- **Keypad FFC about 4 cm shorter.**
+- New CAN board: J2 moves from the lower left to the **upper left** corner,
+  next to FPC4. Same orientation as today, so the same short 180° loop and the
+  same FFC type B (pin 1 to pin 1).
+- The CAN FFC loop must not touch the orange flex just above FPC4. The TF card
+  slot between the two FFCs must stay reachable.
+
 ## Open points
 
 1. **Voltage of GPIO28–33**: confirm 3.3 V in the schematic of the display board.
-2. **Position and orientation of FPC3 and FPC4** on the display board (photo or
-   measurement): decides where the new CAN board can sit, its FFC length and
-   the FFC type (contacts on the same or opposite sides), and the FFC length of
-   the keypad.
+2. **Measure on the display board**: distance FPC4 ↔ upper left standoff of the
+   CAN board and the free space between FPC4 and the orange flex above it (for
+   the position of the new J2 and the FFC loop).
 3. Path of the keypad FFC from FPC3 into the keypad chamber (cable slot of the
    frame, `mechanics/`).
 4. Path of the 2 wire 5 V cable.
