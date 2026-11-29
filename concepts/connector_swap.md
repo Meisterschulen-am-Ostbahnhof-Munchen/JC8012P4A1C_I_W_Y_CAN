@@ -134,10 +134,12 @@ New: J1 on the back, **turned by 90°, opening towards the long edge next to the
 display** (x = 126 in the PCB coordinates of `pcbs/keypad`), directly in line
 with the cable slot. The FFC runs straight from the slot into J1.
 
-- Position along the keypad: in line with the cable slot. From the photo of the
-  test assembly roughly y = 52 .. 68, so J1 moves about 30 to 40 mm away from
-  the top end. Measure on the printed frame: distance from the top end of the
-  pocket to the middle of the slot.
+- Position along the keypad: in line with the cable slot. On the printed frame
+  the slot is an open groove in the partition (open to the back, the FFC is
+  laid in from behind). Photos: slot middle about 38 mm from the top end of the
+  pocket (J1 end), so J1 moves about 40 mm and its centre ends up at about
+  y = 63 in keypad coordinates. To be confirmed with a ruler (distance top end
+  of the pocket ↔ slot middle, slot width).
 - Keep J1 clear of the ledge behind the PCB (3 mm wide along the edge), so the
   body starts at about x ≥ 130.
 - Variant 2b: J2, U1, R1, R2, C1 sit in this area today (y 50 .. 74) and have to
