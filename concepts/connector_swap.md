@@ -232,11 +232,8 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 ## Open points
 
 1. ~~Voltage of GPIO28–33~~: 3.3 V (VDD_IO_4), confirmed from the schematic.
-2. **Measure on the display board**: distance FPC4 ↔ upper left standoff of the
-   CAN board and the free space between FPC4 and the orange flex above it (for
-   the position of the new J2 and the FFC loop).
-3. Path of the keypad FFC from FPC3 into the keypad chamber (cable slot of the
-   frame, `mechanics/`).
+2. ~~Position of FPC4~~: measured, J2 centre at x = 151.5 (see above).
+3. ~~Keypad FFC path~~: groove in the back face, checked in the frame model (see above).
 4. Path of the 2 wire 5 V cable.
 5. Firmware: new pins for CAN, keypad and RMT, SD card at 3.3 V.
 6. USB cables: pockets in the frame and their position (top wall near the USB
