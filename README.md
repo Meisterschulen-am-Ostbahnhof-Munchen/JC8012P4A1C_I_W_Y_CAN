@@ -29,7 +29,8 @@ JC8012P4A1C_I_W_Y_CAN/
 │   ├── keypad/           # 12-key tactile keypad PCB (variant 2)
 │   ├── keypad_2b/        # keypad with dimmable WL-ICLED backlight (variant 2b)
 │   ├── keypad_v3/        # backlit keypad on FPC3, matrix + LED data on one FFC (v3)
-│   └── can_power_2b/     # CAN board with J4 for the keypad LEDs (variant 2b)
+│   ├── can_power_2b/     # CAN board with J4 for the keypad LEDs (variant 2b)
+│   └── can_power_v3/     # CAN board v3: J2 to FPC4, J4 = 5 V for keypad_v3
 ├── mechanics/            # 3D printed frame designs (FreeCAD scripts, STL & STEP files)
 ├── assembly/             # Assembly drawings (A3 PDF), 3D render models & assembly scripts
 ├── concepts/             # Ideas for future revisions (not designed yet)
@@ -49,7 +50,7 @@ JC8012P4A1C_I_W_Y_CAN/
 | Keypad | — | [`pcbs/keypad/`](pcbs/keypad/README.md) (12 tactile keys F1–F12) | [`pcbs/keypad_2b/`](pcbs/keypad_2b/README.md) (WL-ICLED windows + background, dimmable) |
 | Assembly Drawing | [assembly/JC8012P4A1C_assembly_variant1.pdf](assembly/JC8012P4A1C_assembly_variant1.pdf) | [assembly/JC8012P4A1C_assembly_variant2_keypad.pdf](assembly/JC8012P4A1C_assembly_variant2_keypad.pdf) | as variant 2, plus the 3 wire LED cable |
 
-Third generation (keypad on FPC3, CAN board on FPC4, see [concepts/connector_swap.md](concepts/connector_swap.md)): keypad [`pcbs/keypad_v3/`](pcbs/keypad_v3/README.md).  
+Third generation (keypad on FPC3, CAN board on FPC4, see [concepts/connector_swap.md](concepts/connector_swap.md)): keypad [`pcbs/keypad_v3/`](pcbs/keypad_v3/README.md), CAN board [`pcbs/can_power_v3/`](pcbs/can_power_v3/README.md).  
 Details on mechanics: [mechanics/README.md](mechanics/README.md).  
 Details on assembly: [assembly/README.md](assembly/README.md).  
 Concept for a future revision (keypad on FPC3, CAN board on FPC4): [concepts/connector_swap.md](concepts/connector_swap.md).
