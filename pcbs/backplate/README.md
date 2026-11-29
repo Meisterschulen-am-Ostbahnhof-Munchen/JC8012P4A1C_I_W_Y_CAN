@@ -30,9 +30,10 @@ bare PCB.
   2.7 mm on 23 × 23 mm for M2.5 screws (head outside, nut inside) and
   19 sound holes 2.0 mm within Ø 20 mm, so the plate itself is the grille.
   The speaker sits on the inside, membrane against the plate, next to the
-  display cover on the side of CN3: frame coordinates (+87, +30), seen from
-  behind top left. Checked in 3D: 4 mm to the cover, 14.6 mm to the frame,
-  5 mm to the display back. Turn the cable towards the cover (CN3 is at the
+  display cover on the side of CN3: frame coordinates (+84.5, +30), seen from
+  behind top left (was +87: the lug plate hit the inner wall of the stiffer
+  frames of #12 by 1.35 mm). Checked in 3D with `mechanics/frame*.step` and the
+  display envelope: 1.15 mm to the frame, 1.3 mm to the display. Turn the cable towards the cover (CN3 is at the
   top left corner of the display board, seen from behind).
 - Text on the outside (B side): project name, VESA marking, D-Sub at the
   bottom.
