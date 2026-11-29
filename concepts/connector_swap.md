@@ -104,15 +104,48 @@ Seen from the back, keypad chamber at the bottom:
 - FPC4 is next to the upper left screw of the CAN board, FPC3 next to the lower
   left screw (today J2 of the CAN board sits there, the FFC makes the 180° loop
   over the board edge).
-- FPC3 is about 4 cm closer to the cable slot of the keypad chamber than FPC4
-  (estimated from the folding rule in the photo, perspective not corrected).
+- **Distance FPC3 ↔ FPC4: 45 mm** (measured). FPC3 is the one closer to the
+  cable slot of the keypad chamber.
 
 Consequences:
 
-- **Keypad FFC about 4 cm shorter.**
+- **Keypad FFC about 45 mm shorter.**
 - New CAN board: J2 moves from the lower left to the **upper left** corner,
   next to FPC4. Same orientation as today, so the same short 180° loop and the
   same FFC type B (pin 1 to pin 1).
+- **J2 flush with the board edge** facing the display connectors (today it sits
+  about 20 mm inside, at y = 125). The loop gets shorter, so the next shorter
+  standard FFC fits instead of the 50 mm 687714050002.
+- **J2 in line with FPC4**: today J2 (x = 112.75) is about 4 mm off FPC3; FPC4 is
+  45 mm further towards J3. From the photo of the test assembly the new J2
+  centre is at about x = 152 .. 154 (CAN board coordinates), to be measured
+  (distance FPC4 centre ↔ right edge of the CAN board).
+- There the buck converter U2 (x about 141 .. 151) and the upper right spacer
+  (x about 160) are in the way today: U2 moves, J2 may sit 1-2 mm left of the
+  ideal line (the FFC is 8 mm wide and takes a small offset in the loop).
+
+## J1 on the keypad: under the cable slot, no 90° fold
+
+Today J1 sits at the top end of the keypad (y = 30, opening towards the top
+edge). The FFC comes through the cable slot on the long edge next to the
+display and has to be folded by 90° to reach J1.
+
+New: J1 on the back, **turned by 90°, opening towards the long edge next to the
+display** (x = 126 in the PCB coordinates of `pcbs/keypad`), directly in line
+with the cable slot. The FFC runs straight from the slot into J1.
+
+- Position along the keypad: in line with the cable slot. From the photo of the
+  test assembly roughly y = 52 .. 68, so J1 moves about 30 to 40 mm away from
+  the top end. Measure on the printed frame: distance from the top end of the
+  pocket to the middle of the slot.
+- Keep J1 clear of the ledge behind the PCB (3 mm wide along the edge), so the
+  body starts at about x ≥ 130.
+- Variant 2b: J2, U1, R1, R2, C1 sit in this area today (y 50 .. 74) and have to
+  move. In this concept J2 is only the 2 pin 5 V socket anyway.
+- Note: `mechanics/frame_keypad.step` in the repo shows no cable slot in its
+  sections (keypad chamber closed from z 2 to 16.5), although the README
+  describes one (y 48 .. 69, z 3.5 .. 16). The printed frame has one. Check
+  which model was printed before the slot position is taken from CAD.
 - The CAN FFC loop must not touch the orange flex just above FPC4. The TF card
   slot between the two FFCs must stay reachable.
 
