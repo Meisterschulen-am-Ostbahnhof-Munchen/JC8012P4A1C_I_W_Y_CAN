@@ -213,6 +213,22 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 (FR4 1.6 mm, suits panel sockets) or the frame. Part numbers: Franz chooses
 (Würth).
 
+### Simple variant: ready-made adapter cables clamped in the frame (Franz)
+
+- 2 x short cable USB-C plug → USB-A socket (camera HS, camera FS),
+  1 x short cable USB-C plug → USB-C socket (service).
+- The socket ends are clamped in a pocket in the back face of the frame wall,
+  the back plate closes the pocket (like the FFC groove). No electronics needed.
+- Plug end at the display board: angled (90°) if the space to the wall is too
+  short for a straight plug with its strain relief.
+- Pocket only for one specific cable (overmoulded bodies differ): buy it first,
+  measure, then model. Plugging forces go into the pocket, not the cable.
+- Caveats (the cables pass VBUS through): cameras hang on `USB5V_IN` without
+  current limit (a short at a camera pulls down the display supply), and a PC on
+  the service socket back-feeds against the 5 V regulator. Rule: connect the PC
+  only with the 12 V off, or later add the carrier board electronics.
+- HS: cable rated USB 2.0 HS, as short as possible (≤ 20 cm).
+
 ## Open points
 
 1. ~~Voltage of GPIO28–33~~: 3.3 V (VDD_IO_4), confirmed from the schematic.
