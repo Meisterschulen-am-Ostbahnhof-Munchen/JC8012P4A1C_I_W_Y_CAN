@@ -178,6 +178,13 @@ length differs.
   at z = 1), FFC 8 mm centred on J1 (y = 58.5 .. 66.5): the two wires lie beside
   the FFC (about 2.3 mm free on each side) or on it (FFC 0.3 + wire about 1 mm
   < 1.5 mm groove depth). Wire diameter of the pre-crimped WR-WTB wires to be checked.
+- Socket on the CAN board: J3 (display 5 V) stays where it is. A socket mirrored
+  to J3 on the left edge does not fit: the notch there (y 127 .. 141, 4.5 mm)
+  keeps the 2 x 3 pin header of the display board free, and H3 is right below.
+  Proposal: keypad socket at the **top edge, left part** (about x = 121, opening
+  to the edge, between H1 and the new J2 at x = 151.5). The cable then leaves
+  the CAN board on the FPC side, next to the keypad FFC from FPC3 (x = 108.4),
+  and both run together to the groove.
 - Socket on the keypad beside J1 (beyond y = 69.7, e.g. y ≈ 75), opening to the
   display side like J1, so both cables come straight out of the groove.
 - Current: check the contact rating of WR-WTB 1.25 mm in the datasheet; all 18
