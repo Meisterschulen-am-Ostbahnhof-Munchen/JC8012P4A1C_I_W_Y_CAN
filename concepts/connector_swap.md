@@ -239,3 +239,5 @@ decoupling), and from there to **panel sockets with locking in the back plate**
    frame, `mechanics/`).
 4. Path of the 2 wire 5 V cable.
 5. Firmware: new pins for CAN, keypad and RMT, SD card at 3.3 V.
+6. USB cables: pockets in the frame and their position (top wall near the USB
+   ports or bottom wall next to the D-Sub) when the cables are there (measure first).
