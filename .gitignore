@@ -33,7 +33,7 @@ fp-info-cache
 *.xml
 *.csv
 !assembly_bom.csv
-!mouser_order.csv
+!mouser_*.csv
 !pcbs/*/production/*_bom.csv
 
 # Archived Backups (KiCad 6.0)
