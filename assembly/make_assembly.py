@@ -30,7 +30,7 @@ STEP_OUT = os.environ.get("ASSY_STEP", "") == "1"
 XK = 148.2          # keypad centre x (frame)
 ZPCB_KP = 17.5      # back of the keypad PCB
 CAN_POS = (133.75, 140.0, 13.49)  # CAN board: frame x = 133.75 - pcb x, y = 140 - pcb y, B side at z 13.49
-# (position of the CAN board under the display cover is schematic: J2 below FPC3, on S1-S4)
+# (position of the CAN board under the display cover is schematic: on S1-S4, J2 to FPC4 at the top edge)
 
 def log(*a):
     LOG.write(" ".join(str(x) for x in a) + "\n"); LOG.flush()
@@ -39,10 +39,10 @@ def log(*a):
 def export_pcb_steps():
     os.makedirs(CACHE, exist_ok=True)
     out = {}
-    for key, rel in (("can", "pcbs/can_power/JC8012P4A1C_I_W_Y_CAN.kicad_pcb"),
+    for key, rel in (("can", "pcbs/can_power_v3/JC8012P4A1C_I_W_Y_CAN_v3.kicad_pcb"),
                      ("bp1", "pcbs/backplate/JC8012P4A1C_backplate.kicad_pcb"),
                      ("bp2", "pcbs/backplate_keypad/JC8012P4A1C_backplate_keypad.kicad_pcb"),
-                     ("kp", "pcbs/keypad/JC8012P4A1C_keypad.kicad_pcb")):
+                     ("kp", "pcbs/keypad_v3/JC8012P4A1C_keypad_v3.kicad_pcb")):
         src = os.path.join(REPO, rel); dst = os.path.join(CACHE, key + ".step")
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
             subprocess.run([KICAD_CLI, "pcb", "export", "step", "-o", dst, "--subst-models", "-f", src],
