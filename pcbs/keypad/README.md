@@ -50,10 +50,10 @@ Same principle as the 4 key board `ISOBUS_Hardware/XL-accessories/Board_4_Button
   ring 4.2-6.0 mm, 0.25 mm free around the 3.7 mm non-plated hole), soldered on
   the front side in the same reflow run as the keys. They sit in the holes of
   the plexiglass, 0.1 mm or more below the foil.
-- Screws **M2.5 x 8** from behind through the 4 mm lugs of the frame and the PCB
-  into the spacers (2.4 mm thread). **Do not use longer screws**, an M2.5 x 10
-  pushes through the foil. Max. 0.35 Nm (spacer). The same screw is used for
-  the speaker.
+- Screws **M2.5 x 10 with washer ISO 7089 M2.5** (0.5 mm) from behind through the
+  5.5 mm lugs of the frame and the PCB into the spacers (2.4 mm thread engagement,
+  tip 0.6 mm below the top of the spacer). **Do not use longer screws and do not
+  leave the washer out**, the tip would reach the foil. Max. 0.35 Nm (spacer).
 - The key forces go into the ledge, the screws only hold the sandwich.
 
 ## Electrics

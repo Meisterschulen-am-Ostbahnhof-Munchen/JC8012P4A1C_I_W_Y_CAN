@@ -69,8 +69,9 @@ keypad section are from that version.
 4. **Cable notch** at the bottom closed: power and CAN come through the
    D-Sub.
 
-The 6 bosses to the display (M2.5 × 8, onto the brass posts of the display)
-are unchanged.
+The 6 lugs to the display: 2.8 mm hole through a 5.3 mm lug (z = 8.0 .. 13.3), 6 mm
+counterbore from the back for the head, 7.7 mm pocket in front (z = 13.3 .. 18) for the post. Screws **M2.5 × 10** into the 6 mm brass
+posts of the display (4.7 mm thread engagement); M2.5 × 12 is too long.
 
 ## Coordinates
 
@@ -103,8 +104,10 @@ on the left seen from behind.
   foil lies 2 mm behind the glass plane, the frame edge is level with the glass.
 - Ledge 3 mm wide, 2 mm thick behind the PCB (z = 15.5 .. 17.5); the key forces
   go into it.
-- 4 lugs 4 mm thick with 2.8 mm holes for the M2.5 x 8 screws into the spacers
-  of the keypad (keypad centre +-12, +-70 mm). Do not use longer screws.
+- 4 lugs 5.5 mm thick (z = 12.0 .. 17.5, 6 mm counterbore from the back) with 2.8 mm
+  holes for the M2.5 x 10 screws with washer ISO 7089 M2.5 (0.5 mm) into the spacers
+  of the keypad (keypad centre +-12, +-70 mm): 2.4 mm thread engagement, tip 0.6 mm
+  below the top of the spacer. Do not use longer screws or leave the washer out.
 - The ledge is cut at the top for the FFC connector J1 on the back of the
   keypad and for the cable.
 - Cable slot 21 x 12.5 mm (y 48 .. 69, z 3.5 .. 16) through the old side wall and
