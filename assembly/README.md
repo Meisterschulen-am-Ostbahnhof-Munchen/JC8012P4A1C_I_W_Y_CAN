@@ -7,7 +7,7 @@ overall size.
 | Variant | Drawing | 3D model (STEP) |
 |---|---|---|
 | 1: without keypad | [JC8012P4A1C_assembly_variant1.pdf](JC8012P4A1C_assembly_variant1.pdf) | [JC8012P4A1C_assembly_variant1.step](JC8012P4A1C_assembly_variant1.step) (9 MB) |
-| 2: with keypad (F1-F12) | [JC8012P4A1C_assembly_variant2_keypad.pdf](JC8012P4A1C_assembly_variant2_keypad.pdf) | [JC8012P4A1C_assembly_variant2_keypad.step](JC8012P4A1C_assembly_variant2_keypad.step) (15 MB) |
+| 2: with keypad (F1-F12) | [JC8012P4A1C_assembly_variant2_keypad.pdf](JC8012P4A1C_assembly_variant2_keypad.pdf) | [JC8012P4A1C_assembly_variant2_keypad.step](JC8012P4A1C_assembly_variant2_keypad.step) (27 MB) |
 
 The STEP files hold the whole assembly, not exploded, in frame coordinates (mm), one named and
 coloured solid per part ("3 D-Sub 9 female (618009221923)", ...). The WÜPLAST screws (pos. 8, 17)
@@ -22,7 +22,7 @@ main parts: A display, B CAN board, C frame, D back plate, E keypad PCB.
 ## Make the drawings again
 
 1. `freecad.exe make_assembly.py` (FreeCAD 1.1, the GUI is needed for the
-   renderings; it closes itself). It exports the STEP files of the four PCBs
+   renderings; it closes itself). It exports the STEP files of the four PCBs (CAN board and keypad: the v3 boards `pcbs/can_power_v3/`, `pcbs/keypad_v3/`)
    with `kicad-cli` into `cache/` (not in the repository; set `KICAD_CLI` if
    kicad-cli is not in `C:\Program Files\KiCad\10.0\bin`), builds both
    assemblies in frame coordinates and writes `img/variant*_*.png` and
