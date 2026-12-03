@@ -158,12 +158,12 @@ try:
         add("3", dsub, (0.20, 0.35, 0.75), (0, 25, EXF), "3")
         add("7", jack, (0.80, 0.80, 0.82), (0, -22, EXF), "7")
         add("20", dnuts, (0.80, 0.80, 0.82), (0, 75, EXF), "20")
-        # 6 screws M2.5 x 6 frame -> display posts (pos. 9), head on the back of the frame lugs
+        # 6 screws M2.5 x 10 frame -> display posts (pos. 9), head on the back of the frame lugs
         s9 = []
         for x in (-106.4, 16.4, 106.4):
             for y in (-64.35, 64.35):
                 zs = ray_seat(frame, x, y, 13.5)
-                s9.append(screw(x, y, zs, 2.5, 6, 4.5, 1.7))
+                s9.append(screw(x, y, zs, 2.5, 10, 4.5, 1.7))
         add("9", Part.makeCompound(s9), (0.80, 0.80, 0.82), (0, 0, EXF - 45), "9")
         # back plate
         add("D", read(steps["bp2" if kp else "bp1"]), (0.12, 0.45, 0.22), (0, 0, EXP), "D")
@@ -198,7 +198,7 @@ try:
             foil = rbox(XK - 24, XK + 24, -75, 75, ZPCB_KP + 5.1, ZPCB_KP + 5.5, 1.5)
             add("19", pg, (0.70, 0.85, 0.95), (0, 0, EXF), "19", trans=35)
             add("19f", foil, (0.78, 0.79, 0.80), (0, 0, EXF), "19")
-            add("16", Part.makeCompound([screw(XK + dx, dy_, ZPCB_KP - 4.0, 2.5, 8, 4.5, 1.7) for dx in (-12, 12) for dy_ in (-70, 70)]),
+            add("16", Part.makeCompound([screw(XK + dx, dy_, ZPCB_KP - 5.5 - 0.5, 2.5, 10, 4.5, 1.7) for dx in (-12, 12) for dy_ in (-70, 70)]),
                 (0.80, 0.80, 0.82), (0, 0, EXF - 45), "16")
             hb = [(319.8, 26.4), (319.8, 173.6)]
             add("17", Part.makeCompound([wueplast(fx(a), fy(b), -1.6) for a, b in hb]), (0.80, 0.80, 0.82), (0, 0, EXP - 32), "17")

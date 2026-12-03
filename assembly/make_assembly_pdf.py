@@ -2,7 +2,7 @@
 # make_assembly.py, with position balloons and parts list.
 # Run:  python make_assembly_pdf.py        (needs PyMuPDF and Pillow)
 # Output: JC8012P4A1C_assembly_variant1.pdf, JC8012P4A1C_assembly_variant2_keypad.pdf
-# Position numbers 1-20 are those of ../assembly_bom.csv, letters A-E are the main parts.
+# Position numbers 1-21 are those of ../assembly_bom.csv, letters A-E are the main parts.
 import os, csv, json, math, datetime
 import pymupdf
 from PIL import Image, ImageFilter
@@ -23,8 +23,8 @@ MAIN = {
     "D2": ("1", "Back plate PCB pcbs/backplate_keypad/, with VESA spacers H1-H4", "", ""),
     "E": ("1", "Keypad PCB pcbs/keypad/ (keys F1-F12, spacers H1-H4)", "", ""),
 }
-NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18"}
-KEYPAD_ONLY = {"16", "17", "18", "19"}
+NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21"}
+KEYPAD_ONLY = {"16", "17", "18", "19", "21"}
 
 
 def bom():
@@ -150,7 +150,7 @@ class Sheet:
             for i, ln in enumerate(lines):
                 self.text(x0 + cols[2] + 1, y + 3.3 + i * rh * 0.8, ln, 6.5, col)
             y += hh
-        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-20 as in assembly_bom.csv (notes there).", 6.5, GRY)
+        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-21 as in assembly_bom.csv (notes there).", 6.5, GRY)
         return y
 
 
@@ -200,7 +200,7 @@ def make(vn):
              "0  First: glue jackposts 7 into the hex pockets of C from outside (2K epoxy on the side walls",
              "    only, female thread kept clean with a screw), let it cure (up to 24 h).",
              "1  B onto the display board (cover off), screws 1; FFC 2 to FPC3, cable 11/12 to CN2.",
-             "2  Cover back on. C onto A, screws 9 (6x)." + (" E with 19 into the pocket of C, screws 16." if kp else ""),
+             "2  Cover back on. C onto A, screws 9 (6x)." + (" E with 19 into the pocket of C, screws 16 with washers 21." if kp else ""),
              "3  D-Sub 3 from inside over the jackposts 7, nuts 20 (SW 4.5, only about 0.1 Nm,",
              "    secure with locking lacquer)." + (" FFC 18 from FPC4 to J1 of E." if kp else ""),
              "4  Speaker 13 onto D (screws 14, nuts 15), plug into CN3.",
