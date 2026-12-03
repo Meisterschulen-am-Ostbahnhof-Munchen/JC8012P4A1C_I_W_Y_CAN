@@ -99,7 +99,7 @@ The front of J2 is 5.3 mm away from the wall of the keypad chamber, room for the
 48 x 150 mm, 1.6 mm, 4 layers: In1.Cu GND plane, In2.Cu +5V plane. J1 fan-out on B.Cu,
 partly under the body of J1 (J1 moved 10 mm towards the middle of the board, body from PCB
 x 139.22): LED data, IN2 and IN0 run to the west on B.Cu, IN1, IN3 and OUT0 change to F.Cu
-below the key S8, OUT1, OUT2 and GND leave J1 to the east. C16 sits next to LED14. The IN0
+below the key S8, OUT1, OUT2 and GND leave J1 to the east. C15-C20 (100 nF of the background LEDs LED13-LED18) sit on the back directly behind their LED, each with its own via pair 1 mm from the supply pins. The IN0
 trunk runs at x = 130.35 next to the LED chain. Checked in FreeCAD with `frame_keypad.step`
 (J1 at x 129.22): J1 0.5 mm, J2 5.3 mm from the frame; the chamber is free from 128.7.
 ERC, DRC and schematic parity: no errors.
