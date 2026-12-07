@@ -261,6 +261,12 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   the service socket back-feeds against the 5 V regulator. Rule: connect the PC
   only with the 12 V off, or later add the carrier board electronics.
 - HS: cable rated USB 2.0 HS, as short as possible (≤ 20 cm).
+- Supplier drawings of the candidate cable (in `mechanics/docs/usb_cable/`):
+  - [`usb_c_plug.jpg`](../mechanics/docs/usb_cable/usb_c_plug.jpg): USB-C plug, straight,
+    37.7 mm long, body 11.9 mm high, plug 6.5 ± 0.3 mm, 6.4 mm wide max.
+  - [`usb_a_socket.jpg`](../mechanics/docs/usb_cable/usb_a_socket.jpg): USB-A socket
+    (SS logo), overmoulded, 42 mm long incl. strain relief (30 mm body), 18.0 x
+    10.5 mm at the face, section 17.4 x 9.9 mm, cable OD 4.2 mm.
 
 ## Open points
 
