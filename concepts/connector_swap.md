@@ -267,6 +267,11 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   - [`usb_a_socket.jpg`](../mechanics/docs/usb_cable/usb_a_socket.jpg): USB-A socket
     (SS logo), overmoulded, 42 mm long incl. strain relief (30 mm body), 18.0 x
     10.5 mm at the face, section 17.4 x 9.9 mm, cable OD 4.2 mm.
+  - Envelope model of the USB-A socket for the frame pocket:
+    [`mechanics/usb_cable/usb_a_socket.step`](../mechanics/usb_cable/usb_a_socket.step)
+    (script `make_usb_a_socket.py`, face at z = 0, cable along +z). Outer
+    dimensions from the drawing; taper, strain relief grooves and the USB-A
+    insert approximated. Check against the real cable before modelling the pocket.
 
 ## Open points
 
