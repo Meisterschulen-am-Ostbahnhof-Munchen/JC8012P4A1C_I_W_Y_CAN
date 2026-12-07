@@ -284,11 +284,16 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   - [`usb_a_socket.jpg`](../mechanics/docs/usb_cable/usb_a_socket.jpg): USB-A socket
     (SS logo), overmoulded, 42 mm long incl. strain relief (30 mm body), 18.0 x
     10.5 mm at the face, section 17.4 x 9.9 mm, cable OD 4.2 mm.
-  - Envelope model of the USB-A socket for the frame pocket:
+  - CAD model of the USB-A socket for the frame pocket:
     [`mechanics/usb_cable/usb_a_socket.step`](../mechanics/usb_cable/usb_a_socket.step)
-    (script `make_usb_a_socket.py`, face at z = 0, cable along +z). Outer
-    dimensions from the drawing; taper, strain relief grooves and the USB-A
-    insert approximated. Check against the real cable before modelling the pocket.
+    (script `make_usb_a_socket.py`, preview [`usb_a_socket_model.png`](../mechanics/docs/usb_cable/usb_a_socket_model.png),
+    face at z = 0, cable along +z). Modelled to the supplier drawing (18.0 × 10.5 mm
+    head with 2×R40 barrel sides, 4×R1.50 corners and R0.50 front fillet, curved
+    R30/R32 circumferential groove 17.4 × 9.9 mm / 4×R1.20 in Section A-A, smooth
+    taper from z = 15 to 30 mm, 7 × 13 × 0.5 mm oval recesses with 0.2 mm embossed
+    SuperSpeed USB logo on +y, 10.0 → 9.16 mm tapered strain relief with 3 keyhole
+    flex-slots R0.75 / 6° / R0.30, and USB 3.0 Std-A receptacle with flared lips,
+    blue tongue and contacts). Check against the real cable before modelling the pocket.
 
 ## Open points
 
