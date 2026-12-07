@@ -262,10 +262,19 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   "CAM HS", "CAM FS", "SERVICE" (a stick or camera in SERVICE simply does not
   work; a PC with an A-A cable in a camera socket puts two hosts with VBUS
   against each other).
-- Space: 3 heads 18 mm wide with 3 mm webs need about 60 mm of wall; lying flat
-  (10.5 mm thick) they fit into the 18 mm deep frame. Inside each cable needs
-  42 mm socket + cable with bend radius + 37.7 mm USB-C plug: check against the
-  display for the chosen wall.
+- Spacing: side by side in width direction, **pitch 24 mm** (18 mm head + 6 mm
+  web). The plugs from outside set the pitch, not the sockets: overmoulded USB-A
+  plugs of camera cables are 15-18 mm wide, some up to about 20 mm; below 22 mm
+  pitch a fat plug blocks the next socket. Stacking in thickness does not fit the
+  18 mm frame depth. 3 sockets: 2 x 24 + 18 = **66 mm** of wall plus distance to
+  the frame corners. Lying flat (10.5 mm thick) they fit into the 18 mm deep
+  frame. Inside each cable needs 42 mm socket + cable with bend radius + 37.7 mm
+  USB-C plug: check against the display for the chosen wall.
+- Pocket: socket face flush with the outer wall (any wall in front of it reduces
+  the insertion depth of the plug). Retention by a rib in the pocket that
+  engages the circumferential groove of the socket body (z = 10-12 from the
+  face, section A-A 17.4 x 9.9 mm): holds against pulling out and pushing in; the
+  step at the end of the head (z = 15) also takes the plugging force.
 - The socket ends are clamped in a pocket in the back face of the frame wall,
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
