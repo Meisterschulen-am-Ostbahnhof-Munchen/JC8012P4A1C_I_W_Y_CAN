@@ -248,8 +248,24 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 
 ### Simple variant: ready-made adapter cables clamped in the frame (Franz)
 
-- 2 x short cable USB-C plug → USB-A socket (camera HS, camera FS),
-  1 x short cable USB-C plug → USB-C socket (service).
+- 3 x the same short cable USB-C plug → USB-A socket (camera HS, camera FS,
+  service), decided 2026-12-07: one cable type, one pocket geometry three times,
+  one part number. Supersedes the separate USB-C → USB-C cable for the service
+  socket.
+- Service with a USB-C PC cable: short adapter USB-A plug → USB-C socket, plugged
+  into the service socket. Plug it in only for service (it levers on the socket
+  and gets lost), do not leave it in; alternatively a short cable USB-A plug →
+  USB-C plug in the service kit. Such adapters are not allowed by the USB-C
+  specification but work for data and flashing.
+- The three USB-A sockets look the same but are not: two are USB hosts (cameras),
+  the service socket is the CH340 device port. Label them on the frame, e.g.
+  "CAM HS", "CAM FS", "SERVICE" (a stick or camera in SERVICE simply does not
+  work; a PC with an A-A cable in a camera socket puts two hosts with VBUS
+  against each other).
+- Space: 3 heads 18 mm wide with 3 mm webs need about 60 mm of wall; lying flat
+  (10.5 mm thick) they fit into the 18 mm deep frame. Inside each cable needs
+  42 mm socket + cable with bend radius + 37.7 mm USB-C plug: check against the
+  display for the chosen wall.
 - The socket ends are clamped in a pocket in the back face of the frame wall,
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
@@ -258,8 +274,9 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   measure, then model. Plugging forces go into the pocket, not the cable.
 - Caveats (the cables pass VBUS through): cameras hang on `USB5V_IN` without
   current limit (a short at a camera pulls down the display supply), and a PC on
-  the service socket back-feeds against the 5 V regulator. Rule: connect the PC
-  only with the 12 V off, or later add the carrier board electronics.
+  the service socket back-feeds against the 5 V regulator (the A → C adapter
+  changes nothing about that). Rule: connect the PC only with the 12 V off, or
+  later add the carrier board electronics.
 - HS: cable rated USB 2.0 HS, as short as possible (≤ 20 cm).
 - Supplier drawings of the candidate cable (in `mechanics/docs/usb_cable/`):
   - [`usb_c_plug.jpg`](../mechanics/docs/usb_cable/usb_c_plug.jpg): USB-C plug, straight,
