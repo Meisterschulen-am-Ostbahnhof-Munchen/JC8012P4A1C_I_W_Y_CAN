@@ -248,8 +248,33 @@ decoupling), and from there to **panel sockets with locking in the back plate**
 
 ### Simple variant: ready-made adapter cables clamped in the frame (Franz)
 
-- 2 x short cable USB-C plug → USB-A socket (camera HS, camera FS),
-  1 x short cable USB-C plug → USB-C socket (service).
+- 3 x the same short cable USB-C plug → USB-A socket (camera HS, camera FS,
+  service), decided 2026-12-07: one cable type, one pocket geometry three times,
+  one part number. Supersedes the separate USB-C → USB-C cable for the service
+  socket.
+- Service with a USB-C PC cable: short adapter USB-A plug → USB-C socket, plugged
+  into the service socket. Plug it in only for service (it levers on the socket
+  and gets lost), do not leave it in; alternatively a short cable USB-A plug →
+  USB-C plug in the service kit. Such adapters are not allowed by the USB-C
+  specification but work for data and flashing.
+- The three USB-A sockets look the same but are not: two are USB hosts (cameras),
+  the service socket is the CH340 device port. Label them on the frame, e.g.
+  "CAM HS", "CAM FS", "SERVICE" (a stick or camera in SERVICE simply does not
+  work; a PC with an A-A cable in a camera socket puts two hosts with VBUS
+  against each other).
+- Spacing: side by side in width direction, **pitch 24 mm** (18 mm head + 6 mm
+  web). The plugs from outside set the pitch, not the sockets: overmoulded USB-A
+  plugs of camera cables are 15-18 mm wide, some up to about 20 mm; below 22 mm
+  pitch a fat plug blocks the next socket. Stacking in thickness does not fit the
+  18 mm frame depth. 3 sockets: 2 x 24 + 18 = **66 mm** of wall plus distance to
+  the frame corners. Lying flat (10.5 mm thick) they fit into the 18 mm deep
+  frame. Inside each cable needs 42 mm socket + cable with bend radius + 37.7 mm
+  USB-C plug: check against the display for the chosen wall.
+- Pocket: socket face flush with the outer wall (any wall in front of it reduces
+  the insertion depth of the plug). Retention by a rib in the pocket that
+  engages the circumferential groove of the socket body (z = 10-12 from the
+  face, section A-A 17.4 x 9.9 mm): holds against pulling out and pushing in; the
+  step at the end of the head (z = 15) also takes the plugging force.
 - The socket ends are clamped in a pocket in the back face of the frame wall,
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
@@ -258,9 +283,26 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   measure, then model. Plugging forces go into the pocket, not the cable.
 - Caveats (the cables pass VBUS through): cameras hang on `USB5V_IN` without
   current limit (a short at a camera pulls down the display supply), and a PC on
-  the service socket back-feeds against the 5 V regulator. Rule: connect the PC
-  only with the 12 V off, or later add the carrier board electronics.
+  the service socket back-feeds against the 5 V regulator (the A → C adapter
+  changes nothing about that). Rule: connect the PC only with the 12 V off, or
+  later add the carrier board electronics.
 - HS: cable rated USB 2.0 HS, as short as possible (≤ 20 cm).
+- Supplier drawings of the candidate cable (in `mechanics/docs/usb_cable/`):
+  - [`usb_c_plug.jpg`](../mechanics/docs/usb_cable/usb_c_plug.jpg): USB-C plug, straight,
+    37.7 mm long, body 11.9 mm high, plug 6.5 ± 0.3 mm, 6.4 mm wide max.
+  - [`usb_a_socket.jpg`](../mechanics/docs/usb_cable/usb_a_socket.jpg): USB-A socket
+    (SS logo), overmoulded, 42 mm long incl. strain relief (30 mm body), 18.0 x
+    10.5 mm at the face, section 17.4 x 9.9 mm, cable OD 4.2 mm.
+  - CAD model of the USB-A socket for the frame pocket:
+    [`mechanics/usb_cable/usb_a_socket.step`](../mechanics/usb_cable/usb_a_socket.step)
+    (script `make_usb_a_socket.py`, preview [`usb_a_socket_model.png`](../mechanics/docs/usb_cable/usb_a_socket_model.png),
+    face at z = 0, cable along +z). Modelled to the supplier drawing (18.0 × 10.5 mm
+    head with 2×R40 barrel sides, 4×R1.50 corners and R0.50 front fillet, curved
+    R30/R32 circumferential groove 17.4 × 9.9 mm / 4×R1.20 in Section A-A, smooth
+    taper from z = 15 to 30 mm, 7 × 13 × 0.5 mm oval recesses with 0.2 mm embossed
+    SuperSpeed USB logo on +y, 10.0 → 9.16 mm tapered strain relief with 3 keyhole
+    flex-slots R0.75 / 6° / R0.30, and USB 3.0 Std-A receptacle with flared lips,
+    blue tongue and contacts). Check against the real cable before modelling the pocket.
 
 ## Open points
 
