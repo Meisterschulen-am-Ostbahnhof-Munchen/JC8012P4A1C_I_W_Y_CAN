@@ -1463,6 +1463,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "192837b3-b3e7-41fa-a485-8276668d809e")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -1652,6 +1663,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "1ea0ed8b-a11e-4578-bbcf-afe6dfc8841f")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -2414,6 +2436,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "15951d7f-0d96-4604-b48b-1c645eb5b56b")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -2603,6 +2636,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "3222eabf-f5d3-4dba-97eb-55a8c57242b8")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -3084,6 +3128,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "ba330a0f-6ae9-43a7-98d4-514709e5f760")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -3273,6 +3328,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "4fda48f1-0d8b-4443-9413-58e119b39be7")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -3462,6 +3528,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "f7f2992c-a2dc-476a-a37d-5c38a8dfc859")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -3651,6 +3728,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "ab951cab-5841-4630-b953-95f210f44f05")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -4215,6 +4303,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "73091e54-9c47-4945-bc67-60672abfa55d")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -5550,6 +5649,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "ea8d89c8-b5b3-483b-8016-ced1d46b7a61")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -5809,6 +5919,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "78b6d006-aac3-48a9-8603-f74083eda969")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -5998,6 +6119,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "8b32e1ac-a2b5-473c-8c3e-5d81417ae6e1")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -6631,6 +6763,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "9ce4a58d-d5a6-49ce-9cfe-da5c01627b89")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -7698,6 +7841,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "09d7b84b-9f5b-40fa-a7ff-ec44190e9727")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -8835,6 +8989,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "d1975ed2-004e-4a2f-ba26-2b914794a955")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -9667,6 +9832,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.4 -0.75)
+			(end -1.28 -0.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "72273ddd-1234-4535-80ee-1fe5b3a23f4e")
+		)
 		(fp_rect
 			(start -1.95 -0.85)
 			(end 1.95 1.5)
@@ -10536,6 +10712,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "7ed1f665-8f09-41f2-a3fd-ac59434381c7")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)
@@ -10993,6 +11180,17 @@
 		(sheetfile "keypad_backlight.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -1.3 -1.2)
+			(end -1.18 -1.2)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "ef24c3d4-d805-4a85-82e2-14887d543582")
+		)
 		(fp_rect
 			(start -1.4175 -1.35)
 			(end 1.4175 1.35)

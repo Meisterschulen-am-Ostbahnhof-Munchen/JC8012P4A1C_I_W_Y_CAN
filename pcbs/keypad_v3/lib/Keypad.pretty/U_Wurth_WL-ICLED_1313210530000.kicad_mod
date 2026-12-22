@@ -35,6 +35,8 @@
     (stroke (width 0.1) (type solid)) (layer "F.Fab") (tstamp cb825239-f8d6-436f-ab64-a4417d58c3a6))
   (fp_arc (start 1 0.26) (mid -0.000001 1.262502) (end -1 0.259998)
     (stroke (width 0.1) (type solid)) (layer "F.Fab") (tstamp db773a0e-bc2e-4ec5-afc1-839cb83bc20a))
+  (fp_circle (center -1.4 -0.75) (end -1.28 -0.75)
+    (stroke (width 0.1) (type solid)) (fill solid) (layer "F.SilkS") (tstamp 126512cb-cfc7-4504-914e-7acae91ecd58))
   (pad "1" smd rect (at -1.4 0 180) (size 0.6 0.9) (layers "F.Cu" "F.Paste" "F.Mask")
     (thermal_bridge_angle 45) (tstamp 404fb917-6401-4235-b498-2c7208503957))
   (pad "2" smd rect (at -0.45 -0.325 180) (size 0.6 0.55) (layers "F.Cu" "F.Paste" "F.Mask")

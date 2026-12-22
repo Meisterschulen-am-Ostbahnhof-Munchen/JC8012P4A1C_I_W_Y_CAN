@@ -206,6 +206,17 @@ Two sided assembly: back first (J1, J2, U1, R, C), then the front. Commands as
 for the back plate (see `../backplate/README.md`) with the project name `JC8012P4A1C_keypad_v3`
 and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
 
+Interactive BOM (InteractiveHtmlBom 2.13 in the Python of KiCad 10,
+`python.exe -m pip install --user InteractiveHtmlBom`):
+
+```
+python -m InteractiveHtmlBom.generate_interactive_bom --no-browser --dest-dir production --name-format "%f_ibom" --include-tracks --include-nets --highlight-pin1 all --checkboxes "Gelötet,Kontrolliert" --mark-when-checked "Gelötet" --show-fields "Value,Footprint,MPN" --group-fields "Value,Footprint,MPN" --extra-fields "MPN" --dnp-field kicad_dnp --bom-view left-right --layer-view B --show-fabrication JC8012P4A1C_keypad_v3.kicad_pcb
+```
+
+**Pin 1 of the LEDs:** since 2026-12-22 a silkscreen dot marks pin 1 of every LED (LED1-LED18,
+dot next to pad 1, outside the body). The first boards (ordered 2026-12) have **no** pin 1 mark
+at the LEDs: take the orientation from the interactive BOM, which outlines pin 1 of every part.
+
 ## Open points
 
 - FFC from FPC3 to J1: length and type (contacts on the same or opposite sides) with a paper
