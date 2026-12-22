@@ -106,6 +106,8 @@ orientation as before (both connectors bottom-contact ZIF, opening towards the
 edge), so pin 1 connects to pin 1. **Würth 687714050002, 50 mm, type 2 (contacts on
 opposite sides)**: tried on the real part (2026-12-22), fits well.
 
+![FFC 687714050002 from J2 to FPC4 "EXTEND2" on the test assembly](docs/ffc_j2_fpc4.jpg)
+
 ### J4: 5 V to the keypad
 
 | J4 | Signal |
