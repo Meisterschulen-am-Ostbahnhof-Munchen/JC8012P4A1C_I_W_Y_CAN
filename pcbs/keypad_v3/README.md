@@ -115,8 +115,11 @@ and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
 - Outline 48 x 150 mm, corner radius 1.5 mm, the same for foil, plexiglass and PCB.
 - Plexiglass (glass clear): 16.3 x 16.3 mm pockets for the keys, dia 6.6 mm holes for the
   spacers H1-H4, a notch 5.8 x 1.45 mm per pocket for the diode, merged with a 3 x 3 mm
-  pocket for the window LED at the outer top corner, and 6 pockets 3.8 x 1.85 mm in the
-  centre strip for the side views.
+  pocket for the window LED at the outer top corner, and 6 pockets 4.75 x 4.0 mm in the
+  centre strip for the side views and their 100n (C15-C20). In the 2nd row the LED pocket
+  is extended inwards by 1.4 x 2.9 mm for C4 / C13. The other 100n (C3, C5-C12, C14) sit in
+  the existing key pockets. Every part of the front has at least 0.2 mm clearance to the
+  pocket walls (keys 0.15 mm), checked against the PCB.
 - Foil: window dia 3 mm, translucent white, centre 8.6 mm beside and 9.6 mm above the key
   centre. Key fields and the grey background printed translucent (no opaque underprint),
   labels black. No adhesive over the windows (dia 4 mm). The actuator (4.3 mm above the
@@ -202,13 +205,21 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_ibom.html](production/JC8012P4
 ## Manufacturing
 
 Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (4 layers, 1.6 mm).
-Two sided assembly: back first (J1, J2, U1, R, C), then the front. Commands as
+Two sided assembly: back first (J1, J2, U1, R1, R2, C1, C2), then the front.
+
+**2026-12-22, in work (gerbers / iBOM not yet regenerated):** the 18 x 100n C3-C20 moved
+from the back to the front (C3-C14 sat on the 3 mm ledge of the frame where the PCB rests),
+each pad with its own via to the GND / +5V plane. Next step: a daughter board with J1, J2,
+U1, R1, R2, C1, C2 on a Würth WR-PHD 2x6 (pin header 61031221121 SMD on the keypad back,
+bottom entry socket 610312243021 on the daughter board, stack about 8.9 mm, 18 mm free),
+so both boards can be reflowed on a hot plate from one side. Nets over the header: +5V x2,
+GND x2, LD0, OUT0-OUT2, IN0-IN3. Commands as
 for the back plate (see `../backplate/README.md`) with the project name `JC8012P4A1C_keypad_v3`
 and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
 
 ## Open points
 
-- FFC from FPC3 to J1: length and type (contacts on the same or opposite sides) with a paper
-  strip on the test assembly; pin 1 must end on pin 1 (pin 1 of J1 is at the end towards J2).
+- FFC from FPC3 to J1: 152 mm or 200 mm (2026-12-22, exact length is being measured on the
+  test assembly); type (contacts on the same or opposite sides) still to be checked; pin 1 must end on pin 1 (pin 1 of J1 is at the end towards J2).
 - Check on the real frame that the J2 plug and the 2 wires fit between J2 and the chamber wall.
 - Firmware: new pins, VO4 at 3.3 V, RMT encoder for the mixed chain (48 bit / 24 bit).

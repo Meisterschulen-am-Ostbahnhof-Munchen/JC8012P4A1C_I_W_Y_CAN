@@ -22,7 +22,9 @@ LED_DX, LED_DY = 8.6, 9.6            # window LED (WL-ICLED 2121) from the key c
 LED_POCKET = 3.0
 WIN_D = 3.0                          # window in the foil
 BITE_R = 2.4                         # key field / frame cut out around the window
-SV_POCKET = (-1.9, -0.85, 1.9, 1.0)  # side view LED pocket (x0, y0, x1, y1) around (0, row); lens towards -y
+SV_POCKET = (-2.85, -1.6, 1.9, 2.4)  # side view LED + its 100n (C15-C20) pocket (x0, y0, x1, y1) around (0, row); lens towards -y.
+                                     # LED body y -1.31 .. +0.29, pads -0.45 .. +0.6, 0603 above the LED, 1.4 mm to the left (x -2.65 .. -0.15, y +1.25 .. +2.15), 0.2 mm clearance
+CAP_POCKET = (1.5, 2.9, -0.55, 2.35)  # 100n C4 / C13 next to the window LED of the 2nd row: inwards 1.5 .. 2.9 from the LED, y -0.55 .. +2.35
 HOLE_D, HOLE_X, HOLE_Y = 6.6, 12.0, 70.0
 
 DARK = (0x28 / 255, 0x7E / 255, 0x48 / 255)     # left column F7-F12, Pantone 348 C, approx. RAL 6002
@@ -64,6 +66,9 @@ for k in KEYS:
     if not top_row:  # no thin web between diode notch and LED pocket
         a, b = sorted((nx + s * NOSE_W / 2, wx - s * LED_POCKET / 2))
         parts.append(box(a, y + POCKET / 2, b, y + POCKET / 2 + NOSE_D))
+    if y == ROWS[1]:  # C4 / C13 (100n) did not fit into the existing pockets
+        a, b = sorted((wx - s * CAP_POCKET[0], wx - s * CAP_POCKET[1]))
+        parts.append(box(a, wy + CAP_POCKET[2], b, wy + CAP_POCKET[3]))
     cuts.append(unary_union(parts))
 for y in ROWS:      # side view LEDs in the centre strip
     x0, y0, x1, y1 = SV_POCKET
