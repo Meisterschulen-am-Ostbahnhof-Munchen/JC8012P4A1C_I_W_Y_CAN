@@ -71,6 +71,26 @@ open.
 
 ## Mechanics
 
+### Modifications of the display cover (test assembly 2026-12-22)
+
+The display cover (black plastic cover over the display board) has to be modified
+for the CAN board v3:
+
+1. **One cutout** in the edge of the cover above J1, so the IDC socket and the
+   ribbon cable to the D-Sub pass (cut two slits, break the piece out, deburr).
+2. **Remove all ribs (Stege)**, both on the inside of the cover and on the outer
+   edge of the housing (pinch them off flush with side cutters).
+
+Dimensions and position of the cutout: to be measured on the modified cover.
+
+| cutout above J1 / IDC socket | edge of the cover, outside |
+|---|---|
+| ![cutout](docs/cover_cutout.jpg) | ![edge outside](docs/cover_edge_outside.jpg) |
+
+| inside, ribs pinched off | fitting the cover |
+|---|---|
+| ![inside](docs/cover_inside_ribs_removed.jpg) | ![fitting](docs/cover_fitting.jpg) |
+
 - All parts on the top side (SMT only), nothing on the bottom side
 - Stack height: cover 14 mm − display board 1.5 mm − M2 standoffs 3 mm −
   addon board 1.5 mm ≈ 8 mm free above the addon board
