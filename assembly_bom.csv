@@ -1,6 +1,6 @@
 "Pos","Qty","Part","Manufacturer","MPN","Note"
 "1","4","Screw M2x6","","","addon board H1-H4 to display standoffs S1-S4, no washer (1.9 mm thread engagement in the 2.5 mm blind thread)"
-"2","1","FFC 14 pin, 0.5 mm pitch, type B (contacts on opposite sides), length TBD (next shorter standard length than 50 mm)","Wurth Elektronik","","CAN board v3 J2 to FPC4 EXTEND2 of the display board, pin 1 to pin 1 (pcbs/can_power_v3/README.md)"
+"2","1","FFC 14 pin, 0.5 mm pitch, 50 mm, type 2 (contacts on opposite sides)","Wurth Elektronik","687714050002","CAN board v3 J2 to FPC4 EXTEND2 of the display board, pin 1 to pin 1; fits well on the real part (2026-12-22)"
 "3","1","D-Sub 9 female, IDC for 1.27 mm ribbon cable, without nuts","Wurth Elektronik","618009221923","CAN cable, D-Sub side; from inside over the threads of the jackposts 7, fixed with the nuts 20. The shell is flush with the frame wall outside. Use the strain relief."
 "4","1","IDC socket 2x5, 2.54 mm, with strain relief (WR-BHD)","Wurth Elektronik","61201023021","CAN cable, J1 side, position 10 closed with a coding plug"
 "5","1","Coding plug for IDC socket","","","closes position 10 (pin 10 of J1 is cut off)"

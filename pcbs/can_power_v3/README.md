@@ -103,9 +103,8 @@ FPC4 (153.4, measured on the test assembly) to keep clear of the H2 land. The
 
 FFC: 14 pin, 0.5 mm pitch, **type B (contacts on opposite sides)**, same
 orientation as before (both connectors bottom-contact ZIF, opening towards the
-edge), so pin 1 connects to pin 1. With J2 at the edge the 180° loop is shorter
-than the 50 mm of 687714050002: the next shorter standard length is still to be
-chosen on the real part.
+edge), so pin 1 connects to pin 1. **Würth 687714050002, 50 mm, type 2 (contacts on
+opposite sides)**: tried on the real part (2026-12-22), fits well.
 
 ### J4: 5 V to the keypad
 
@@ -231,7 +230,6 @@ schematic: [docs/JC8012P4A1C_I_W_Y_CAN_v3_schematic.pdf](docs/JC8012P4A1C_I_W_Y_
 
 ## Open points
 
-- FFC J2 ↔ FPC4: length (next shorter standard length than 50 mm) and fit of
-  the loop on the real part.
+- ~~FFC J2 ↔ FPC4~~: 687714050002 (50 mm, type 2) fits well on the real part.
 - Check the position of J2 against FPC4 (photo measurement ±1 mm).
 - Cable J4 ↔ keypad: length, path through the cable groove of the frame.
