@@ -84,7 +84,7 @@ on the left seen from behind.
 ## Variant 2: frame with keypad chamber
 
 `frame_keypad.step` and `frame_keypad.stl`: the same frame with a chamber on +x for the keypad
-`../keypad` (12 keys). Close it with the wide back plate `../backplate_keypad`.
+`../pcbs/keypad_v3` (12 keys, backlit). Close it with the wide back plate `../backplate_keypad`.
 
 | front (foil hidden) | from behind, keypad mounted |
 |---|---|

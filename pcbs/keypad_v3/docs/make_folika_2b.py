@@ -1,7 +1,7 @@
-"""Cutting / print drawing for Folika, keypad variant 2b (backlit).
+"""Cutting / print drawing for Folika, backlit keypad (keypad_v3, foil unchanged since variant 2b).
 
 python make_folika_2b.py  ->  folika_keypad_12_2b.pdf and folika_keypad_12_2b.dxf
-Needs PyMuPDF and shapely. The school logo is copied from ../../keypad/docs/folika_keypad_12.pdf.
+Needs PyMuPDF and shapely. The school logo is copied from logo_source_folika_keypad_12.pdf (foil of the first keypad).
 Geometry in mm, origin = keypad centre, y up (front view). PCB: x = 150 + x, y = 100 - y.
 """
 import os
@@ -10,7 +10,7 @@ from shapely.geometry import box, Point
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORIG = os.path.join(HERE, "..", "..", "keypad", "docs", "folika_keypad_12.pdf")
+ORIG = os.path.join(HERE, "logo_source_folika_keypad_12.pdf")
 MM = 72 / 25.4
 
 W, H, R = 48.0, 150.0, 1.5

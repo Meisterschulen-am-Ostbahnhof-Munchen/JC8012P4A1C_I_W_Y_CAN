@@ -2,7 +2,7 @@
 # make_assembly.py, with position balloons and parts list.
 # Run:  python make_assembly_pdf.py        (needs PyMuPDF and Pillow)
 # Output: JC8012P4A1C_assembly_variant1.pdf, JC8012P4A1C_assembly_variant2_keypad.pdf
-# Position numbers 1-21 are those of ../assembly_bom.csv, letters A-E are the main parts.
+# Position numbers 1-22 are those of ../assembly_bom.csv, letters A-E are the main parts.
 import os, csv, json, math, datetime
 import pymupdf
 from PIL import Image, ImageFilter
@@ -16,15 +16,15 @@ BLK = (0, 0, 0); GRY = (0.45, 0.45, 0.45); LGR = (0.92, 0.92, 0.92)
 
 MAIN = {
     "A": ("1", "Display Guition JC8012P4A1C, 10.1\", ESP32-P4, with display cover", "Guition", "JC8012P4A1C_I_W_Y"),
-    "B": ("1", "CAN addon board pcbs/can_power/, under the display cover on S1-S4", "", "JC8012P4A1C_I_W_Y_CAN"),
+    "B": ("1", "CAN addon board pcbs/can_power_v3/, under the display cover on S1-S4", "", "JC8012P4A1C_I_W_Y_CAN"),
     "C1": ("1", "Frame, 3D printed, mechanics/frame.stl", "", ""),
     "C2": ("1", "Frame with keypad chamber, 3D printed, mechanics/frame_keypad.stl", "", ""),
     "D1": ("1", "Back plate PCB pcbs/backplate/, with VESA spacers H1-H4", "", ""),
     "D2": ("1", "Back plate PCB pcbs/backplate_keypad/, with VESA spacers H1-H4", "", ""),
-    "E": ("1", "Keypad PCB pcbs/keypad/ (keys F1-F12, spacers H1-H4)", "", ""),
+    "E": ("1", "Keypad PCB pcbs/keypad_v3/ (keys F1-F12, backlit, spacers H1-H4)", "", ""),
 }
-NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21"}
-KEYPAD_ONLY = {"16", "17", "18", "19", "21"}
+NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21", "22"}
+KEYPAD_ONLY = {"16", "17", "18", "19", "21", "22"}
 
 
 def bom():
@@ -150,7 +150,7 @@ class Sheet:
             for i, ln in enumerate(lines):
                 self.text(x0 + cols[2] + 1, y + 3.3 + i * rh * 0.8, ln, 6.5, col)
             y += hh
-        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-21 as in assembly_bom.csv (notes there).", 6.5, GRY)
+        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-22 as in assembly_bom.csv (notes there).", 6.5, GRY)
         return y
 
 

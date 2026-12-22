@@ -7,7 +7,7 @@ board net. It also supplies 5 V to the display board.
 
 KiCad 10 project. Project-local libraries are in `lib/`.
 
-Third generation, made from `../can_power` (Rev B) after
+Third generation, made from the CAN board Rev B (removed, see git history) after
 [../../concepts/connector_swap.md](../../concepts/connector_swap.md): the CAN
 board moves from FPC3 to **FPC4 "EXTEND2"** (the keypad takes FPC3), J2 sits at
 the top edge in line with FPC4, and **J4** supplies 5 V to the keypad

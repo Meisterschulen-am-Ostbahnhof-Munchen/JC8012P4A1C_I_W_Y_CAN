@@ -1,6 +1,6 @@
 """Textures for the Blender rendering (python make_textures.py, needs PyMuPDF and Pillow).
 
-- tex/foil.png:   print of the keypad foil, cut from ../../pcbs/keypad/docs/folika_keypad_12.pdf
+- tex/foil.png:   print of the keypad foil, cut from ../../pcbs/keypad_v3/docs/folika_keypad_12_2b.pdf
                   (1:1 drawing, foil outline 48 x 150 mm at x 31..79, y 73..223 mm of the page)
 - tex/screen.png: espVT screen "GNSS / Teilbreiten" redrawn at 1280 x 800 (the display resolution)
 """
@@ -16,7 +16,7 @@ MM = 72 / 25.4
 
 
 def foil():
-    doc = pymupdf.open(os.path.join(REPO, "pcbs", "keypad", "docs", "folika_keypad_12.pdf"))
+    doc = pymupdf.open(os.path.join(REPO, "pcbs", "keypad_v3", "docs", "folika_keypad_12_2b.pdf"))
     # 0.3 mm inside the outline, so the magenta cutting line is not in the picture
     clip = pymupdf.Rect(31.3 * MM, 73.3 * MM, 78.7 * MM, 222.7 * MM)
     pix = doc[0].get_pixmap(clip=clip, dpi=600)

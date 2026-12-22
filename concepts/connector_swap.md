@@ -59,7 +59,7 @@ Voltage domains:
   mV), also when the SD card is not used. Keep it at 3.3 V: SD card without
   UHS-I (1.8 V switching).
 - **LED data on GPIO2** (fixed 3.3 V): the 74AHCT1G125 needs V_IH ≥ 2.0 V, so
-  GPIO48 would fail at 1.8 V. R1 100k pull-down at the input as on `keypad_2b`.
+  GPIO48 would fail at 1.8 V. R1 100k pull-down at the input.
 - 5 V for the LEDs: 2 pin cable from the CAN board. VDDA is not meant for the
   LED current and is only 3.3 V (2121 need at least 4.2 V).
 

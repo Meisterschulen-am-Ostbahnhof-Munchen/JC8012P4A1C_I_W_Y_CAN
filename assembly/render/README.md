@@ -15,7 +15,7 @@ the screen shows the espVT page "GNSS / Teilbreiten".
 Blender 5.3, FreeCAD 1.1, Python with PyMuPDF and Pillow.
 
 1. `python make_textures.py`: `tex/foil.png` from
-   `../../pcbs/keypad/docs/folika_keypad_12.pdf` (the foil outline of the 1:1 drawing) and
+   `../../pcbs/keypad_v3/docs/folika_keypad_12_2b.pdf` (the foil outline of the 1:1 drawing) and
    `tex/screen.png` (screen redrawn at 1280 × 800).
 2. Export the parts as STL (frame coordinates, mm) into `cache/variant<n>/`
    (not in the repository), in `..`:
