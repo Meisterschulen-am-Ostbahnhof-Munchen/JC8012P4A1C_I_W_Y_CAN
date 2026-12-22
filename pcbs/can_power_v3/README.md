@@ -79,7 +79,9 @@ The display cover (black plastic cover over the display board) has to be modifie
 for the CAN board v3:
 
 1. **One cutout** in the edge of the cover above J1, so the IDC socket and the
-   ribbon cable to the D-Sub pass (two saw cuts, then break out the web between them and deburr).
+   ribbon cable to the D-Sub pass (two saw cuts through the side wall of the cover, as deep as the side wall
+   is high, i.e. down to the top wall; then bend the tab between them off at the fold
+   between side wall and top wall, the edge is the predetermined breaking point; deburr).
 2. **Remove all ribs (Stege)**, both on the inside of the cover and on the outer
    edge of the housing (pinch them off flush with side cutters).
    **Keep the 4 latches (Nasen)** that hold the cover on the housing, do not pinch
