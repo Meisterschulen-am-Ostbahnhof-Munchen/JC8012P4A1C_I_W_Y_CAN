@@ -105,7 +105,7 @@
 		)
 		(uuid "29b9a275-114a-4fa3-adb8-a2076ea35de4")
 	)
-	(text "• Blatt 3 / 3: Tastenmatrix & FFC-Anschluss"
+	(text "• Blatt 3 / 3: Tastenmatrix & Stiftleisten J3 / J4"
 		(exclude_from_sim no)
 		(at 25.4 106 0)
 		(effects
@@ -372,7 +372,7 @@
 		)
 		(uuid "f252362a-8afa-4ce7-ae88-218dfaa90806")
 	)
-	(text "  3 × 4 Matrix mit 12 Tastern und Dioden, J1 (FFC zum Display-Board), Befestigung H1–H4"
+	(text "  3 × 4 Matrix mit 12 Tastern und Dioden, J3 / J4 (zur Tochterplatine mit FFC J1), Befestigung H1–H4"
 		(exclude_from_sim no)
 		(at 28 111 0)
 		(effects
@@ -383,7 +383,7 @@
 		)
 		(uuid "fa2710a9-e315-406f-a935-06a902be690e")
 	)
-	(text "Taster, Dioden & J1"
+	(text "Taster, Dioden & J3 / J4"
 		(exclude_from_sim no)
 		(at 74 168.5 0)
 		(effects

@@ -4,12 +4,14 @@ Third generation of the keypad, made after the concept
 [../../concepts/connector_swap.md](../../concepts/connector_swap.md): the keypad hangs on
 **FPC3 "EXTEND1"** of the display board (the CAN board v3 moves to FPC4), key matrix **and**
 LED data run on the one FFC, and J1 sits directly under the cable groove of the frame, so
-the FFC needs no 90° fold. Successor of the keypads of variant 2 (12 keys) and 2b (backlight
+the FFC needs no 90° fold. J1, J2 and the level shifter sit on a small **daughter board**
+([../keypad_v3_daughter](../keypad_v3_daughter)) that plugs onto two 2 x 3 pin headers J3 / J4 on the
+back of the keypad: both boards are assembled from one side only and can be reflowed on a hot plate. Successor of the keypads of variant 2 (12 keys) and 2b (backlight
 with WL-ICLED); the earlier revisions are removed from the repository (git history). KiCad 10 project.
 
 ![keypad](docs/keypad_iso.png)
 
-| front (keys, LEDs) | back (J1, J2, level shifter, capacitors) |
+| front (keys, LEDs, all 100n) | back (only the pin headers J3 / J4 for the daughter board) |
 |---|---|
 | ![front](docs/keypad_front.png) | ![back](docs/keypad_back.png) |
 
@@ -30,11 +32,35 @@ described below. Foil and plexiglass files (from variant 2b, unchanged):
   through the groove under the back plate, down the wall of the keypad chamber and straight into J1.
 - **J2 = Würth WR-WTB 653104131822 (4 pin)**, the same socket as J3 (5 V to the display) on the
   CAN board, for **5 V only**: pin 1 +5V, pin 4 GND, pins 2/3 free. The 3 pin socket of 2b is gone.
-- U1, R1, R2, C1, C2 moved above J1.
+- **2026-12-22: daughter board.** J1, J2, U1, R1, R2, C1, C2 moved to the daughter board
+  [../keypad_v3_daughter](../keypad_v3_daughter). The keypad back only carries the two SMD pin
+  headers J3 (top) and J4 (bottom), Würth WR-PHD 61030621121 (2 x 3, 2.54 mm); the daughter board
+  sits on them with two bottom entry sockets 610306243021. The 18 x 100n C3-C20 moved to the front
+  (C3-C14 sat on the 3 mm ledge of the frame where the PCB rests), each pad with its own via to the
+  GND / +5V plane. **The keypad is now assembled from the front only, plus J3 / J4 on the back.**
 
-## J1 / FPC3 "EXTEND1"
+## J3 / J4 (to the daughter board)
 
-Würth WR-FPC 68711414522 (14 pin, 0.5 mm, bottom contact) on the back. The GPIO list is only
+Würth WR-PHD 61030621121, SMD pin header 2 x 3, 2.54 mm, insulator 2.54 mm, pins 6 mm. Seen from the
+back: J3 centre x 142.5 / y 48.0, J4 centre x 143.5 / y 81.0 (PCB coordinates). The same pin numbers
+are on the sockets of the daughter board.
+
+| Pin | J3 (top) | J4 (bottom) |
+|---|---|---|
+| 1 | GND | GND |
+| 2 | +5V | +5V |
+| 3 | IN0 | IN1 |
+| 4 | IN2 | OUT1 |
+| 5 | LD0 (LED data 5 V into LED1) | IN3 |
+| 6 | OUT0 | OUT2 |
+
+Stack: header insulator 2.54 mm + daughter board 1.6 mm + socket 4.7 mm, about 8.9 mm in total behind
+the keypad PCB (18 mm free behind the keypad). The 12 pins give a stable seat, the daughter board
+probably needs no extra fixing.
+
+## J1 / FPC3 "EXTEND1" (on the daughter board)
+
+Würth WR-FPC 68711414522 (14 pin, 0.5 mm, bottom contact) on the daughter board. The GPIO list is only
 valid with a cable that connects pin n to pin n.
 
 | J1 / FPC3 pin | GPIO | Net | Use |
@@ -158,10 +184,10 @@ the SD card is not used. Keep it at 3.3 V: SD card without UHS-I (no switching t
 is overdriven: the outputs are on the 1.8 V capable domain, three of the inputs on 3.3 V).
 GPIO2-5 are on VDDPST_1 (fixed 3.3 V), so the LED data does not depend on VO4.
 
-## J2 (5 V from the CAN board v3)
+## J2 (5 V from the CAN board v3, on the daughter board)
 
-Würth WR-WTB 653104131822 (4 pin, 1.25 mm, SMT horizontal) on the back below J1, centre
-y = 75.8, opening towards the display edge like J1. Same pinout as J3 of the CAN board:
+Würth WR-WTB 653104131822 (4 pin, 1.25 mm, SMT horizontal) on the daughter board below J1,
+centre y = 78.9, opening towards the display edge like J1. Same pinout as J3 of the CAN board:
 
 | Pin | Signal |
 |---|---|
@@ -178,13 +204,9 @@ The front of J2 is 5.3 mm away from the wall of the keypad chamber, room for the
 
 ## PCB
 
-48 x 150 mm, 1.6 mm, 4 layers: In1.Cu GND plane, In2.Cu +5V plane. J1 fan-out on B.Cu,
-partly under the body of J1 (J1 moved 10 mm towards the middle of the board, body from PCB
-x 139.22): LED data, IN2 and IN0 run to the west on B.Cu, IN1, IN3 and OUT0 change to F.Cu
-below the key S8, OUT1, OUT2 and GND leave J1 to the east. C15-C20 (100 nF of the background LEDs LED13-LED18) sit on the back directly behind their LED, each with its own via pair 1 mm from the supply pins. The IN0
-trunk runs at x = 130.35 next to the LED chain. Checked in FreeCAD with `frame_keypad.step`
-(J1 at x 129.22): J1 0.5 mm, J2 5.3 mm from the frame; the chamber is free from 128.7.
-ERC, DRC and schematic parity: no errors.
+48 x 150 mm, 1.6 mm, 4 layers: In1.Cu GND plane, In2.Cu +5V plane. Front: keys, diodes, LEDs,
+spacers and all 100n (C3-C20). Back: only J3 / J4, the matrix and LED nets are routed to them on
+B.Cu / F.Cu. ERC, DRC and schematic parity: no errors.
 
 ## Parts
 
@@ -193,33 +215,27 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_ibom.html](production/JC8012P4
 
 | Ref | Part |
 |---|---|
-| S1-S12, D1-D12, H1-H4, J1 | as variant 2 |
+| S1-S12, D1-D12, H1-H4 | as variant 2 |
+| J3, J4 | Würth WR-PHD 61030621121 (SMD pin header 2 x 3, 2.54 mm) |
 | LED1-LED12 | Würth WL-ICLED 1312121320437 (2121, RGB, 12 bit) |
 | LED13-LED18 | Würth WL-ICLED 1313210530000 (side view 3210, RGB) |
-| J2 | Würth WR-WTB 653104131822 |
-| U1 | TI SN74AHCT1G125DBVR (SOT-23-5) |
-| R1 | 100k 0603, R2 33 R 0603 (Yageo) |
-| C1 | 10 µF 50 V 1210 Würth 885012209073 |
-| C2-C20 | 100 nF 0603 Würth 885012206095 |
+| C3-C20 | 100 nF 0603 Würth 885012206095 |
+
+J1, J2, U1, R1, R2, C1, C2 and the sockets: see [../keypad_v3_daughter](../keypad_v3_daughter).
 
 ## Manufacturing
 
 Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (4 layers, 1.6 mm).
-Two sided assembly: back first (J1, J2, U1, R1, R2, C1, C2), then the front.
-
-**2026-12-22, in work (gerbers / iBOM not yet regenerated):** the 18 x 100n C3-C20 moved
-from the back to the front (C3-C14 sat on the 3 mm ledge of the frame where the PCB rests),
-each pad with its own via to the GND / +5V plane. Next step: a daughter board with J1, J2,
-U1, R1, R2, C1, C2 on a Würth WR-PHD 2x6 (pin header 61031221121 SMD on the keypad back,
-bottom entry socket 610312243021 on the daughter board, stack about 8.9 mm, 18 mm free),
-so both boards can be reflowed on a hot plate from one side. Nets over the header: +5V x2,
-GND x2, LD0, OUT0-OUT2, IN0-IN3. Commands as
-for the back plate (see `../backplate/README.md`) with the project name `JC8012P4A1C_keypad_v3`
-and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
+Assembly: front (keys, diodes, LEDs, 100n, spacers), then J3 / J4 on the back (SMD, easy to
+solder by hand). Commands as for the back plate (see `../backplate/README.md`) with the project
+name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
 
 ## Open points
 
+- J1 now sits about 8.9 mm further back (on the daughter board): check on the frame that the FFC
+  still comes straight from the cable groove into J1 and that the daughter board clears the back plate.
 - FFC from FPC3 to J1: 152 mm or 200 mm (2026-12-22, exact length is being measured on the
   test assembly); type (contacts on the same or opposite sides) still to be checked; pin 1 must end on pin 1 (pin 1 of J1 is at the end towards J2).
+- No 3D models for J3 / J4 and the sockets yet.
 - Check on the real frame that the J2 plug and the 2 wires fit between J2 and the chamber wall.
 - Firmware: new pins, VO4 at 3.3 V, RMT encoder for the mixed chain (48 bit / 24 bit).

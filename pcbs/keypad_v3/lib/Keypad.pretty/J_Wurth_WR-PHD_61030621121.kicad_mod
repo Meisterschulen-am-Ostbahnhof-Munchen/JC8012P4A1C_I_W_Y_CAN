@@ -1,0 +1,141 @@
+(footprint "J_Wurth_WR-PHD_61030621121"
+	(version 20260206)
+	(generator "make_wrphd.py")
+	(layer "F.Cu")
+	(descr "Wurth WR-PHD 2.54mm SMT dual pin header 2x3, 61030621121")
+	(tags "WR-PHD 2.54 dual SMT")
+	(property "Reference" "REF**"
+		(at 0 -5.5 0)
+		(layer "F.SilkS")
+		(uuid "37eb6328-cae9-429d-a33e-94cb83a5a83e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "J_Wurth_WR-PHD_61030621121"
+		(at 0 5.5 0)
+		(layer "F.Fab")
+		(uuid "e0988777-b42c-4df8-b3e7-671ff9471671")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.we-online.com/components/products/datasheet/61030621121.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "acff9240-1b83-4325-aea7-b8b6d6e24a21")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "WR-PHD 2.54 mm SMT dual pin header 2x3, insulator 2.54 mm, pins 6 mm"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0bd50f0e-ecb0-4df4-a7bf-683e5fb0253a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.81 -2.54)
+		(end 3.81 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b6d3fb22-7f4f-4333-83e0-f83907cf8a06")
+	)
+	(fp_line
+		(start -3.81 1.54)
+		(end -2.81 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "96acf2f9-d55d-458e-a820-28035650d587")
+	)
+	(fp_rect
+		(start -4.06 -4.5)
+		(end 4.06 4.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cff87627-30c3-4429-aa91-f14273a1504a")
+	)
+	(fp_circle
+		(center -2.54 4.75)
+		(end -2.39 4.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "cd2fe5db-db81-4a34-bbf2-b55232cc452b")
+	)
+	(pad "1" smd roundrect
+		(at -2.54 2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "5ef2e53f-ff38-4acf-af49-454a7a035323")
+	)
+	(pad "2" smd roundrect
+		(at -2.54 -2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "718f02a7-171d-4d77-943a-17d42294f2d1")
+	)
+	(pad "3" smd roundrect
+		(at 0 2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "36bdbf96-28cc-4fc5-a128-6d562798f984")
+	)
+	(pad "4" smd roundrect
+		(at 0 -2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "e477f3be-f97e-43b7-97b6-ae2196dd6d39")
+	)
+	(pad "5" smd roundrect
+		(at 2.54 2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "c17f5cfe-b689-4948-9f93-dea4c445dd2b")
+	)
+	(pad "6" smd roundrect
+		(at 2.54 -2.7)
+		(size 1 3.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(uuid "fbf7b894-47f9-4d80-93b1-ccc701bbfe83")
+	)
+	(embedded_fonts no)
+)

@@ -93,8 +93,6 @@ sockets in with **UHU POLYMAX**.
 |---|---|
 | ![front](docs/frame_keypad_front.png) | ![back](docs/frame_keypad_back.png) |
 
-![J1, lugs and cable slot from behind](docs/frame_keypad_j1.png)
-
 - Total width 296.9 mm (chamber 54.1 mm). The frame no longer fits a printer
   with a 256 mm bed.
 - Partition 2 mm between the display shell (0.5 mm gap) and the keypad pocket,
