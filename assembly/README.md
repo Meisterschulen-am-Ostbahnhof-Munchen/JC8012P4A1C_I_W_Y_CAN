@@ -19,6 +19,13 @@ Positions 1-20 are those of [../assembly_bom.csv](../assembly_bom.csv)
 (the notes there give lengths, torques and cable details). Letters are the
 main parts: A display, B CAN board, C frame, D back plate, E keypad PCB.
 
+## Test assembly (2026-12-22)
+
+Keypad frame with display, CAN board v3 under the modified display cover, speaker, ribbon
+cable to the D-Sub and the three USB adapter cables (tied to the frame), back plate off:
+
+![test assembly from behind, back plate off](img/test_assembly_back_open.jpg)
+
 ## Make the drawings again
 
 1. `freecad.exe make_assembly.py` (FreeCAD 1.1, the GUI is needed for the

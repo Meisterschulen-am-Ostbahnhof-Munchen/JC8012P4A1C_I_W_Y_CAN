@@ -4,7 +4,8 @@ Third generation of the keypad, made after the concept
 [../../concepts/connector_swap.md](../../concepts/connector_swap.md): the keypad hangs on
 **FPC3 "EXTEND1"** of the display board (the CAN board v3 moves to FPC4), key matrix **and**
 LED data run on the one FFC, and J1 sits directly under the cable groove of the frame, so
-the FFC needs no 90° fold. Based on `../keypad_2b` (backlight with WL-ICLED). KiCad 10 project.
+the FFC needs no 90° fold. Successor of the keypads of variant 2 (12 keys) and 2b (backlight
+with WL-ICLED); the earlier revisions are removed from the repository (git history). KiCad 10 project.
 
 ![keypad](docs/keypad_iso.png)
 
@@ -15,10 +16,10 @@ the FFC needs no 90° fold. Based on `../keypad_2b` (backlight with WL-ICLED). K
 Schematic: [docs/JC8012P4A1C_keypad_v3_schematic.pdf](docs/JC8012P4A1C_keypad_v3_schematic.pdf).
 
 The front side (keys, diodes, LEDs, spacers), the key matrix, the LED chain, the sandwich with
-plexiglass and foil and the mounting in the frame are the same as in `../keypad_2b/README.md`
-and `../keypad/README.md`. The foil and plexiglass files of variant 2b are used unchanged:
-[../keypad_2b/docs/folika_keypad_12_2b_print.pdf](../keypad_2b/docs/folika_keypad_12_2b_print.pdf),
-[../keypad_2b/docs/folika_keypad_12_2b.dxf](../keypad_2b/docs/folika_keypad_12_2b.dxf).
+plexiglass and foil and the mounting in the frame are unchanged from the earlier revisions and
+described below. Foil and plexiglass files (from variant 2b, unchanged):
+[docs/folika_keypad_12_2b_print.pdf](docs/folika_keypad_12_2b_print.pdf),
+[docs/folika_keypad_12_2b.dxf](docs/folika_keypad_12_2b.dxf).
 
 ## What is new compared to 2b
 
@@ -50,7 +51,25 @@ valid with a cable that connects pin n to pin n.
 | 11, 12 | – | – | **not connected**: I²C of the audio codec on the display board |
 | 13, 14 | – | – | VDDA, not used |
 
-The matrix (which key is OUT x / IN y) is unchanged, see `../keypad/README.md`.
+Key numbering as on the CCI 60 terminal, seen from the front: F1-F6 in the
+outer (right) column, F7-F12 in the column next to the display, each top to
+bottom. The reference designators follow it: Sn is key Fn, Dn its diode.
+3 x 4 matrix with one diode per key (no ghost keys), read by
+[keyboard_button](https://docs.espressif.com/projects/esp-iot-solution/en/latest/input_device/keyboard_button.html)
+of esp-iot-solution: the outputs drive high one after another, the inputs use the
+internal pull-down (`active_level = 1`).
+
+| Row | left column, next to the display | right column, outer |
+|---|---|---|
+| 1 | F7 OUT0 / IN0 | F1 OUT0 / IN1 |
+| 2 | F8 OUT0 / IN2 | F2 OUT0 / IN3 |
+| 3 | F9 OUT1 / IN0 | F3 OUT1 / IN1 |
+| 4 | F10 OUT1 / IN2 | F4 OUT1 / IN3 |
+| 5 | F11 OUT2 / IN0 | F5 OUT2 / IN1 |
+| 6 | F12 OUT2 / IN2 | F6 OUT2 / IN3 |
+
+Key pitch 22.56 mm vertical (active area of the LCD 135.36 mm / 6, so every key
+is level with one soft key field of the screen) and 24 mm horizontal.
 
 ### Firmware
 
@@ -65,8 +84,68 @@ keyboard_btn_config_t cfg = {
     .ticks_interval = 500,
     .enable_power_save = false,
 };
-// LED chain: RMT on GPIO2 (encoder as described in ../keypad_2b/README.md)
+// LED chain: RMT on GPIO2 (encoder below)
 ```
+
+### LED chain
+
+| LED | index | position |
+|---|---|---|
+| LED1-LED6 | 0-5 | windows of F7-F12 (left column, top to bottom) |
+| LED7-LED12 | 6-11 | windows of F6-F1 (right column, bottom to top) |
+| LED13-LED18 | 12-17 | background, side views in the centre strip, top to bottom |
+
+The 2121 take 48 bit per LED (per colour 4 bit current + 12 bit PWM), the side views
+24 bit (8 bit per colour, like WS2812). Both use the same bit timing (T0H 0.3 µs,
+T1H 0.9 µs, period 1.2 µs). The chain therefore needs its own encoder (RMT) instead of
+the stock `led_strip` component: 12 x 48 bit, then 6 x 24 bit, then the reset
+(at least 200 µs, the side views need it; the 2121 need 50 µs). Night: current gain 0-1
+and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
+**BI** (bypass input) of the 2121 is tied to GND, the bypass is not used.
+
+## Sandwich, plexiglass and foil
+
+| Layer | Thickness |
+|---|---|
+| PU foil, printed, 3M 468MP adhesive, no adhesive in the key fields | rest |
+| plexiglass 3 mm with pockets for the keys, 3M 300LSE adhesive | 3.0 mm + adhesive |
+| PCB FR4 | 1.6 mm |
+| **total (flat part, measured at the edge)** | **5.5 mm** |
+
+- Outline 48 x 150 mm, corner radius 1.5 mm, the same for foil, plexiglass and PCB.
+- Plexiglass (glass clear): 16.3 x 16.3 mm pockets for the keys, dia 6.6 mm holes for the
+  spacers H1-H4, a notch 5.8 x 1.45 mm per pocket for the diode, merged with a 3 x 3 mm
+  pocket for the window LED at the outer top corner, and 6 pockets 3.8 x 1.85 mm in the
+  centre strip for the side views.
+- Foil: window dia 3 mm, translucent white, centre 8.6 mm beside and 9.6 mm above the key
+  centre. Key fields and the grey background printed translucent (no opaque underprint),
+  labels black. No adhesive over the windows (dia 4 mm). The actuator (4.3 mm above the
+  PCB) pushes the foil about 0.4 mm outwards.
+- Drawing for Folika (1:1, A4) and DXF: [docs/folika_keypad_12_2b.pdf](docs/folika_keypad_12_2b.pdf),
+  [docs/folika_keypad_12_2b.dxf](docs/folika_keypad_12_2b.dxf), made by `docs/make_folika_2b.py`
+  (PyMuPDF + shapely; the school logo comes from `docs/logo_source_folika_keypad_12.pdf`).
+- Print file, foil only: print image with 2 mm bleed and the cut line as a magenta hairline,
+  1:1 on a 58 x 160 mm page, labels and logo as curves (CorelDraw imports it directly):
+  [docs/folika_keypad_12_2b_print.svg](docs/folika_keypad_12_2b_print.svg),
+  [docs/folika_keypad_12_2b_print.pdf](docs/folika_keypad_12_2b_print.pdf).
+- Make a sample first and check how the light spreads and the colours look.
+
+## Mounting in the frame
+
+- The sandwich lies in a pocket of the frame. The foil is **2 mm behind the
+  glass front** of the display (z = 23 in frame coordinates, glass z = 25), the
+  domes over the actuators stay about 1.5 mm behind the glass plane, so nothing
+  is pressed when the unit lies on its front. The frame edge protects the edge
+  of the foil.
+- The back of the PCB rests on a ledge of the frame (z = 17.5).
+- H1-H4: Würth WA-SMSI 9774030151R, SMD steel spacers M2.5, L 3 mm, soldered on
+  the front side in the same reflow run as the keys. They sit in the holes of
+  the plexiglass, 0.1 mm or more below the foil.
+- Screws **M2.5 x 10 with washer ISO 7089 M2.5** (0.5 mm) from behind through the
+  5.5 mm lugs of the frame and the PCB into the spacers (2.4 mm thread engagement,
+  tip 0.6 mm below the top of the spacer). **Do not use longer screws and do not
+  leave the washer out**, the tip would reach the foil. Max. 0.35 Nm (spacer).
+- The key forces go into the ledge, the screws only hold the sandwich.
 
 **VO4 must be switched on at 3.3 V before the matrix is scanned.** GPIO39-48 are supplied
 from ESP_LDO_VO4 (VDDPST_5, the same supply as the SD card). VO4 is off after reset and is only
@@ -123,7 +202,7 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_ibom.html](production/JC8012P4
 ## Manufacturing
 
 Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (4 layers, 1.6 mm).
-Two sided assembly as variant 2b: back first (J1, J2, U1, R, C), then the front. Commands as
+Two sided assembly: back first (J1, J2, U1, R, C), then the front. Commands as
 for the back plate (see `../backplate/README.md`) with the project name `JC8012P4A1C_keypad_v3`
 and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
 

@@ -7,11 +7,13 @@ board net. It also supplies 5 V to the display board.
 
 KiCad 10 project. Project-local libraries are in `lib/`.
 
-Third generation, made from `../can_power` (Rev B) after
+Third generation, made from the CAN board Rev B (removed, see git history) after
 [../../concepts/connector_swap.md](../../concepts/connector_swap.md): the CAN
 board moves from FPC3 to **FPC4 "EXTEND2"** (the keypad takes FPC3), J2 sits at
 the top edge in line with FPC4, and **J4** supplies 5 V to the keypad
 `../keypad_v3`. Silkscreen "Rev v3  2026-12".
+
+**Status: tested on the test assembly (2026-12-22), works.**
 
 ![3D view](docs/board_3d_iso.png)
 
@@ -46,6 +48,12 @@ adapter cable 481595 (D-Sub 9 male to In-Cab CPC-9 female).
 
 CAN_L (1/2) and CAN_H (4/7) are connected on the board to loop the bus through.
 
+The ribbon cable can be **extremely short**: J1 sits right next to the frame wall with the
+D-Sub, **40-50 mm** of cable between IDC socket and D-Sub are enough (test assembly 2026-12-22,
+red wire = pin 1 at the top of the socket, plugged straight onto the corrected J1).
+
+![Ribbon cable J1 to the D-Sub on the test assembly](docs/ribbon_j1_dsub.jpg)
+
 **Pin numbering:** J1 is numbered like the IDC socket 61201023021: pin 1 and
 all odd pins are in the upper row (away from the PCB, pin tips away from the
 body of J1), the even pins in the lower row. Pin 1 is at the end towards J3
@@ -64,6 +72,36 @@ turned, ECU_PWR (12 V) would end up on CAN_L and the board GND would stay
 open.
 
 ## Mechanics
+
+### Modifications of the display cover (test assembly 2026-12-22)
+
+The display cover (black plastic cover over the display board) has to be modified
+for the CAN board v3:
+
+1. **One cutout** in the edge of the cover above J1, so the IDC socket and the
+   ribbon cable to the D-Sub pass (two saw cuts through the side wall of the cover, as deep as the side wall
+   is high, i.e. down to the top wall; then bend the tab between them off at the fold
+   between side wall and top wall, the edge is the predetermined breaking point; deburr).
+2. **Remove all ribs (Stege)**, both on the inside of the cover and on the outer
+   edge of the housing (pinch them off flush with side cutters).
+   **Keep the 4 latches (Nasen)** that hold the cover on the housing, do not pinch
+   them off.
+
+With the ribs gone, the cover goes on **with the USB-C cables plugged in** (the three
+USB-C plugs of the display board stay in while the cover is mounted):
+
+![cover mounted with the USB-C cables plugged in](docs/cover_usb_plugged.jpg)
+
+Cutout: depth = full height of the side wall (see 1.). Still open: width (distance
+between the two saw cuts) and position (distance of the first cut from a corner of the cover).
+
+| cutout above J1 / IDC socket | edge of the cover, outside |
+|---|---|
+| ![cutout](docs/cover_cutout.jpg) | ![edge outside](docs/cover_edge_outside.jpg) |
+
+| inside, ribs pinched off | fitting the cover |
+|---|---|
+| ![inside](docs/cover_inside_ribs_removed.jpg) | ![fitting](docs/cover_fitting.jpg) |
 
 - All parts on the top side (SMT only), nothing on the bottom side
 - Stack height: cover 14 mm − display board 1.5 mm − M2 standoffs 3 mm −
@@ -103,9 +141,10 @@ FPC4 (153.4, measured on the test assembly) to keep clear of the H2 land. The
 
 FFC: 14 pin, 0.5 mm pitch, **type B (contacts on opposite sides)**, same
 orientation as before (both connectors bottom-contact ZIF, opening towards the
-edge), so pin 1 connects to pin 1. With J2 at the edge the 180° loop is shorter
-than the 50 mm of 687714050002: the next shorter standard length is still to be
-chosen on the real part.
+edge), so pin 1 connects to pin 1. **Würth 687714050002, 50 mm, type 2 (contacts on
+opposite sides)**: tried on the real part (2026-12-22), fits well.
+
+![FFC 687714050002 from J2 to FPC4 "EXTEND2" on the test assembly](docs/ffc_j2_fpc4.jpg)
 
 ### J4: 5 V to the keypad
 
@@ -231,7 +270,6 @@ schematic: [docs/JC8012P4A1C_I_W_Y_CAN_v3_schematic.pdf](docs/JC8012P4A1C_I_W_Y_
 
 ## Open points
 
-- FFC J2 ↔ FPC4: length (next shorter standard length than 50 mm) and fit of
-  the loop on the real part.
+- ~~FFC J2 ↔ FPC4~~: 687714050002 (50 mm, type 2) fits well on the real part.
 - Check the position of J2 against FPC4 (photo measurement ±1 mm).
 - Cable J4 ↔ keypad: length, path through the cable groove of the frame.

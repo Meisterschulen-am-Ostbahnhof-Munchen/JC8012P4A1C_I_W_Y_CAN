@@ -59,7 +59,7 @@ Voltage domains:
   mV), also when the SD card is not used. Keep it at 3.3 V: SD card without
   UHS-I (1.8 V switching).
 - **LED data on GPIO2** (fixed 3.3 V): the 74AHCT1G125 needs V_IH ≥ 2.0 V, so
-  GPIO48 would fail at 1.8 V. R1 100k pull-down at the input as on `keypad_2b`.
+  GPIO48 would fail at 1.8 V. R1 100k pull-down at the input.
 - 5 V for the LEDs: 2 pin cable from the CAN board. VDDA is not meant for the
   LED current and is only 3.3 V (2121 need at least 4.2 V).
 
@@ -275,10 +275,17 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   engages the circumferential groove of the socket body (z = 10-12 from the
   face, section A-A 17.4 x 9.9 mm): holds against pulling out and pushing in; the
   step at the end of the head (z = 15) also takes the plugging force.
+- **Done (2026-12-22):** the pockets in `mechanics/frame_keypad.step` / `.stl` / `.f3d`
+  define the position of the three USB-A sockets exactly. The sockets are glued into
+  the pockets with **UHU POLYMAX** (test assembly).
 - The socket ends are clamped in a pocket in the back face of the frame wall,
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
   short for a straight plug with its strain relief.
+- Test assembly 2026-12-22: three straight USB-C plugs in the display board, cables
+  looped and tied to the frame with cable ties. With the ribs of the display cover
+  removed (see `pcbs/can_power_v3/README.md`, display cover) the plugs stay in while
+  the cover is mounted.
 - Pocket only for one specific cable (overmoulded bodies differ): buy it first,
   measure, then model. Plugging forces go into the pocket, not the cable.
 - Caveats (the cables pass VBUS through): cameras hang on `USB5V_IN` without
