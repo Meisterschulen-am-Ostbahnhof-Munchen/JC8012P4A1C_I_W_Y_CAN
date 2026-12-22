@@ -13,6 +13,8 @@ board moves from FPC3 to **FPC4 "EXTEND2"** (the keypad takes FPC3), J2 sits at
 the top edge in line with FPC4, and **J4** supplies 5 V to the keypad
 `../keypad_v3`. Silkscreen "Rev v3  2026-12".
 
+**Status: tested on the test assembly (2026-12-22), works.**
+
 ![3D view](docs/board_3d_iso.png)
 
 Top view: [docs/board_3d_top.png](docs/board_3d_top.png)
