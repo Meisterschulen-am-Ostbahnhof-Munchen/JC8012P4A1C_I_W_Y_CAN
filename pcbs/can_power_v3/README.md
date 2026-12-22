@@ -83,6 +83,11 @@ for the CAN board v3:
    **Keep the 4 latches (Nasen)** that hold the cover on the housing, do not pinch
    them off.
 
+With the ribs gone, the cover goes on **with the USB-C cables plugged in** (the three
+USB-C plugs of the display board stay in while the cover is mounted):
+
+![cover mounted with the USB-C cables plugged in](docs/cover_usb_plugged.jpg)
+
 Dimensions and position of the cutout: to be measured on the modified cover.
 
 | cutout above J1 / IDC socket | edge of the cover, outside |

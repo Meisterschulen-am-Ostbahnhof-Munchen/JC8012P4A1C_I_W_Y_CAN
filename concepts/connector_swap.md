@@ -279,6 +279,10 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
   short for a straight plug with its strain relief.
+- Test assembly 2026-12-22: three straight USB-C plugs in the display board, cables
+  looped and tied to the frame with cable ties. With the ribs of the display cover
+  removed (see `pcbs/can_power_v3/README.md`, display cover) the plugs stay in while
+  the cover is mounted.
 - Pocket only for one specific cable (overmoulded bodies differ): buy it first,
   measure, then model. Plugging forces go into the pocket, not the cable.
 - Caveats (the cables pass VBUS through): cameras hang on `USB5V_IN` without
