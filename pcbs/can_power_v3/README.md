@@ -80,6 +80,8 @@ for the CAN board v3:
    ribbon cable to the D-Sub pass (cut two slits, break the piece out, deburr).
 2. **Remove all ribs (Stege)**, both on the inside of the cover and on the outer
    edge of the housing (pinch them off flush with side cutters).
+   **Keep the 4 latches (Nasen)** that hold the cover on the housing, do not pinch
+   them off.
 
 Dimensions and position of the cutout: to be measured on the modified cover.
 
