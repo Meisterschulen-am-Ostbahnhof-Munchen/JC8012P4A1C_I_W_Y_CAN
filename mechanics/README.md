@@ -85,6 +85,9 @@ on the left seen from behind.
 
 `frame_keypad.step` and `frame_keypad.stl`: the same frame with a chamber on +x for the keypad
 `../pcbs/keypad_v3` (12 keys, backlit). Close it with the wide back plate `../backplate_keypad`.
+The pockets for the three USB-A sockets of the USB adapter cables (see
+`../concepts/connector_swap.md`) are in this frame and fix their position exactly; glue the
+sockets in with **UHU POLYMAX**.
 
 | front (foil hidden) | from behind, keypad mounted |
 |---|---|

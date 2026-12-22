@@ -2,7 +2,7 @@
 # make_assembly.py, with position balloons and parts list.
 # Run:  python make_assembly_pdf.py        (needs PyMuPDF and Pillow)
 # Output: JC8012P4A1C_assembly_variant1.pdf, JC8012P4A1C_assembly_variant2_keypad.pdf
-# Position numbers 1-22 are those of ../assembly_bom.csv, letters A-E are the main parts.
+# Position numbers 1-23 are those of ../assembly_bom.csv, letters A-E are the main parts.
 import os, csv, json, math, datetime
 import pymupdf
 from PIL import Image, ImageFilter
@@ -23,7 +23,7 @@ MAIN = {
     "D2": ("1", "Back plate PCB pcbs/backplate_keypad/, with VESA spacers H1-H4", "", ""),
     "E": ("1", "Keypad PCB pcbs/keypad_v3/ (keys F1-F12, backlit, spacers H1-H4)", "", ""),
 }
-NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21", "22"}
+NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21", "22", "23"}
 KEYPAD_ONLY = {"16", "17", "18", "19", "21", "22"}
 
 
@@ -150,7 +150,7 @@ class Sheet:
             for i, ln in enumerate(lines):
                 self.text(x0 + cols[2] + 1, y + 3.3 + i * rh * 0.8, ln, 6.5, col)
             y += hh
-        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-22 as in assembly_bom.csv (notes there).", 6.5, GRY)
+        self.text(x0, y + 4, "Grey: not shown in the views. Pos. 1-23 as in assembly_bom.csv (notes there).", 6.5, GRY)
         return y
 
 

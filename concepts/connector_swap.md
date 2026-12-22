@@ -275,6 +275,9 @@ decoupling), and from there to **panel sockets with locking in the back plate**
   engages the circumferential groove of the socket body (z = 10-12 from the
   face, section A-A 17.4 x 9.9 mm): holds against pulling out and pushing in; the
   step at the end of the head (z = 15) also takes the plugging force.
+- **Done (2026-12-22):** the pockets in `mechanics/frame_keypad.step` / `.stl` / `.f3d`
+  define the position of the three USB-A sockets exactly. The sockets are glued into
+  the pockets with **UHU POLYMAX** (test assembly).
 - The socket ends are clamped in a pocket in the back face of the frame wall,
   the back plate closes the pocket (like the FFC groove). No electronics needed.
 - Plug end at the display board: angled (90°) if the space to the wall is too
