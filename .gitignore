@@ -58,3 +58,5 @@ assembly/render/cache/
 
 # Wurth CAD data (cad.wuerth.com), no licence to redistribute, download it yourself
 assembly/models/WUEPLAST_Wuerth_4234_3_10.step
+
+.claude/worktrees/
