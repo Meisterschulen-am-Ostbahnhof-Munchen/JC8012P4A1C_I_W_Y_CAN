@@ -46,6 +46,12 @@ adapter cable 481595 (D-Sub 9 male to In-Cab CPC-9 female).
 
 CAN_L (1/2) and CAN_H (4/7) are connected on the board to loop the bus through.
 
+The ribbon cable can be **extremely short**: J1 sits right next to the frame wall with the
+D-Sub, a short loop between IDC socket and D-Sub is enough (test assembly 2026-12-22,
+red wire = pin 1 at the top of the socket, plugged straight onto the corrected J1).
+
+![Ribbon cable J1 to the D-Sub on the test assembly](docs/ribbon_j1_dsub.jpg)
+
 **Pin numbering:** J1 is numbered like the IDC socket 61201023021: pin 1 and
 all odd pins are in the upper row (away from the PCB, pin tips away from the
 body of J1), the even pins in the lower row. Pin 1 is at the end towards J3
