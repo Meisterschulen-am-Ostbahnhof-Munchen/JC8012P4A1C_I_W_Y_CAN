@@ -2,7 +2,7 @@
 # make_assembly.py, with position balloons and parts list.
 # Run:  python make_assembly_pdf.py        (needs PyMuPDF and Pillow)
 # Output: JC8012P4A1C_assembly_variant1.pdf, JC8012P4A1C_assembly_variant2_keypad.pdf
-# Position numbers 1-23 are those of ../assembly_bom.csv, letters A-E are the main parts.
+# Position numbers 1-23 are those of ../assembly_bom.csv, letters A-F are the main parts.
 import os, csv, json, math, datetime
 import pymupdf
 from PIL import Image, ImageFilter
@@ -21,7 +21,8 @@ MAIN = {
     "C2": ("1", "Frame with keypad chamber, 3D printed, mechanics/frame_keypad.stl", "", ""),
     "D1": ("1", "Back plate PCB pcbs/backplate/, with VESA spacers H1-H4", "", ""),
     "D2": ("1", "Back plate PCB pcbs/backplate_keypad/, with VESA spacers H1-H4", "", ""),
-    "E": ("1", "Keypad PCB pcbs/keypad_v3/ (keys F1-F12, backlit, spacers H1-H4)", "", ""),
+    "E": ("1", "Keypad PCB pcbs/keypad_v3/ (keys F1-F12, backlit, spacers H1-H4, pin headers J3 / J4)", "", ""),
+    "F": ("1", "Keypad daughter board pcbs/keypad_v3_daughter/ (FFC J1, 5 V J2), plugged onto J3 / J4 of E", "", ""),
 }
 NOT_SHOWN = {"2", "4", "5", "6", "11", "12", "18", "21", "22", "23"}
 KEYPAD_ONLY = {"16", "17", "18", "19", "21", "22"}
@@ -175,6 +176,7 @@ def rows_for(vn, b):
             ("D",) + (MAIN["D2" if kp else "D1"][0], MAIN["D2" if kp else "D1"][1], "", False)]
     if kp:
         rows.append(("E", MAIN["E"][0], MAIN["E"][1], "", False))
+        rows.append(("F", MAIN["F"][0], MAIN["F"][1], "", False))
     for pos in sorted(b, key=int):
         if pos in KEYPAD_ONLY and not kp:
             continue
@@ -199,10 +201,10 @@ def make(vn):
     steps = ["Order of assembly:",
              "0  First: glue jackposts 7 into the hex pockets of C from outside (2K epoxy on the side walls",
              "    only, female thread kept clean with a screw), let it cure (up to 24 h).",
-             "1  B onto the display board (cover off), screws 1; FFC 2 to FPC3, cable 11/12 to CN2.",
-             "2  Cover back on. C onto A, screws 9 (6x)." + (" E with 19 into the pocket of C, screws 16 with washers 21." if kp else ""),
+             "1  B onto the display board (cover off), screws 1; FFC 2 to FPC4, cable 11/12 to CN2.",
+             "2  Cover back on. C onto A, screws 9 (6x)." + (" F onto E, E with 19 into the pocket of C, screws 16 with washers 21." if kp else ""),
              "3  D-Sub 3 from inside over the jackposts 7, nuts 20 (SW 4.5, only about 0.1 Nm,",
-             "    secure with locking lacquer)." + (" FFC 18 from FPC4 to J1 of E." if kp else ""),
+             "    secure with locking lacquer)." + (" FFC 18 from FPC3 to J1 of F, cable 22 to J2 of F." if kp else ""),
              "4  Speaker 13 onto D (screws 14, nuts 15), plug into CN3.",
              "5  D onto C, screws 8" + (" and 17." if kp else "."), "6  VESA bracket onto the spacers of D, screws 10."]
     for i, t in enumerate(steps):

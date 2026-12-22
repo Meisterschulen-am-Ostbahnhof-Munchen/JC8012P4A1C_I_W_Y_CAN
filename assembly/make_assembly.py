@@ -29,6 +29,7 @@ STEP_OUT = os.environ.get("ASSY_STEP", "") == "1"
 
 XK = 148.2          # keypad centre x (frame)
 ZPCB_KP = 17.5      # back of the keypad PCB
+KP_HDR = ((142.5, 48.0), (143.5, 81.0))   # keypad J3 / J4 centres (keypad PCB coordinates)
 CAN_POS = (133.75, 140.0, 13.49)  # CAN board: frame x = 133.75 - pcb x, y = 140 - pcb y, B side at z 13.49
 # (position of the CAN board under the display cover is schematic: on S1-S4, J2 to FPC4 at the top edge)
 
@@ -42,7 +43,8 @@ def export_pcb_steps():
     for key, rel in (("can", "pcbs/can_power_v3/JC8012P4A1C_I_W_Y_CAN_v3.kicad_pcb"),
                      ("bp1", "pcbs/backplate/JC8012P4A1C_backplate.kicad_pcb"),
                      ("bp2", "pcbs/backplate_keypad/JC8012P4A1C_backplate_keypad.kicad_pcb"),
-                     ("kp", "pcbs/keypad_v3/JC8012P4A1C_keypad_v3.kicad_pcb")):
+                     ("kp", "pcbs/keypad_v3/JC8012P4A1C_keypad_v3.kicad_pcb"),
+                     ("kpd", "pcbs/keypad_v3_daughter/JC8012P4A1C_keypad_v3_daughter.kicad_pcb")):
         src = os.path.join(REPO, rel); dst = os.path.join(CACHE, key + ".step")
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
             subprocess.run([KICAD_CLI, "pcb", "export", "step", "-o", dst, "--subst-models", "-f", src],
@@ -183,7 +185,21 @@ try:
             (0.80, 0.80, 0.82), (0, 175, EXC - 40), "1")
         if kp:
             k = read(steps["kp"]); k.translate(V(XK - 150.0, 100.0, ZPCB_KP))
-            add("E", k, (0.15, 0.55, 0.30), (0, 0, EXF), "E")
+            # WR-PHD 2x3 headers J3 / J4 on the back of the keypad (simple models: insulator + pins)
+            # and the daughter board on them, mirrored (its top side faces away from the keypad), with
+            # the bottom entry sockets 610306243021 (simple models)
+            hdr, sock = [], []
+            for px, py in KP_HDR:
+                hx, hy = px - 150.0 + XK, 100.0 - py
+                hdr.append(box(hx - 3.81, hx + 3.81, hy - 2.54, hy + 2.54, ZPCB_KP - 2.54, ZPCB_KP))
+                for i in (-1, 0, 1):
+                    for j in (-1, 1):
+                        hdr.append(box(hx + i * 2.54 - 0.32, hx + i * 2.54 + 0.32, hy + j * 1.27 - 0.32, hy + j * 1.27 + 0.32,
+                                       ZPCB_KP - 2.54 - 6.0, ZPCB_KP - 2.54))
+                sock.append(box(hx - 3.81, hx + 3.81, hy - 2.5, hy + 2.5, ZPCB_KP - 2.54 - 1.6 - 4.7, ZPCB_KP - 2.54 - 1.6))
+            add("E", Part.makeCompound([k] + hdr), (0.15, 0.55, 0.30), (0, 0, EXF), "E")
+            d = read(steps["kpd"]); d.rotate(V(0, 0, 0), V(0, 1, 0), 180); d.translate(V(150.0 + XK, 100.0, ZPCB_KP - 2.54))
+            add("F", Part.makeCompound([d] + sock), (0.12, 0.42, 0.26), (0, 0, EXF - 30), "F")
             z0 = ZPCB_KP + 1.6 + 0.17
             pg = rbox(XK - 24, XK + 24, -75, 75, z0, z0 + 3.0, 1.5)      # same outline as the PCB (R 1.5)
             for c, cx in enumerate((XK - 12, XK + 12)):
@@ -286,7 +302,7 @@ try:
                  "8": V(fx(34.3), fy(173.6), -3.8), "10": V(fx(100), fy(150), -4.2),
                  "1": V(CAN_POS[0] - 104, CAN_POS[1] - 150, CAN_POS[2] - 4.1 - 1.3)}
             if "E" in objs:
-                a.update({"E": V(XK, 30, ZPCB_KP), "16": V(XK - 12, -70, ZPCB_KP - 5.7), "17": V(fx(319.8), fy(173.6), -3.8),
+                a.update({"E": V(XK, 30, ZPCB_KP), "F": V(XK - 9, 35, ZPCB_KP - 4.2), "16": V(XK - 12, -70, ZPCB_KP - 5.7), "17": V(fx(319.8), fy(173.6), -3.8),
                           "19": V(XK + 24, -40, 21)})
             return {k: p + items[k]["ex"] for k, p in a.items() if k in objs}
         place(True)
@@ -300,7 +316,7 @@ try:
         shot("assembled_front", (0.22, -0.40, 0.89), (0, 1, 0), {})
         if "E" in objs:
             # keypad from the front, sandwich pulled out of the pocket
-            extra = {"E": V(0, 0, 45), "19": V(0, 0, 80), "19f": V(0, 0, 115)}
+            extra = {"E": V(0, 0, 45), "F": V(0, 0, 45), "19": V(0, 0, 80), "19f": V(0, 0, 115)}
             place(False, extra)
             hide = ("B", "1", "D", "13", "14", "15", "8", "10", "17", "9", "3", "7", "20")
             an = {"E": V(XK - 24, -20, ZPCB_KP + 1.6 + 45), "19": V(XK - 24, 20, ZPCB_KP + 5.0 + 80),
@@ -328,7 +344,7 @@ try:
         bom = {r["Pos"]: r for r in csv.DictReader(open(os.path.join(REPO, "assembly_bom.csv"), encoding="utf-8"))}
         main = {"A": "Display Guition JC8012P4A1C (envelope)", "B": "CAN addon board",
                 "C": "Frame with keypad chamber" if vn == "2" else "Frame", "D": "Back plate PCB",
-                "E": "Keypad PCB", "19f": "PU foil, printed (Folika)"}
+                "E": "Keypad PCB", "F": "Keypad daughter board", "19f": "PU foil, printed (Folika)"}
         name = "variant%s" % vn
         doc = App.newDocument(name)
         objs = []
