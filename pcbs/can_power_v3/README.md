@@ -92,7 +92,8 @@ USB-C plugs of the display board stay in while the cover is mounted):
 
 ![cover mounted with the USB-C cables plugged in](docs/cover_usb_plugged.jpg)
 
-Dimensions and position of the cutout: to be measured on the modified cover.
+Cutout: depth = full height of the side wall (see 1.). Still open: width (distance
+between the two saw cuts) and position (distance of the first cut from a corner of the cover).
 
 | cutout above J1 / IDC socket | edge of the cover, outside |
 |---|---|
