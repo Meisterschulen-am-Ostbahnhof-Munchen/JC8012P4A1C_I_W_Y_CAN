@@ -210,7 +210,8 @@ The front of J2 is 5.3 mm away from the wall of the keypad chamber, room for the
 ## PCB
 
 48 x 150 mm, 1.6 mm, **6 layers**, same stack as the CAN board: In1.Cu GND, In2.Cu +5V, In3.Cu GND,
-In4.Cu GND planes; signals on F.Cu and B.Cu, only the BI tracks of the LEDs on In3.Cu. The GND / +5V vias of the 100n, of the side view LEDs
+In4.Cu GND planes; signals on F.Cu and B.Cu, only the BI tracks of the LEDs on In3.Cu.
+GND stitching vias about every 10 mm, along the edges and next to signal vias. The GND / +5V vias of the 100n, of the side view LEDs
 and of J3 / J4 are placed in the pads, so the vias **must be epoxy filled and capped** (via-in-pad;
 otherwise solder is drawn into the holes). C3-C14 sit 2.4 mm from the centre of their LED. Front: keys, diodes, LEDs,
 spacers and all 100n (C3-C20). Back: only J3 / J4, the matrix and LED nets are routed to them on

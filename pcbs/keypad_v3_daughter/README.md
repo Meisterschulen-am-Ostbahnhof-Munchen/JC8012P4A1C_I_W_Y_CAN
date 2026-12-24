@@ -44,7 +44,8 @@ PCB 1.6 mm + socket 4.7 mm), 18 mm are free behind the keypad.
 
 ## PCB
 
-21 x 43 mm, 1.6 mm, 2 layers, GND zone on both sides. In keypad coordinates the board covers
+21 x 43 mm, 1.6 mm, 2 layers, GND zone on both sides, stitched with
+GND vias about every 5 mm. In keypad coordinates the board covers
 x 129.5-150.5 / y 43-86 (it is mirrored: the top side of the daughter board faces away from the
 keypad). ERC, DRC and schematic parity: no errors.
 
