@@ -9988,7 +9988,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 30.10 171.34 0)
+		(at 30.10 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10540,7 +10540,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 73.28 171.34 0)
+		(at 73.28 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11092,7 +11092,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 116.46 171.34 0)
+		(at 116.46 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -11644,7 +11644,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 159.64 171.34 0)
+		(at 159.64 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12196,7 +12196,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 202.82 171.34 0)
+		(at 202.82 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12738,7 +12738,7 @@
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)
-		(at 246.00 171.34 0)
+		(at 246.00 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -132,7 +132,7 @@
 		)
 		(uuid "1755b0d4-fe23-4d2e-a1e5-0f4dc29af9ee")
 	)
-	(text "• Befestigung: H1–H4 M2.5 L3, Schrauben M2.5 × 8"
+	(text "• Befestigung: H1–H4 M2.5 L3, Schrauben M2.5 × 10 mit Scheibe"
 		(exclude_from_sim no)
 		(at 159.5 150.6 0)
 		(effects

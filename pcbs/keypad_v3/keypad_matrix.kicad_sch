@@ -1938,7 +1938,7 @@
 		)
 		(uuid "1b3a4d51-bb03-4919-b4eb-bc3a621d4d7d")
 	)
-	(text "H1–H4: Würth WA-SMSI 9774030151R, M2.5, L 3 mm\nSchrauben M2.5 × 8 von hinten (nicht länger!)"
+	(text "H1–H4: Würth WA-SMSI 9774030151R, M2.5, L 3 mm\nSchrauben M2.5 × 10 mit Scheibe von hinten (nicht länger!)"
 		(exclude_from_sim no)
 		(at 20.32 139.1 0)
 		(effects
@@ -2057,7 +2057,7 @@
 		)
 		(uuid "8ca7f56e-ea95-40ac-a30f-e5dbc0d4b43a")
 	)
-	(text "2 x Würth WR-PHD 61030621121, Stiftleiste 2 x 3, 2,54 mm, SMD, Rückseite: J3 oben, J4 unten.\nDarauf steckt die Tochterplatine (../keypad_v3_daughter) mit FFC J1, 5-V-Stecker J2 und Pegelwandler U1."
+	(text "2 x Würth WR-PHD 61030621121, Stiftleiste 2 x 3, 2,54 mm, SMD, Rückseite:\nJ3 oben, J4 unten. Darauf steckt die Tochterplatine (../keypad_v3_daughter)\nmit FFC J1, 5-V-Stecker J2 und Pegelwandler U1."
 		(exclude_from_sim no)
 		(at 20.32 37.5 0)
 		(effects
@@ -6078,7 +6078,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 63.5) (xy 48.26 63.5)
+			(xy 50.8 63.5) (xy 38.1 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6088,7 +6088,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 63.5 90)
+		(at 38.1 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6109,7 +6109,7 @@
 		)
 		)
 		(property "Value" "GND"
-			(at 48.26 67.3 0)
+			(at 38.1 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6165,7 +6165,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 63.5) (xy 66.04 63.5)
+			(xy 63.5 63.5) (xy 76.2 63.5)
 		)
 		(stroke
 			(width 0)
@@ -6175,7 +6175,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 66.04 63.5 90)
+		(at 76.2 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6196,7 +6196,7 @@
 		)
 		)
 		(property "Value" "+5V"
-			(at 66.04 67.3 0)
+			(at 76.2 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6419,7 +6419,7 @@
 	)
 	(wire
 		(pts
-			(xy 50.8 76.2) (xy 48.26 76.2)
+			(xy 50.8 76.2) (xy 38.1 76.2)
 		)
 		(stroke
 			(width 0)
@@ -6429,7 +6429,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 76.2 90)
+		(at 38.1 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6450,7 +6450,7 @@
 		)
 		)
 		(property "Value" "GND"
-			(at 48.26 80 0)
+			(at 38.1 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6506,7 +6506,7 @@
 	)
 	(wire
 		(pts
-			(xy 63.5 76.2) (xy 66.04 76.2)
+			(xy 63.5 76.2) (xy 76.2 76.2)
 		)
 		(stroke
 			(width 0)
@@ -6516,7 +6516,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 66.04 76.2 90)
+		(at 76.2 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6537,7 +6537,7 @@
 		)
 		)
 		(property "Value" "+5V"
-			(at 66.04 80 0)
+			(at 76.2 72.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6631,7 +6631,7 @@
 		)
 		(uuid "91842234-d0be-4ab3-b238-5f857005e5a0")
 	)
-	(text "Pinbelegung J3 (oben) und J4 (unten), 2 x 3, gleiche Nummern an den Buchsen der Tochterplatine:"
+	(text "Pinbelegung J3 / J4 (Tochterplatine gleiche Nummern):"
 		(exclude_from_sim no)
 		(at 20.32 92.71 0)
 		(effects
