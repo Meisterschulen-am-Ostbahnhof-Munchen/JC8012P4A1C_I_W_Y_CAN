@@ -39,10 +39,11 @@ Voltage domains:
 | FPC3 pin | GPIO | Use |
 |---|---|---|
 | 1, 2 | GND | GND |
-| 3, 4, 5 | GPIO45, 46, 47 | matrix outputs OUT0, OUT1, OUT2 |
+| 3 | GPIO45 | LED data → level shifter 74AHCT1G125 (next to GND, Würth ANO013) |
+| 4, 5 | GPIO46, 47 | matrix outputs OUT1, OUT2 |
 | 6 | GPIO48 | matrix input IN3 |
 | 7, 8, 9 | GPIO5, 4, 3 | matrix inputs IN0, IN1, IN2 |
-| 10 | GPIO2 | LED data → level shifter 74AHCT1G125 on the keypad |
+| 10 | GPIO2 | matrix output OUT0 |
 | 11, 12 | I²C of the audio codec | **not connected** |
 | 13, 14 | VDDA | not used |
 
@@ -58,21 +59,22 @@ Voltage domains:
   enabled by software (LDO channel 4, e.g. `esp_ldo_acquire_channel()` with 3300
   mV), also when the SD card is not used. Keep it at 3.3 V: SD card without
   UHS-I (1.8 V switching).
-- **LED data on GPIO2** (fixed 3.3 V): the 74AHCT1G125 needs V_IH ≥ 2.0 V, so
-  GPIO48 would fail at 1.8 V. R1 100k pull-down at the input.
+- **LED data on GPIO45** (pin 3, next to GND on pin 2, Würth ANO013): the 74AHCT1G125
+  needs V_IH ≥ 2.0 V, so VO4 must be at 3.3 V (as for the matrix). R1 100k pull-down
+  and C3 220 pF at the input.
 - 5 V for the LEDs: 2 pin cable from the CAN board. VDDA is not meant for the
   LED current and is only 3.3 V (2121 need at least 4.2 V).
 
 ```c
 keyboard_btn_config_t cfg = {
-    .output_gpios = (int[]){45, 46, 47},       // OUT0, OUT1, OUT2
+    .output_gpios = (int[]){2, 46, 47},        // OUT0, OUT1, OUT2
     .output_gpio_num = 3,
     .input_gpios = (int[]){5, 4, 3, 48},       // IN0, IN1, IN2, IN3
     .input_gpio_num = 4,
     .active_level = 1,
     // rest as on the current keypad
 };
-// LED chain (RMT): GPIO2
+// LED chain (RMT): GPIO45
 ```
 
 ### Alternative: key scanner on I²C

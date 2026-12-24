@@ -244,7 +244,7 @@
 		)
 		(uuid "48126ce7-546b-4de7-a8b9-3263d6ed2b1b")
 	)
-	(text "• keyboard_btn_config_t: output_gpios {45, 46, 47},"
+	(text "• keyboard_btn_config_t: output_gpios {2, 46, 47},"
 		(exclude_from_sim no)
 		(at 159.5 126.6 0)
 		(effects
@@ -549,7 +549,7 @@
 		)
 		(uuid "cf8a554b-28ac-46b9-b950-afa02d5d5f76")
 	)
-	(text "Tastenabfrage mit esp-iot-solution\nKomponente keyboard_button\nAusgänge: GPIO45, 46, 47\nEingänge: GPIO5, 4, 3, 48\nVO4 per Firmware auf 3,3 V\nInterner Pull-down, active_level = 1"
+	(text "Tastenabfrage mit esp-iot-solution\nKomponente keyboard_button\nAusgänge: GPIO2, 46, 47\nLED-Daten: GPIO45 (RMT)\nEingänge: GPIO5, 4, 3, 48\nVO4 per Firmware auf 3,3 V\nInterner Pull-down, active_level = 1"
 		(exclude_from_sim no)
 		(at 27.94 62.5 0)
 		(effects

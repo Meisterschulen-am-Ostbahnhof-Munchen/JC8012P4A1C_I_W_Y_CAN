@@ -3344,7 +3344,7 @@
 			)
 		)
 	)
-	(label "OUT0"
+	(label "LED_DATA_IN"
 		(at 49.53 67.31 180)
 		(effects
 			(font
@@ -3414,7 +3414,7 @@
 		)
 		(uuid "96ee65a9-0197-4073-9c30-f74711821782")
 	)
-	(label "LED_DATA_IN"
+	(label "OUT0"
 		(at 67.31 67.31 0)
 		(effects
 			(font
@@ -5155,7 +5155,7 @@
 		)
 		(uuid "fe28237b-c88b-4629-a174-534da396b5c3")
 	)
-	(text "J1: FFC 14-pol. 0,5 mm zu FPC3 \"EXTEND1\" des Display-Boards (Pin n auf Pin n). Pin 3-9 Tastenmatrix, Pin 10 LED-Daten (GPIO2, 3,3 V).\nPin 1, 2 GND / 11, 12 I²C des Audio-Codecs: NICHT anschließen / 13, 14 VDDA: nicht benutzt."
+	(text "J1: FFC 14-pol. 0,5 mm zu FPC3 \"EXTEND1\" des Display-Boards (Pin n auf Pin n). Pin 3 LED-Daten (GPIO45, 3,3 V, direkt neben GND Pin 2), Pin 4-10 Tastenmatrix (Pin 10 = OUT0, GPIO2).\nPin 1, 2 GND / 11, 12 I²C des Audio-Codecs: NICHT anschließen / 13, 14 VDDA: nicht benutzt."
 		(exclude_from_sim no)
 		(at 20.32 38.1 0)
 		(effects
@@ -5166,7 +5166,7 @@
 		)
 		(uuid "c73bb2b3-9190-41fa-9b7c-ea026092dc4d")
 	)
-	(text "J2: 5 V und GND von der CAN-Platine v3 (WR-WTB 4-pol., Kabel nur Pos. 1/4).\nU1 hebt die LED-Daten auf 5-V-Pegel (WL-ICLED: V_IH = 3,5 V), R1 hält die Kette ohne Daten dunkel, R2 dämpft die Flanken."
+	(text "J2: 5 V und GND von der CAN-Platine v3 (WR-WTB 4-pol., Kabel nur Pos. 1/4).\nU1 hebt die LED-Daten auf 5-V-Pegel (WL-ICLED: V_IH = 3,5 V), R1 hält die Kette ohne Daten dunkel, R2 dämpft die Flanken.\nC3 220 pF am Dateneingang nach ANO013 (EMV, getrennte Platinen)."
 		(exclude_from_sim no)
 		(at 20.32 104.14 0)
 		(effects
@@ -5187,6 +5187,206 @@
 			(justify left)
 		)
 		(uuid "f0b13eb5-9c34-42a0-a4b0-502981dedcc0")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 114.3 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0c0f779-3af5-4c6c-b7b9-044a9258db56")
+		(property "Reference" "C3"
+			(at 117.3 79.28 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220p"
+			(at 117.3 81.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Keypad:C_Wurth_WCAP-CSGP-0603_R"
+			(at 114.3 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "MLCC 220 pF 10 V NP0 0603 (ANO013: EMV-Filter am LED-Dateneingang)"
+			(at 114.3 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 114.3 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "885012006010"
+			(at 114.3 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0bbd8dd0-56f6-4815-910f-4277fc1aea85")
+		)
+		(pin "2"
+			(uuid "37f7054c-0822-425c-b844-eb6d79f0ff86")
+		)
+		(instances
+			(project "JC8012P4A1C_keypad_v3_daughter"
+				(path "/d4000000-0000-0000-0000-000000000001"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LED_DATA_IN"
+		(at 114.3 77.47 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6fe92fe8-d76e-488c-a836-8864d67d7692")
+	)
+	(wire
+		(pts
+			(xy 114.3 85.09) (xy 114.3 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1467bbf3-d5cd-4adb-8739-0e551166daf5")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 114.3 87.63 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7c329bc1-79be-4641-b2ba-aba03e39d4ae")
+		(property "Reference" "#PWR019"
+			(at 114.3 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		)
+		(property "Value" "GND"
+			(at 114.3 91.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		)
+		(property "Footprint" ""
+			(at 114.3 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		)
+		(property "Datasheet" ""
+			(at 114.3 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		)
+		(property "Description" ""
+			(at 114.3 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		)
+		(pin "1"
+			(uuid "c93f9ede-6b5b-491d-8768-a6ea86c29919")
+		)
+		(instances
+			(project "JC8012P4A1C_keypad_v3_daughter"
+				(path "/d4000000-0000-0000-0000-000000000001"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"

@@ -32,10 +32,13 @@ PCB 1.6 mm + socket 4.7 mm), 18 mm are free behind the keypad.
 
 - **J1** Würth WR-FPC 68711414522 (14 pin, 0.5 mm, bottom contact), opening towards the display
   edge, at the same height (y = 62.5 in keypad coordinates) as before under the cable groove
-  of the frame. Pinout unchanged, see [../keypad_v3/README.md](../keypad_v3/README.md#j1--fpc3-extend1-on-the-daughter-board).
+  of the frame. LED data on pin 3 (GPIO45) next to GND on pin 2, OUT0 on pin 10 (GPIO2), see [../keypad_v3/README.md](../keypad_v3/README.md#j1--fpc3-extend1-on-the-daughter-board).
 - **J2** Würth WR-WTB 653104131822 (4 pin, 1.25 mm): pin 1 +5V, pin 4 GND, pins 2 / 3 free.
-- **U1** SN74AHCT1G125 lifts the LED data (GPIO2, 3.3 V) to 5 V, R1 100k pull-down keeps the chain
+- **U1** SN74AHCT1G125 lifts the LED data (GPIO45, 3.3 V) to 5 V, R1 100k pull-down keeps the chain
   dark without data, R2 33 R in series to LED1 (over J3 pin 5). C1 10 µF, C2 100 nF.
+- **C3** 220 pF NP0 0603 (Würth 885012006010) from the LED data input of U1 to GND: filter at the
+  data input of the LED board as recommended by Würth ANO013 (MCU and LEDs on separate boards).
+  The output of the ESP32-P4 on the display board cannot be filtered.
 
 ## PCB
 

@@ -66,14 +66,14 @@ valid with a cable that connects pin n to pin n.
 | J1 / FPC3 pin | GPIO | Net | Use |
 |---|---|---|---|
 | 1, 2 | – | GND | GND |
-| 3 | GPIO45 | OUT0 | matrix output |
+| 3 | GPIO45 | LED_DATA_IN | LED data (3.3 V) to U1 74AHCT1G125 (R1 100k pull-down, C3 220 pF), next to GND (pin 2) |
 | 4 | GPIO46 | OUT1 | matrix output |
 | 5 | GPIO47 | OUT2 | matrix output |
 | 6 | GPIO48 | IN3 | matrix input |
 | 7 | GPIO5 | IN0 | matrix input |
 | 8 | GPIO4 | IN1 | matrix input |
 | 9 | GPIO3 | IN2 | matrix input |
-| 10 | GPIO2 | LED_DATA_IN | LED data (3.3 V) to U1 74AHCT1G125 (R1 100k pull-down) |
+| 10 | GPIO2 | OUT0 | matrix output |
 | 11, 12 | – | – | **not connected**: I²C of the audio codec on the display board |
 | 13, 14 | – | – | VDDA, not used |
 
@@ -99,9 +99,13 @@ is level with one soft key field of the screen) and 24 mm horizontal.
 
 ### Firmware
 
+> **Only for the new daughter board (LED data on pin 3 / GPIO45, OUT0 on pin 10 / GPIO2).** Until
+> those boards are built, the existing firmware stays unchanged: outputs `{45, 46, 47}`, LED chain on
+> GPIO2.
+
 ```c
 keyboard_btn_config_t cfg = {
-    .output_gpios = (int[]){45, 46, 47},       // OUT0, OUT1, OUT2
+    .output_gpios = (int[]){2, 46, 47},        // OUT0, OUT1, OUT2
     .output_gpio_num = 3,
     .input_gpios = (int[]){5, 4, 3, 48},       // IN0, IN1, IN2, IN3
     .input_gpio_num = 4,
@@ -110,7 +114,7 @@ keyboard_btn_config_t cfg = {
     .ticks_interval = 500,
     .enable_power_save = false,
 };
-// LED chain: RMT on GPIO2 (encoder below)
+// LED chain: RMT on GPIO45 (encoder below)
 ```
 
 ### LED chain
@@ -182,7 +186,8 @@ enabled by software (LDO channel 4, e.g. `esp_ldo_acquire_channel()` with 3300 m
 the SD card is not used. Keep it at 3.3 V: SD card without UHS-I (no switching to 1.8 V). At
 1.8 V the outputs only reach about 1.5 V behind the diodes and the keys do not react (nothing
 is overdriven: the outputs are on the 1.8 V capable domain, three of the inputs on 3.3 V).
-GPIO2-5 are on VDDPST_1 (fixed 3.3 V), so the LED data does not depend on VO4.
+The LED data (GPIO45) is in the VO4 domain as well: at 1.8 V U1 does not see a high level
+(V_IH 2.0 V). VO4 is off after reset, R1 keeps the chain dark until the firmware has switched it on.
 
 ## J2 (5 V from the CAN board v3, on the daughter board)
 
@@ -222,6 +227,14 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_ibom.html](production/JC8012P4
 | C3-C20 | 100 nF 0603 Würth 885012206095 |
 
 J1, J2, U1, R1, R2, C1, C2 and the sockets: see [../keypad_v3_daughter](../keypad_v3_daughter).
+
+**Footprints and 3D models:** all Würth parts in `lib/Keypad.pretty` and `lib/3dmodels` are the
+unchanged files of the official Würth KiCad libraries (WL-ICLED rev26a, WS-TASV rev26c, WA-SMSI
+rev26b, WR-WTB rev26c, WR-FPC rev26a, WR-PHD rev26e); only the 3D path points to `${KIPRJMOD}/lib/3dmodels`.
+Exception: in the side view LED 1313210530000 the 3D model is turned (rotate -90 0 0, offset 0 0.24 0.5);
+in the Würth file the lens points up instead of to the side. Pads and STEP file are the originals.
+The WL-ICLED footprints carry the Würth silkscreen with the pin 1 mark. H1-H4 have "allow solder
+mask bridges" set on the board, because the Würth pad covers the NPTH of the spacer.
 
 ## Manufacturing
 
