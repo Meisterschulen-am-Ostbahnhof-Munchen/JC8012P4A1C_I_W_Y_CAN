@@ -145,9 +145,8 @@ and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
 - Plexiglass (glass clear): 16.3 x 16.3 mm pockets for the keys, dia 6.6 mm holes for the
   spacers H1-H4, a notch 5.8 x 1.45 mm per pocket for the diode, merged with a 3 x 3 mm
   pocket for the window LED at the outer top corner, and 6 pockets 4.75 x 4.0 mm in the
-  centre strip for the side views and their 100n (C15-C20). In the 2nd row the LED pocket
-  is extended inwards by 1.4 x 2.9 mm for C4 / C13. The other 100n (C3, C5-C12, C14) sit in
-  the existing key pockets. Every part of the front has at least 0.2 mm clearance to the
+  centre strip for the side views and their 100n (C15-C20). Each window LED
+  pocket is extended inwards by 1.4 x 2.9 mm for the 100n of the LED (C3-C14). Every part of the front has at least 0.2 mm clearance to the
   pocket walls (keys 0.15 mm), checked against the PCB.
 - Foil: window dia 3 mm, translucent white, centre 8.6 mm beside and 9.6 mm above the key
   centre. Key fields and the grey background printed translucent (no opaque underprint),
@@ -208,9 +207,14 @@ The front of J2 is 5.3 mm away from the wall of the keypad chamber, room for the
 
 ## PCB
 
-48 x 150 mm, 1.6 mm, 4 layers: In1.Cu GND plane, In2.Cu +5V plane. Front: keys, diodes, LEDs,
+48 x 150 mm, 1.6 mm, **6 layers**, same stack as the CAN board: In1.Cu GND, In2.Cu +5V, In3.Cu GND,
+In4.Cu GND planes; signals only on F.Cu and B.Cu. The GND / +5V vias of the 100n, of the side view LEDs
+and of J3 / J4 are placed in the pads, so the vias **must be epoxy filled and capped** (via-in-pad;
+otherwise solder is drawn into the holes). C3-C14 sit 2.4 mm from the centre of their LED. Front: keys, diodes, LEDs,
 spacers and all 100n (C3-C20). Back: only J3 / J4, the matrix and LED nets are routed to them on
-B.Cu / F.Cu. ERC, DRC and schematic parity: no errors.
+B.Cu / F.Cu. **Solder mask white** (silkscreen black): the PCB is the reflector behind the plexiglass, white
+gives more and colour neutral light. All parts on the front have their name on the silkscreen, except in the
+centre strip (LED13-LED18, C15-C20), where dark text would disturb the background light. ERC, DRC and schematic parity: no errors.
 
 ## Parts
 
@@ -237,10 +241,11 @@ mask bridges" set on the board, because the Würth pad covers the NPTH of the sp
 
 ## Manufacturing
 
-Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (4 layers, 1.6 mm).
+Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (6 layers, 1.6 mm,
+**solder mask white**, via covering "Epoxy Filled & Capped").
 Assembly: front (keys, diodes, LEDs, 100n, spacers), then J3 / J4 on the back (SMD, easy to
 solder by hand). Commands as for the back plate (see `../backplate/README.md`) with the project
-name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,B.Cu`.
+name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu`.
 
 ## Open points
 

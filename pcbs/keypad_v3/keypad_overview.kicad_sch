@@ -390,7 +390,7 @@
 		)
 		(uuid "915c2b4b-fa04-4be4-9e82-06b775bcb555")
 	)
-	(text "• Leiterplatte 48 × 150 mm, 1,6 mm, 4 Lagen, R 1,5 mm"
+	(text "• Leiterplatte 48 × 150 mm, 1,6 mm, 6 Lagen, R 1,5 mm"
 		(exclude_from_sim no)
 		(at 159.5 136.2 0)
 		(effects

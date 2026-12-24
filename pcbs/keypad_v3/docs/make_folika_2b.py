@@ -24,7 +24,7 @@ WIN_D = 3.0                          # window in the foil
 BITE_R = 2.4                         # key field / frame cut out around the window
 SV_POCKET = (-2.85, -1.6, 1.9, 2.4)  # side view LED + its 100n (C15-C20) pocket (x0, y0, x1, y1) around (0, row); lens towards -y.
                                      # LED body y -1.31 .. +0.29, pads -0.45 .. +0.6, 0603 above the LED, 1.4 mm to the left (x -2.65 .. -0.15, y +1.25 .. +2.15), 0.2 mm clearance
-CAP_POCKET = (1.5, 2.9, -0.55, 2.35)  # 100n C4 / C13 next to the window LED of the 2nd row: inwards 1.5 .. 2.9 from the LED, y -0.55 .. +2.35
+CAP_POCKET = (1.5, 2.9, -0.55, 2.35)  # 100n C3-C14 next to the window LED: inwards 1.5 .. 2.9 from the LED, y -0.55 .. +2.35
 HOLE_D, HOLE_X, HOLE_Y = 6.6, 12.0, 70.0
 
 DARK = (0x28 / 255, 0x7E / 255, 0x48 / 255)     # left column F7-F12, Pantone 348 C, approx. RAL 6002
@@ -66,9 +66,8 @@ for k in KEYS:
     if not top_row:  # no thin web between diode notch and LED pocket
         a, b = sorted((nx + s * NOSE_W / 2, wx - s * LED_POCKET / 2))
         parts.append(box(a, y + POCKET / 2, b, y + POCKET / 2 + NOSE_D))
-    if y == ROWS[1]:  # C4 / C13 (100n) did not fit into the existing pockets
-        a, b = sorted((wx - s * CAP_POCKET[0], wx - s * CAP_POCKET[1]))
-        parts.append(box(a, wy + CAP_POCKET[2], b, wy + CAP_POCKET[3]))
+    a, b = sorted((wx - s * CAP_POCKET[0], wx - s * CAP_POCKET[1]))     # 100n next to the LED
+    parts.append(box(a, y + POCKET / 2 if top_row else wy + CAP_POCKET[2], b, wy + CAP_POCKET[3]))   # top row: no thin web to the key pocket
     cuts.append(unary_union(parts))
 for y in ROWS:      # side view LEDs in the centre strip
     x0, y0, x1, y1 = SV_POCKET
@@ -130,11 +129,13 @@ lines = [
     ("Farben: linke Reihe F7-F12 dunkelgrün Pantone 348 C (ca. RAL 6002), rechte Reihe F1-F6 hellgrün Pantone 375 C (ca. RAL 6018).", RED),
     ("Plexiglasplatte 3 mm, glasklar: Rückseite 3M 300LSE, wird auf die Platine geklebt (nicht über den LED-Taschen).", (0, 0, 0)),
     ("Ausschnitte im PG: 12 Tastentaschen 16,3 x 16,3 mm mit Nase (Diode) und Tasche 3 x 3 mm (Fenster-LED) an der äußeren oberen Ecke,", RED),
-    ("   6 Taschen 3,8 x 1,85 mm im Mittelsteg (Seiten-LEDs für den Hintergrund), 4 x Ø 6,6 mm für die Abstandshülsen.", RED),
+    ("   die LED-Tasche ist zur Mitte hin um 1,4 x 2,9 mm erweitert (Kondensator),", RED),
+    ("   6 Taschen %s x %s mm im Mittelsteg (Seiten-LEDs + Kondensator), 4 x Ø 6,6 mm für die Abstandshülsen."
+     % tuple(("%.2f" % v).rstrip("0").rstrip(".").replace(".", ",") for v in (SV_POCKET[2] - SV_POCKET[0], SV_POCKET[3] - SV_POCKET[1])), RED),
     ("Tastenraster 24 mm (Spalten) x 22,56 mm (Reihen). Gesamtdicke 5,5 mm (flacher Teil).", (0, 0, 0)),
 ]
 for i, (s, c) in enumerate(lines):
-    text(15, 25 + 4.2 * i, s, 7.8, False, c)
+    text(15, 25 + 3.8 * i, s, 7.8, False, c)
 text(31, 69.5, "PU-Folie, Druckbild (Ansicht von vorne)", 9, True, MAG)
 text(126, 69.5, "Plexiglas 3 mm (Ansicht von vorne)", 9, True, MAG)
 

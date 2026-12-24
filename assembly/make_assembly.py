@@ -37,6 +37,31 @@ def log(*a):
     LOG.write(" ".join(str(x) for x in a) + "\n"); LOG.flush()
 
 
+def plexi_cuts():
+    """Cut-outs of the plexiglass from the drawing for Folika (one source for both): pocket rings and holes, keypad centre = 0/0."""
+    path = os.path.join(REPO, "pcbs", "keypad_v3", "docs", "folika_keypad_12_2b.dxf")
+    tok = open(path).read().split("\n")
+    ents, cur = [], None
+    for code, val in zip(tok[0::2], tok[1::2]):
+        if code.strip() == "0":
+            cur = {"0": val}; ents.append(cur)
+        elif cur is not None:
+            cur[code.strip()] = val
+    rings, holes, ring = [], [], []
+    for e in ents:
+        if e["0"] == "LINE" and e.get("8") == "PG_CUT_POCKET":
+            p1, p2 = (float(e["10"]), float(e["20"])), (float(e["11"]), float(e["21"]))
+            ring = ring or [p1]
+            ring.append(p2)
+            if p2 == ring[0]:
+                rings.append(ring); ring = []
+        elif e["0"] == "CIRCLE" and e.get("8") == "PG_CUT_HOLE_6_6":
+            holes.append((float(e["10"]), float(e["20"]), float(e["40"])))
+    if ring or len(rings) != 18 or len(holes) != 4:
+        raise RuntimeError("plexiglass cuts in the DXF: %d pockets, %d holes" % (len(rings), len(holes)))
+    return rings, holes
+
+
 def export_pcb_steps():
     os.makedirs(CACHE, exist_ok=True)
     out = {}
@@ -197,20 +222,18 @@ try:
                         hdr.append(box(hx + i * 2.54 - 0.32, hx + i * 2.54 + 0.32, hy + j * 1.27 - 0.32, hy + j * 1.27 + 0.32,
                                        ZPCB_KP - 2.54 - 6.0, ZPCB_KP - 2.54))
                 sock.append(box(hx - 3.81, hx + 3.81, hy - 2.5, hy + 2.5, ZPCB_KP - 2.54 - 1.6 - 4.7, ZPCB_KP - 2.54 - 1.6))
-            add("E", Part.makeCompound([k] + hdr), (0.15, 0.55, 0.30), (0, 0, EXF), "E")
+            add("E", Part.makeCompound([k] + hdr), (0.93, 0.93, 0.91), (0, 0, EXF), "E")
             d = read(steps["kpd"]); d.rotate(V(0, 0, 0), V(0, 1, 0), 180); d.translate(V(150.0 + XK, 100.0, ZPCB_KP - 2.54))
             add("F", Part.makeCompound([d] + sock), (0.12, 0.42, 0.26), (0, 0, EXF - 30), "F")
             z0 = ZPCB_KP + 1.6 + 0.17
             pg = rbox(XK - 24, XK + 24, -75, 75, z0, z0 + 3.0, 1.5)      # same outline as the PCB (R 1.5)
-            for c, cx in enumerate((XK - 12, XK + 12)):
-                for r in range(6):
-                    cy = (r - 2.5) * 22.56
-                    pg = pg.cut(box(cx - 8.15, cx + 8.15, cy - 8.15, cy + 8.15, z0 - 1, z0 + 4))
-                    sg = -1 if cx < XK else 1; dy = 1 if 5 - r == 0 else -1
-                    nx = cx + sg * 3.5; ny0, ny1 = sorted((cy - dy * 8.0, cy - dy * 9.6))
-                    pg = pg.cut(box(nx - 2.9, nx + 2.9, ny0, ny1, z0 - 1, z0 + 4))
-                for cy in (-70, 70):
-                    pg = pg.cut(Part.makeCylinder(3.3, 5, V(cx, cy, z0 - 1)))
+            rings, holes = plexi_cuts()
+            for ring in rings:
+                w = Part.makePolygon([V(XK + x, y, z0 - 1) for x, y in ring])
+                pg = pg.cut(Part.Face(w).extrude(V(0, 0, 5)))
+            for x, y, r in holes:
+                pg = pg.cut(Part.makeCylinder(r, 5, V(XK + x, y, z0 - 1)))
+            log("plexiglass", len(rings), "pockets", len(holes), "holes, valid", pg.isValid(), "solids", len(pg.Solids), "volume %.1f" % pg.Volume)
             foil = rbox(XK - 24, XK + 24, -75, 75, ZPCB_KP + 5.1, ZPCB_KP + 5.5, 1.5)
             add("19", pg, (0.70, 0.85, 0.95), (0, 0, EXF), "19", trans=35)
             add("19f", foil, (0.78, 0.79, 0.80), (0, 0, EXF), "19")
