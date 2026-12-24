@@ -4,7 +4,11 @@ Back plate for the JC8012P4A1C_I_W_Y display with the CAN addon board. It closes
 the frame at the back and carries a VESA 100 mount. KiCad 10 project, made as a
 bare PCB.
 
-![inside](docs/backplate_inside.png)
+| inside (spacers, towards the display) | outside |
+|---|---|
+| ![inside (spacers, towards the display)](docs/backplate_iso.png) | ![outside](docs/backplate_iso_back.png) |
+
+Straight views: [inside](docs/backplate_inside.png), [outside](docs/backplate_outside.png)
 
 - FR4 1.6 mm, 2 layers, **no copper pours**: the WLAN antenna is glued into
   the display cover directly behind the plate. Do not make it from an

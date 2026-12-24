@@ -9,10 +9,9 @@ the FFC needs no 90° fold. J1, J2 and the level shifter sit on a small **daught
 back of the keypad: both boards are assembled from one side only and can be reflowed on a hot plate. Successor of the keypads of variant 2 (12 keys) and 2b (backlight
 with WL-ICLED); the earlier revisions are removed from the repository (git history). KiCad 10 project.
 
-![keypad](docs/keypad_iso.png)
-
 | front (keys, LEDs, all 100n) | back (only the pin headers J3 / J4 for the daughter board) |
 |---|---|
+| ![front, iso](docs/keypad_iso.png) | ![back, iso](docs/keypad_iso_back.png) |
 | ![front](docs/keypad_front.png) | ![back](docs/keypad_back.png) |
 
 Schematic: [docs/JC8012P4A1C_keypad_v3_schematic.pdf](docs/JC8012P4A1C_keypad_v3_schematic.pdf).

@@ -7,7 +7,9 @@ All parts are on the top side (away from the keypad), so the board is reflowed i
 hot plate. The keypad itself is now also assembled from one side only (plus the two SMD pin headers).
 KiCad 10 project, the footprints come from `../keypad_v3/lib`.
 
-![daughter board](docs/daughter_iso.png)
+| top (all parts, away from the keypad) | bottom (towards the keypad) |
+|---|---|
+| ![top (all parts, away from the keypad)](docs/daughter_iso.png) | ![bottom (towards the keypad)](docs/daughter_iso_back.png) |
 
 Schematic: [docs/JC8012P4A1C_keypad_v3_daughter_schematic.pdf](docs/JC8012P4A1C_keypad_v3_daughter_schematic.pdf).
 
