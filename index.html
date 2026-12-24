@@ -32,6 +32,9 @@
   .shots img { width: 100%; height: auto; border-radius: 8px; background: var(--card); border: 1px solid var(--line); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .pair a { display: block; }
+  .pair img { width: 100%; height: 130px; object-fit: contain; display: block; }
   .card h3 { margin: 0 0 4px; font-size: 1.05rem; }
   .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
   .card ul { margin: 0; padding-left: 18px; }
@@ -60,6 +63,10 @@
   <h2>PCBs</h2>
   <div class="grid">
     <div class="card">
+      <div class="pair">
+        <a href="pcbs/can_power_v3/docs/board_3d_iso.png"><img src="pcbs/can_power_v3/docs/board_3d_iso.png" alt="CAN &amp; power board v3, front" loading="lazy"></a>
+        <a href="pcbs/can_power_v3/docs/board_3d_iso_back.png"><img src="pcbs/can_power_v3/docs/board_3d_iso_back.png" alt="CAN &amp; power board v3, back" loading="lazy"></a>
+      </div>
       <h3>CAN &amp; power board v3</h3>
       <p>CAN board on FPC4 "EXTEND2", J2 at the top edge in line with FPC4, J4 = 5 V for the keypad v3.</p>
       <ul>
@@ -71,6 +78,10 @@
       </ul>
     </div>
     <div class="card">
+      <div class="pair">
+        <a href="pcbs/keypad_v3/docs/keypad_iso.png"><img src="pcbs/keypad_v3/docs/keypad_iso.png" alt="Keypad v3 (backlit), front" loading="lazy"></a>
+        <a href="pcbs/keypad_v3/docs/keypad_iso_back.png"><img src="pcbs/keypad_v3/docs/keypad_iso_back.png" alt="Keypad v3 (backlit), back" loading="lazy"></a>
+      </div>
       <h3>Keypad v3 (backlit)</h3>
       <p>Backlit keypad on FPC3 "EXTEND1": key matrix and LED data on one FFC, no 90° fold. Foil: translucent print with LED windows.</p>
       <ul>
@@ -84,6 +95,10 @@
       </ul>
     </div>
     <div class="card">
+      <div class="pair">
+        <a href="pcbs/keypad_v3_daughter/docs/daughter_iso.png"><img src="pcbs/keypad_v3_daughter/docs/daughter_iso.png" alt="Keypad v3 daughter board, top" loading="lazy"></a>
+        <a href="pcbs/keypad_v3_daughter/docs/daughter_iso_back.png"><img src="pcbs/keypad_v3_daughter/docs/daughter_iso_back.png" alt="Keypad v3 daughter board, bottom" loading="lazy"></a>
+      </div>
       <h3>Keypad v3 daughter board</h3>
       <p>Plugs onto J3 / J4 (2 x 3) on the back of the keypad: FFC J1 to FPC3, 5 V J2, level shifter for the LED data. One-sided, hot plate reflow.</p>
       <ul>
@@ -95,6 +110,10 @@
       </ul>
     </div>
     <div class="card">
+      <div class="pair">
+        <a href="pcbs/backplate/docs/backplate_iso.png"><img src="pcbs/backplate/docs/backplate_iso.png" alt="Back plate, inside" loading="lazy"></a>
+        <a href="pcbs/backplate/docs/backplate_iso_back.png"><img src="pcbs/backplate/docs/backplate_iso_back.png" alt="Back plate, outside" loading="lazy"></a>
+      </div>
       <h3>Back plate</h3>
       <p>FR4 back plate with VESA 100 mount and speaker. Variant 1.</p>
       <ul>
@@ -106,6 +125,10 @@
       </ul>
     </div>
     <div class="card">
+      <div class="pair">
+        <a href="pcbs/backplate_keypad/docs/backplate_iso.png"><img src="pcbs/backplate_keypad/docs/backplate_iso.png" alt="Back plate with keypad, inside" loading="lazy"></a>
+        <a href="pcbs/backplate_keypad/docs/backplate_iso_back.png"><img src="pcbs/backplate_keypad/docs/backplate_iso_back.png" alt="Back plate with keypad, outside" loading="lazy"></a>
+      </div>
       <h3>Back plate with keypad</h3>
       <p>Wide FR4 back plate (296.9 mm). Variant 2.</p>
       <ul>
