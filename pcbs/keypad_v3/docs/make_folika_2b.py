@@ -1,7 +1,8 @@
 """Cutting / print drawing for Folika, backlit keypad (keypad_v3, foil unchanged since variant 2b).
 
 python make_folika_2b.py  ->  folika_keypad_12_2b.pdf and folika_keypad_12_2b.dxf
-Needs PyMuPDF and shapely. The school logo is copied from logo_source_folika_keypad_12.pdf (foil of the first keypad).
+Needs PyMuPDF and shapely. The school logo is logo_meisterschulen.svg (shape of the official logo file,
+RGB colours of the design guidelines "Visuelles Erscheinungsbild", text black).
 Geometry in mm, origin = keypad centre, y up (front view). PCB: x = 150 + x, y = 100 - y.
 """
 import os
@@ -10,7 +11,7 @@ from shapely.geometry import box, Point
 from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ORIG = os.path.join(HERE, "logo_source_folika_keypad_12.pdf")
+LOGO = os.path.join(HERE, "logo_meisterschulen.svg")
 MM = 72 / 25.4
 
 W, H, R = 48.0, 150.0, 1.5
@@ -26,6 +27,7 @@ SV_POCKET = (-2.85, -1.6, 1.9, 2.4)  # side view LED + its 100n (C15-C20) pocket
                                      # LED body y -1.31 .. +0.29, pads -0.45 .. +0.6, 0603 above the LED, 1.4 mm to the left (x -2.65 .. -0.15, y +1.25 .. +2.15), 0.2 mm clearance
 CAP_POCKET = (1.5, 2.9, -0.55, 2.35)  # 100n C3-C14 next to the window LED: inwards 1.5 .. 2.9 from the LED, y -0.55 .. +2.35
 HOLE_D, HOLE_X, HOLE_Y = 6.6, 12.0, 70.0
+LOGO_X, LOGO_Y, LOGO_W = -8.0, -67.21, 16.0   # logo: left, top, width (height follows)
 
 DARK = (0x28 / 255, 0x7E / 255, 0x48 / 255)     # left column F7-F12, Pantone 348 C, approx. RAL 6002
 LIGHT = (0x9E / 255, 0xCB / 255, 0x58 / 255)    # right column F1-F6, Pantone 375 C, approx. RAL 6018
@@ -139,6 +141,28 @@ for i, (s, c) in enumerate(lines):
 text(31, 69.5, "PU-Folie, Druckbild (Ansicht von vorne)", 9, True, MAG)
 text(126, 69.5, "Plexiglas 3 mm (Ansicht von vorne)", 9, True, MAG)
 
+
+def draw_logo(pg, ox, oy):
+    """Draw the vector paths of the logo (no embedded page, no fonts)."""
+    src = pymupdf.open("pdf", pymupdf.open(LOGO).convert_to_pdf())[0]
+    o = P(LOGO_X, LOGO_Y, ox, oy)
+    f = LOGO_W * MM / src.rect.width
+    m = pymupdf.Matrix(f, 0, 0, f, o.x, o.y)
+    for dr in src.get_drawings():
+        sh = pg.new_shape()
+        for it in dr["items"]:
+            if it[0] == "l":
+                sh.draw_line(it[1] * m, it[2] * m)
+            elif it[0] == "c":
+                sh.draw_bezier(*[p * m for p in it[1:5]])
+            elif it[0] == "re":
+                sh.draw_rect(it[1] * m)
+            elif it[0] == "qu":
+                sh.draw_quad(it[1] * m)
+        sh.finish(fill=dr["fill"], color=None, width=0, closePath=True, even_odd=dr.get("even_odd", False))
+        sh.commit()
+
+
 # foil: background with 2 mm bleed, fields, windows, labels, logo, cut line
 fill_geom(page, rrect(-W / 2 - 2, -H / 2 - 2, W / 2 + 2, H / 2 + 2, 0.01), FX, FY, fill=GREY_BG)
 for (k, frame, inner, (wx, wy)) in fields:
@@ -152,9 +176,7 @@ for (k, frame, inner, (wx, wy)) in fields:
     tw = pymupdf.get_text_length(lab, fontname="hebo", fontsize=20)
     c = P(k[1], k[2], FX, FY)
     page.insert_text(pymupdf.Point(c.x - tw / 2, c.y + 7.0), lab, fontsize=20, fontname="hebo", color=TXT)
-src = pymupdf.open(ORIG)
-logo = pymupdf.Rect(46.5 * MM, 214.8 * MM, 63.5 * MM, 222.3 * MM)
-page.show_pdf_page(logo, src, 0, clip=logo)
+draw_logo(page, FX, FY)
 fill_geom(page, rrect(-W / 2, -H / 2, W / 2, H / 2, R), FX, FY, color=MAG, width=0.3)
 
 # plexiglass
@@ -234,25 +256,7 @@ for (k, frame, inner, (wx, wy)) in fields:
     tw = pymupdf.get_text_length(k[0], fontname="hebo", fontsize=20)
     c = P(k[1], k[2], PX, PY)
     pp.insert_text(pymupdf.Point(c.x - tw / 2, c.y + 7.0), k[0], fontsize=20, fontname="hebo", color=TXT)
-# logo: redraw the vector paths of the original foil (no embedded page)
-dx, dy = (PX - FX) * MM, (PY - FY) * MM
-for dr in src[0].get_drawings():
-    if not dr["rect"].intersects(logo) or dr["rect"].width > 100:
-        continue
-    sh = pp.new_shape()
-    for it in dr["items"]:
-        q = [a + (dx, dy) if isinstance(a, pymupdf.Point) else a for a in it[1:]]
-        if it[0] == "l":
-            sh.draw_line(q[0], q[1])
-        elif it[0] == "c":
-            sh.draw_bezier(*q[:4])
-        elif it[0] == "re":
-            sh.draw_rect(pymupdf.Rect(q[0]) + (dx, dy, dx, dy))
-        elif it[0] == "qu":
-            sh.draw_quad(pymupdf.Quad(q[0]) * pymupdf.Matrix(1, 0, 0, 1, dx, dy))
-    sh.finish(fill=dr.get("fill"), color=dr.get("color"), width=dr.get("width") or 0,
-              closePath=dr.get("closePath", True), even_odd=dr.get("even_odd", False))
-    sh.commit()
+draw_logo(pp, PX, PY)
 pfill(rrect(-W / 2, -H / 2, W / 2, H / 2, R), color=MAG, width=0.1)
 svg = pp.get_svg_image(text_as_path=True)
 glyphs = dict(re.findall(r'<path id="([^"]+)" d="([^"]+)"/>', svg))
