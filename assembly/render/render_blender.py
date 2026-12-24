@@ -99,7 +99,7 @@ MAT = {
 }
 PART_MAT = {"C": "frame", "3": "nickel", "7": "steel", "9": "steel", "8": "blackzinc", "10": "steel",
             "14": "steel", "15": "steel", "16": "steel", "17": "blackzinc", "1": "steel",
-            "13": "black", "B": "mask", "D": "mask", "E": "mask", "19": "plexi", "19f": "foil"}
+            "13": "black", "B": "mask", "D": "mask", "E": "mask", "F": "mask", "19": "plexi", "19f": "foil"}
 
 
 # ------------------------------------------------------------------ geometry
@@ -150,7 +150,7 @@ for key in parts:
     else:
         assign(o, PART_MAT.get(key, "steel"))
         smooth(o)
-        if key == "E":
+        if key in ("E", "F"):
             o.location.y += 0.0006
 
 # foil: planar UV from the frame coordinates (texture = print seen from the front)

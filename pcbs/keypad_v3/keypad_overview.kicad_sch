@@ -154,7 +154,7 @@
 		)
 		(uuid "1c54a357-a53d-4bec-ba57-a6b28a0c6cf4")
 	)
-	(text "FPC3 \"EXTEND1\"  ->  FFC 14-pol.\n0,5 mm, Pin n auf Pin n\nJ1: Würth WR-FPC 68711414522\n(Rückseite, gedreht, y = 62,5)\nGenutzt: Pin 3–10"
+	(text "FPC3 \"EXTEND1\"  ->  FFC 14-pol.\n0,5 mm, Pin n auf Pin n\nJ1 auf der Tochterplatine,\ndie auf J3 / J4 (2 x 3) steckt\nGenutzt: Pin 3–10"
 		(exclude_from_sim no)
 		(at 96.52 62.5 0)
 		(effects
@@ -232,7 +232,7 @@
 		)
 		(uuid "418a8192-e4e9-4ae5-9ddb-937819cc1fa5")
 	)
-	(text "1. SIGNALFLUSS: DISPLAY-CONTROLLER  <->  FFC  <->  TASTENMATRIX  <->  TASTER:"
+	(text "1. SIGNALFLUSS: DISPLAY-CONTROLLER  <->  FFC  <->  TOCHTERPLATINE  <->  J3 / J4  <->  TASTENMATRIX  <->  TASTER:"
 		(exclude_from_sim no)
 		(at 25.4 48 0)
 		(effects
@@ -244,7 +244,7 @@
 		)
 		(uuid "48126ce7-546b-4de7-a8b9-3263d6ed2b1b")
 	)
-	(text "• keyboard_btn_config_t: output_gpios {45, 46, 47},"
+	(text "• keyboard_btn_config_t: output_gpios {2, 46, 47},"
 		(exclude_from_sim no)
 		(at 159.5 126.6 0)
 		(effects
@@ -255,7 +255,7 @@
 		)
 		(uuid "4bb6f99f-c86f-4963-9cc7-5250e8680a9e")
 	)
-	(text "• Logikpegel 3,3 V (ESP32-P4), LEDs an 5 V über J2"
+	(text "• Logikpegel 3,3 V (ESP32-P4), LEDs an 5 V über J2 der Tochterplatine"
 		(exclude_from_sim no)
 		(at 159.5 121.8 0)
 		(effects
@@ -367,7 +367,7 @@
 		)
 		(uuid "8a644a6c-d8f0-4ed4-b737-82c1f36245c2")
 	)
-	(text "FFC-Verbindung"
+	(text "FFC + Tochterplatine"
 		(exclude_from_sim no)
 		(at 96.52 59 0)
 		(effects
@@ -390,7 +390,7 @@
 		)
 		(uuid "915c2b4b-fa04-4be4-9e82-06b775bcb555")
 	)
-	(text "• Leiterplatte 48 × 150 mm, 1,6 mm, 2 Lagen, R 1,5 mm"
+	(text "• Leiterplatte 48 × 150 mm, 1,6 mm, 6 Lagen, R 1,5 mm"
 		(exclude_from_sim no)
 		(at 159.5 136.2 0)
 		(effects
@@ -423,7 +423,7 @@
 		)
 		(uuid "9ad43116-2d34-4567-9fc6-24dcbc03daf0")
 	)
-	(text "• Taster, Dioden, H1–H4 vorne (F), nur J1 hinten (B)"
+	(text "• Taster, Dioden, LEDs, 100n, H1–H4 vorne (F), nur J3 / J4 hinten (B)"
 		(exclude_from_sim no)
 		(at 159.5 141 0)
 		(effects
@@ -549,7 +549,7 @@
 		)
 		(uuid "cf8a554b-28ac-46b9-b950-afa02d5d5f76")
 	)
-	(text "Tastenabfrage mit esp-iot-solution\nKomponente keyboard_button\nAusgänge: GPIO45, 46, 47\nEingänge: GPIO5, 4, 3, 48\nVO4 per Firmware auf 3,3 V\nInterner Pull-down, active_level = 1"
+	(text "Tastenabfrage mit esp-iot-solution\nKomponente keyboard_button\nAusgänge: GPIO2, 46, 47\nLED-Daten: GPIO45 (RMT)\nEingänge: GPIO5, 4, 3, 48\nVO4 per Firmware auf 3,3 V\nInterner Pull-down, active_level = 1"
 		(exclude_from_sim no)
 		(at 27.94 62.5 0)
 		(effects

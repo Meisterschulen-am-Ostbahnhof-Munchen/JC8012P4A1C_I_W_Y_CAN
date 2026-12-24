@@ -15,7 +15,9 @@ the top edge in line with FPC4, and **J4** supplies 5 V to the keypad
 
 **Status: tested on the test assembly (2026-12-22), works.**
 
-![3D view](docs/board_3d_iso.png)
+| front (parts) | back |
+|---|---|
+| ![front (parts)](docs/board_3d_iso.png) | ![back](docs/board_3d_iso_back.png) |
 
 Top view: [docs/board_3d_top.png](docs/board_3d_top.png)
 

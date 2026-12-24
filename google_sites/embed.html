@@ -1,0 +1,177 @@
+<!--
+  Block für Google Sites: Einfügen → Einbetten → "Code einbetten", diesen Inhalt einfügen.
+  Seite: https://www.ms-muc-docs.de/bestückungspläne/jc8012p4a1c_i_w_y_can
+  Alle Bilder und Dateien kommen live von GitHub Pages (Branch main).
+-->
+<style>
+  .jc{--b:#0b1f33;--a:#e2001a;--a2:#ff9f1c;--fg:#1f2328;--mu:#5b6573;--ln:#dfe3e8;--cd:#ffffff;--bg:#f4f6f9;
+      font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg);margin:0}
+  .jc *{box-sizing:border-box}
+  .jc a{color:inherit;text-decoration:none}
+  .jc .hero{position:relative;overflow:hidden;color:#fff;padding:34px 28px 26px;border-radius:16px;
+      background:radial-gradient(1200px 400px at 80% -10%,#1d4f80 0%,transparent 60%),linear-gradient(135deg,#0b1f33 0%,#12314f 55%,#0b1f33 100%)}
+  .jc .hero:after{content:"";position:absolute;inset:auto -60px -80px auto;width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle,rgba(226,0,26,.35),transparent 65%)}
+  .jc .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fc3e8;margin:0 0 6px}
+  .jc h1{font-size:30px;line-height:1.15;margin:0 0 8px;font-weight:800}
+  .jc .lead{max-width:640px;color:#d5e3f1;margin:0 0 18px}
+  .jc .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+  .jc .chip{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+  .jc .btns{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+  .jc .btn{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;padding:9px 14px;border-radius:10px;
+      background:#fff;color:var(--b);transition:transform .12s,box-shadow .12s}
+  .jc .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .jc .btn.red{background:var(--a);color:#fff}
+  .jc .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .jc .shot{margin:22px 0 0;position:relative;z-index:1}
+  .jc .shot img{width:100%;display:block;border-radius:12px;background:#fff}
+  .jc .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;position:relative;z-index:1}
+  .jc .gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#fff;display:block}
+  .jc h2{font-size:20px;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+  .jc h2:before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--a),var(--a2))}
+  .jc .sub{color:var(--mu);margin:0 0 14px}
+  .jc .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .jc .card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+      transition:transform .15s,box-shadow .15s}
+  .jc .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(11,31,51,.12)}
+  .jc .card .img{background:linear-gradient(180deg,#eef2f6,#fff);height:220px;display:flex;align-items:center;justify-content:center;padding:10px}
+  .jc .card .img img{max-width:100%;max-height:100%;object-fit:contain}
+  .jc .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .jc .card h3{margin:0;font-size:16px}
+  .jc .card p{margin:0;color:var(--mu);font-size:13.5px;flex:1}
+  .jc .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:6px;
+      background:#e8f5ec;color:#1a7f37;margin-right:6px}
+  .jc .tag.new{background:#fff1e0;color:#b35900}
+  .jc .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .jc .l{font-size:12.5px;font-weight:600;padding:5px 9px;border-radius:8px;background:#eef3f8;color:var(--b)}
+  .jc .l:hover{background:var(--b);color:#fff}
+  .jc .l.ib{background:var(--a);color:#fff}
+  .jc .l.ib:hover{background:#b00014}
+  .jc .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .jc .step{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px 14px 14px 52px;position:relative;font-size:13.5px}
+  .jc .step:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;
+      background:var(--b);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .jc .step b{display:block;margin-bottom:2px}
+  .jc .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .jc .dl a{display:flex;align-items:center;gap:10px;background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;font-size:14px}
+  .jc .dl a:hover{border-color:var(--b)}
+  .jc .ic{flex:none;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:var(--b)}
+  .jc .ic.pdf{background:#d32f2f}.jc .ic.csv{background:#1a7f37}.jc .ic.stl{background:#6f42c1}.jc .ic.stp{background:#0969da}
+  .jc .dl small{display:block;color:var(--mu);font-size:12px}
+  .jc .foot{margin:30px 0 4px;color:var(--mu);font-size:12.5px;text-align:center}
+  @media(max-width:700px){.jc .gal,.jc .dl{grid-template-columns:1fr 1fr}.jc .grid{grid-template-columns:1fr}.jc h1{font-size:24px}}
+</style>
+
+<div class="jc">
+
+  <section class="hero">
+    <p class="kick">Meisterschulen am Ostbahnhof · Bestückungspläne</p>
+    <h1>JC8012P4A1C Terminal<br>Gehäuse, CAN-Addon &amp; beleuchtete Tastatur</h1>
+    <p class="lead">Gehäuse, VESA-Halterung, CAN-/Spannungsplatine und hinterleuchtete Tastatur für das
+      10,1"-Display Guition JC8012P4A1C (ESP32-P4) – die Hardware für
+      <a href="https://github.com/Meisterschulen-am-Ostbahnhof-Munchen/espVT" target="_blank" style="text-decoration:underline">espVT</a>.
+      Alle Bestückungspläne öffnen sich interaktiv im Browser.</p>
+    <div class="chips">
+      <span class="chip">ESP32-P4 · 10,1"</span><span class="chip">CAN / ISOBUS</span><span class="chip">12 V</span>
+      <span class="chip">12 Tasten, RGB-hinterleuchtet</span><span class="chip">KiCad 10 · Open Hardware</span>
+    </div>
+    <div class="btns">
+      <a class="btn red" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/JC8012P4A1C_assembly_variant2_keypad.pdf">▶ Montageanleitung (PDF)</a>
+      <a class="btn" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/">Projektseite</a>
+      <a class="btn ghost" target="_blank" href="https://github.com/Meisterschulen-am-Ostbahnhof-Munchen/JC8012P4A1C_I_W_Y_CAN">GitHub-Repository</a>
+    </div>
+    <div class="shot"><img alt="Terminal mit Tastatur, Rendering" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/img/render_variant2_front.png"></div>
+    <div class="gal">
+      <img alt="Tastatur mit Folie" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/img/render_variant2_keypad.png">
+      <img alt="Rückseite mit VESA-Platte" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/img/render_variant2_back.png">
+      <img alt="Explosionszeichnung" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/img/variant2_exploded_back.png">
+    </div>
+  </section>
+
+  <h2>Leiterplatten</h2>
+  <p class="sub">Interaktive Bestückungspläne (iBOM) mit Abhak-Liste „Gelötet / Kontrolliert“, Schaltplan, Stückliste und Fertigungsdaten.</p>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img"><img alt="CAN-Platine v3" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/can_power_v3/docs/board_3d_iso.png"></div>
+      <div class="body">
+        <h3><span class="tag">getestet</span>CAN- &amp; Spannungsplatine v3</h3>
+        <p>12-V-Eingang (Bordnetz) mit Verpolschutz, 5-V-Wandler, CAN-Transceiver, D-Sub 9 über Flachband, 5 V für die Tastatur.</p>
+        <div class="links">
+          <a class="l ib" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/can_power_v3/production/JC8012P4A1C_I_W_Y_CAN_v3_ibom.html">Bestückungsplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/can_power_v3/docs/JC8012P4A1C_I_W_Y_CAN_v3_schematic.pdf">Schaltplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/can_power_v3/production/JC8012P4A1C_I_W_Y_CAN_v3_bom.csv">Stückliste</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/can_power_v3/production/JC8012P4A1C_I_W_Y_CAN_v3_gerber.zip">Gerber</a>
+          <a class="l" target="_blank" href="https://github.com/Meisterschulen-am-Ostbahnhof-Munchen/JC8012P4A1C_I_W_Y_CAN/tree/main/pcbs/can_power_v3">Doku</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img"><img alt="Tastatur v3" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/docs/keypad_iso.png"></div>
+      <div class="body">
+        <h3><span class="tag new">neu</span>Tastatur v3</h3>
+        <p>12 Tasten mit Würth WS-TASV, 18 RGB-ICLEDs (Tastenfenster + Hintergrund), 6 Lagen, Plexiglas und bedruckte Folie.</p>
+        <div class="links">
+          <a class="l ib" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/production/JC8012P4A1C_keypad_v3_ibom.html">Bestückungsplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/docs/JC8012P4A1C_keypad_v3_schematic.pdf">Schaltplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/production/JC8012P4A1C_keypad_v3_bom.csv">Stückliste</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/production/JC8012P4A1C_keypad_v3_gerber.zip">Gerber</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3/docs/folika_keypad_12_2b_print.pdf">Folie</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img"><img alt="Tochterplatine der Tastatur" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3_daughter/docs/daughter_iso.png"></div>
+      <div class="body">
+        <h3><span class="tag new">neu</span>Tastatur-Tochterplatine</h3>
+        <p>FFC zum Display, 5-V-Anschluss, Pegelwandler für die LED-Daten. Steckt auf zwei Würth-Stiftleisten, einseitig auf der Heizplatte lötbar.</p>
+        <div class="links">
+          <a class="l ib" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3_daughter/production/JC8012P4A1C_keypad_v3_daughter_ibom.html">Bestückungsplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3_daughter/docs/JC8012P4A1C_keypad_v3_daughter_schematic.pdf">Schaltplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3_daughter/production/JC8012P4A1C_keypad_v3_daughter_bom.csv">Stückliste</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/keypad_v3_daughter/production/JC8012P4A1C_keypad_v3_daughter_gerber.zip">Gerber</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img"><img alt="Rückplatte mit Tastatur" src="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/backplate_keypad/docs/backplate_outside.png"></div>
+      <div class="body">
+        <h3>Rückplatte (VESA 100)</h3>
+        <p>Leiterplatte als Rückwand mit VESA-100-Gewinden und Lautsprecher-Halterung – Variante mit Tastatur.</p>
+        <div class="links">
+          <a class="l ib" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/backplate_keypad/production/JC8012P4A1C_backplate_keypad_ibom.html">Bestückungsplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/backplate_keypad/docs/JC8012P4A1C_backplate_keypad_schematic.pdf">Schaltplan</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/backplate_keypad/production/JC8012P4A1C_backplate_keypad_gerber.zip">Gerber</a>
+          <a class="l" target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/pcbs/backplate/production/JC8012P4A1C_backplate_ibom.html">ohne Tastatur</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>So wird gebaut</h2>
+  <p class="sub">Kurzfassung – alle Details, Schrauben und Drehmomente in der Montageanleitung.</p>
+  <div class="steps">
+    <div class="step"><b>Platinen bestücken</b>Mit dem interaktiven Bestückungsplan: Bauteil anklicken, Position leuchtet auf, abhaken.</div>
+    <div class="step"><b>Rahmen drucken</b>Rahmen mit Tastaturfach als STL drucken (PETG/ASA).</div>
+    <div class="step"><b>Tastatur-Sandwich</b>Platine, Plexiglas und Folie mit den Würth-Abstandshaltern verschrauben, Tochterplatine aufstecken.</div>
+    <div class="step"><b>Verkabeln</b>FFC zum Display, 5 V von der CAN-Platine, Flachband zum D-Sub 9.</div>
+    <div class="step"><b>Rückplatte schließen</b>Rückplatte aufschrauben – fertig für VESA-100-Halter.</div>
+  </div>
+
+  <h2>Downloads</h2>
+  <div class="dl">
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/JC8012P4A1C_assembly_variant2_keypad.pdf"><span class="ic pdf">PDF</span><span>Montageanleitung mit Tastatur<small>Zeichnungen, Positionsliste, Schritte</small></span></a>
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/JC8012P4A1C_assembly_variant1.pdf"><span class="ic pdf">PDF</span><span>Montageanleitung ohne Tastatur<small>Variante 1</small></span></a>
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/mechanics/frame_keypad.stl"><span class="ic stl">STL</span><span>Rahmen mit Tastatur<small>zum 3D-Druck</small></span></a>
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/mechanics/frame.stl"><span class="ic stl">STL</span><span>Rahmen ohne Tastatur<small>zum 3D-Druck</small></span></a>
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly/JC8012P4A1C_assembly_variant2_keypad.step"><span class="ic stp">STEP</span><span>3D-Gesamtmodell<small>mit Tastatur</small></span></a>
+    <a target="_blank" href="https://meisterschulen-am-ostbahnhof-munchen.github.io/JC8012P4A1C_I_W_Y_CAN/assembly_bom.csv"><span class="ic csv">CSV</span><span>Gesamt-Stückliste<small>Mechanik, Kabel, Schrauben</small></span></a>
+  </div>
+
+  <p class="foot">Open Hardware der Meisterschulen am Ostbahnhof München · KiCad 10 · Würth-Elektronik-Bauteile ·
+    <a target="_blank" href="https://github.com/Meisterschulen-am-Ostbahnhof-Munchen/JC8012P4A1C_I_W_Y_CAN" style="text-decoration:underline">Quellen auf GitHub</a></p>
+</div>

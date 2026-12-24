@@ -4,7 +4,11 @@ Copy of `../backplate`, widened for the keypad chamber of
 `../../mechanics/frame_keypad.stl` (variant 2 with `../keypad_v3`). Everything not
 listed here is the same as in [../backplate/README.md](../backplate/README.md).
 
-![inside](docs/backplate_inside.png)
+| inside (spacers, towards the display) | outside |
+|---|---|
+| ![inside (spacers, towards the display)](docs/backplate_iso.png) | ![outside](docs/backplate_iso_back.png) |
+
+Straight views: [inside](docs/backplate_inside.png), [outside](docs/backplate_outside.png)
 
 - Outline 296.9 x 158.7 mm, corner radius 10 mm. The board is 54.1 mm wider on
   +x (right side seen from the front, left side seen from behind).

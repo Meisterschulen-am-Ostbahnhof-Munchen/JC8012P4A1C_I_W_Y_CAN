@@ -383,7 +383,7 @@
 		(uuid "cd111e21-7e14-41ed-9ea6-dcb2f46f3073")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/lib/3dmodels/J_Wurth_WR-WTB_653104131822.step"
+	(model "${KIPRJMOD}/../keypad_v3/lib/3dmodels/J_Wurth_WR-WTB_653104131822.step"
 		(offset
 			(xyz 0 0 0)
 		)

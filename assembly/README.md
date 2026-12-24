@@ -17,7 +17,7 @@ are simple models there, because the Würth CAD data may not be passed on.
 
 Positions 1-20 are those of [../assembly_bom.csv](../assembly_bom.csv)
 (the notes there give lengths, torques and cable details). Letters are the
-main parts: A display, B CAN board, C frame, D back plate, E keypad PCB.
+main parts: A display, B CAN board, C frame, D back plate, E keypad PCB, F keypad daughter board.
 
 ## Test assembly (2026-12-22)
 
@@ -38,6 +38,9 @@ cable to the D-Sub and the three USB adapter cables (tied to the frame), back pl
 2. `python make_assembly_pdf.py` (PyMuPDF, Pillow) makes the two PDFs from
    `img/`. Balloons are placed automatically next to their anchor points.
 3. `ASSY_STEP=1 freecad.exe make_assembly.py` writes the two assembly STEP files.
+
+`make_assembly.py` ends with exit code 1 if something failed (details in `cache/make_assembly*.log`);
+the outputs are then old or incomplete, do not go on with step 2.
 
 ## Models
 
