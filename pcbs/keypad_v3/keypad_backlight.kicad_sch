@@ -1857,7 +1857,7 @@
 		)
 		(uuid "0d0c4c73-8846-4d30-bb2e-374cbe77bac1")
 	)
-	(text "LED13-LED18 = Hintergrund (Side View in der Plexiglasplatte). BI (Bypass) der 2121 ist auf GND gelegt."
+	(text "LED13-LED18 = Hintergrund (Side View in der Plexiglasplatte). BI (Bypass) von LED2-LED12 liegt am DIN der LED davor: fällt eine aus, läuft die Kette weiter. LED1: BI auf GND."
 		(exclude_from_sim no)
 		(at 25.40 53.34 0)
 		(effects
@@ -2950,81 +2950,28 @@
 		)
 		(uuid "337b26b8-ed9e-45e0-a9d9-e53a67bf6e72")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 72.39 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00073b89-d811-44e0-91d7-7f2c730ef93c")
-		(property "Reference" "#PWR024"
+	(global_label "LD0"
+		(shape input)
+		(at 72.39 111.76 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f7de14a0-9dc5-4621-a48a-71332ae31a9c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 72.39 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "GND"
-			(at 72.39 115.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 72.39 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 72.39 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6b34cb1d-3216-4def-bd14-6e3dd6a1927d")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR024")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(label "LD1"
@@ -3662,82 +3609,15 @@
 		)
 		(uuid "d7eb58f7-4c67-4ba6-9276-42be8303d8f2")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 115.57 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d60663ff-deb1-48d9-960a-714cb2e9fdfd")
-		(property "Reference" "#PWR030"
-			(at 115.57 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD1"
+		(at 115.57 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 115.57 115.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 115.57 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f4582fe9-4fa5-43fb-b337-59a1bd85fb30")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR030")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "c405fdcf-2369-48ef-befb-65cdf218e581")
 	)
 	(label "LD2"
 		(at 115.57 107.95 180)
@@ -4374,82 +4254,15 @@
 		)
 		(uuid "b9305654-993f-4d34-9866-dc1c93b5b910")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 158.75 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ba7d806d-6038-4a79-8a8e-52b18e61fb7f")
-		(property "Reference" "#PWR036"
-			(at 158.75 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD2"
+		(at 158.75 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 158.75 115.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 158.75 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 158.75 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "05a15163-8a4f-4ff8-b3a0-679eed77a5c6")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR036")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "cc4f8b56-5ec8-4d64-8de0-7ef01ba5dc44")
 	)
 	(label "LD3"
 		(at 158.75 107.95 180)
@@ -5086,82 +4899,15 @@
 		)
 		(uuid "311ea683-46d0-4ae1-a855-8b2e229f111a")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "be4f9518-d422-474b-8900-077313a7c475")
-		(property "Reference" "#PWR042"
-			(at 201.93 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD3"
+		(at 201.93 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 201.93 115.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 201.93 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d0362e06-d8d2-4187-b2cd-6321fbc026bd")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR042")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "966efa6f-3a42-45a6-a0c3-c4d3b2535551")
 	)
 	(label "LD4"
 		(at 201.93 107.95 180)
@@ -5798,82 +5544,15 @@
 		)
 		(uuid "0f177dfa-2c6c-48c4-9a4c-fe4c0f882610")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 245.11 111.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0fcec4ea-a38d-49f9-8232-36193da6fa5a")
-		(property "Reference" "#PWR048"
-			(at 245.11 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD4"
+		(at 245.11 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 245.11 115.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 245.11 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 245.11 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 245.11 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0eb93fc9-809f-4ce5-a56a-04bc605441fc")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "c5ca843c-284b-4214-abea-42276869fdc2")
 	)
 	(label "LD5"
 		(at 245.11 107.95 180)
@@ -6510,82 +6189,15 @@
 		)
 		(uuid "85e99165-2c54-4309-ae60-e8de9573ca41")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 29.21 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "61e67818-e6b1-4349-8232-a250efac0a71")
-		(property "Reference" "#PWR054"
-			(at 29.21 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD5"
+		(at 29.21 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 29.21 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 29.21 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 29.21 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 29.21 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0bf35fe4-f20d-4917-a326-30ef280018ed")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "506ecba3-eab8-4e1f-b151-3a8d93060f77")
 	)
 	(label "LD6"
 		(at 29.21 143.51 180)
@@ -7222,82 +6834,15 @@
 		)
 		(uuid "093859d4-1d3f-47d5-a3e8-c3985834accd")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 72.39 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f6cf37c6-8ecb-4d1d-af1c-3d3f62d1ea07")
-		(property "Reference" "#PWR060"
-			(at 72.39 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD6"
+		(at 72.39 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 72.39 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 72.39 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 72.39 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 72.39 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "73c2b085-e373-4b54-a792-3bd8a1f76483")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR060")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "fcb4558b-4b11-4445-86b4-f983a1618267")
 	)
 	(label "LD7"
 		(at 72.39 143.51 180)
@@ -7934,82 +7479,15 @@
 		)
 		(uuid "fba62173-cd1d-466a-9e85-2f4af3ea85b6")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 115.57 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21f8408a-e4f4-476b-9d89-035fc0736829")
-		(property "Reference" "#PWR066"
-			(at 115.57 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD7"
+		(at 115.57 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 115.57 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 115.57 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "25b1c4cc-2a2b-46ad-8763-d77a841a75f2")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR066")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "15425506-f7d7-466c-b082-41374fbab465")
 	)
 	(label "LD8"
 		(at 115.57 143.51 180)
@@ -8646,82 +8124,15 @@
 		)
 		(uuid "319cdc29-e851-4154-a3b6-6092304e91fc")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 158.75 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "761548a5-0860-4323-a054-f5394ff8a9de")
-		(property "Reference" "#PWR072"
-			(at 158.75 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD8"
+		(at 158.75 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 158.75 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 158.75 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 158.75 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 158.75 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "878fabf5-d467-42ea-85c2-fee6e936a3f1")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR072")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "27f5dace-cc67-4d29-aa90-0000ecf57df2")
 	)
 	(label "LD9"
 		(at 158.75 143.51 180)
@@ -9358,82 +8769,15 @@
 		)
 		(uuid "5c7c9127-34e2-4991-b7d8-0a1ee2db4223")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 201.93 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9bf1313c-c871-4d75-b2b5-964396bb7971")
-		(property "Reference" "#PWR078"
-			(at 201.93 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD9"
+		(at 201.93 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 201.93 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 201.93 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 201.93 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 201.93 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "786c950b-a7e0-4185-8eba-b251fc06e4c7")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR078")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "bf5cf676-0b42-46ff-bbb1-b419ac679569")
 	)
 	(label "LD10"
 		(at 201.93 143.51 180)
@@ -10070,82 +9414,15 @@
 		)
 		(uuid "99d7f526-b278-4c39-8646-766b4dbc7f4a")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 245.11 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b5b5cfb6-9478-4db2-b4f6-0553c971b5ad")
-		(property "Reference" "#PWR084"
-			(at 245.11 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+	(label "LD10"
+		(at 245.11 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Value" "GND"
-			(at 245.11 151.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 245.11 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 245.11 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 245.11 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bcd8bdc6-1f86-41fb-9f6d-8df2f77946e6")
-		)
-		(instances
-			(project "JC8012P4A1C_keypad_v3"
-				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
-					(reference "#PWR084")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "158178c9-354b-49a4-b147-e847054a1460")
 	)
 	(label "LD11"
 		(at 245.11 143.51 180)
