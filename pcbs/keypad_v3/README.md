@@ -233,7 +233,8 @@ J1, J2, U1, R1, R2, C1, C2 and the sockets: see [../keypad_v3_daughter](../keypa
 
 **Footprints and 3D models:** all Würth parts in `lib/Keypad.pretty` and `lib/3dmodels` are the
 unchanged files of the official Würth KiCad libraries (WL-ICLED rev26a, WS-TASV rev26c, WA-SMSI
-rev26b, WR-WTB rev26c, WR-FPC rev26a, WR-PHD rev26e); only the 3D path points to `${KIPRJMOD}/lib/3dmodels`.
+rev26b, WR-WTB rev26c, WR-FPC rev26a, WR-PHD rev26e); only the 3D path points to `${KIPRJMOD}/../keypad_v3/lib/3dmodels`
+(works from this project and from the daughter board).
 Exception: in the side view LED 1313210530000 the 3D model is turned (rotate -90 0 0, offset 0 0.24 0.5);
 in the Würth file the lens points up instead of to the side. Pads and STEP file are the originals.
 The WL-ICLED footprints carry the Würth silkscreen with the pin 1 mark. H1-H4 have "allow solder

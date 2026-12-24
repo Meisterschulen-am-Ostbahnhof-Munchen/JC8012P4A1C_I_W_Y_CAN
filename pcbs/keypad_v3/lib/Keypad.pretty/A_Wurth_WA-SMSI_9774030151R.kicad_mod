@@ -479,7 +479,7 @@
   (pad "" np_thru_hole circle (at 0 0) (size 3.7 3.7) (drill 3.7) (layers "*.Cu" "*.Mask"))
   (pad "1" smd roundrect (at 0 0) (size 6.0 6.0) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.5)
     (zone_connect 2) (thermal_bridge_angle 45))
-  (model "${KIPRJMOD}/lib/3dmodels/A_Wurth_WA-SMSI_9774030151R.step"
+  (model "${KIPRJMOD}/../keypad_v3/lib/3dmodels/A_Wurth_WA-SMSI_9774030151R.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

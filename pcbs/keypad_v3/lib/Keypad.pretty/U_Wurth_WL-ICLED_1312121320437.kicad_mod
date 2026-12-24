@@ -43,7 +43,7 @@
   (pad "4" smd rect (at 0.875 0.65) (size 0.585 0.39) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 3f774413-c48a-4fbd-8bd5-17c93388ac8b))
   (pad "5" smd rect (at 0.875 0) (size 0.585 0.39) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 1dbfdcc1-f0f7-452f-a34e-611f4f1b5627))
   (pad "6" smd rect (at 0.875 -0.65) (size 0.585 0.39) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 011469bf-c3b9-4fa1-aa4b-3c9267ca708e))
-  (model "${KIPRJMOD}/lib/3dmodels/U_Wurth_WL-ICLED_1312121320437.step"
+  (model "${KIPRJMOD}/../keypad_v3/lib/3dmodels/U_Wurth_WL-ICLED_1312121320437.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

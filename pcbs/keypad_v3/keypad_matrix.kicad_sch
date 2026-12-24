@@ -6877,7 +6877,7 @@
 		)
 		(uuid "e336a0e4-b099-43ce-89ca-457299d4b6e6")
 	)
-	(text "LD0 = Daten in LED1 (5-V-Pegel, kommt von U1/R2 auf der Tochterplatine).\nOUT/IN: Belegung am FFC J1 der Tochterplatine unverändert (FPC3 Pin 3-9)."
+	(text "LD0 = Daten in LED1 (5-V-Pegel, kommt von U1/R2 auf der Tochterplatine).\nOUT/IN: Belegung am FFC J1 der Tochterplatine: FPC3 Pin 4-10 (Pin 3 = LED-Daten)."
 		(exclude_from_sim no)
 		(at 20.32 122 0)
 		(effects

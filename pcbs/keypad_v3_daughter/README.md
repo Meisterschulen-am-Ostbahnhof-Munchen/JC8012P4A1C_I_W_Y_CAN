@@ -74,4 +74,3 @@ Commands as for the back plate (see `../backplate/README.md`) with the project n
 
 - Check on the frame that the FFC still runs straight from the cable groove into J1 (J1 is now
   about 8.9 mm further back than on the keypad) and that the board clears the back plate.
-- No 3D models for J1, J2 and the sockets yet.

@@ -16,7 +16,7 @@ CACHE = os.path.join(HERE, "cache")
 IMG = os.path.join(HERE, "img")
 MODELS = os.path.join(HERE, "models")
 os.makedirs(CACHE, exist_ok=True)
-LOG = open(os.path.join(CACHE, "make_assembly.log"), "w")
+LOG = open(os.path.join(CACHE, "make_assembly%s.log" % ("_step" if os.environ.get("ASSY_STEP") == "1" else "_export" if os.environ.get("ASSY_EXPORT") == "1" else "")), "w")
 KICAD_CLI = os.environ.get("KICAD_CLI", r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe")
 VARIANTS = [v.strip() for v in os.environ.get("ASSY_VARIANTS", "1,2").split(",")]
 # ASSY_EXPORT=1: instead of the drawings, export every part as STL (mm, frame coordinates) into
@@ -32,6 +32,9 @@ ZPCB_KP = 17.5      # back of the keypad PCB
 KP_HDR = ((142.5, 48.0), (143.5, 81.0))   # keypad J3 / J4 centres (keypad PCB coordinates)
 CAN_POS = (133.75, 140.0, 13.49)  # CAN board: frame x = 133.75 - pcb x, y = 140 - pcb y, B side at z 13.49
 # (position of the CAN board under the display cover is schematic: on S1-S4, J2 to FPC4 at the top edge)
+
+RC = 0
+
 
 def log(*a):
     LOG.write(" ".join(str(x) for x in a) + "\n"); LOG.flush()
@@ -72,8 +75,12 @@ def export_pcb_steps():
                      ("kpd", "pcbs/keypad_v3_daughter/JC8012P4A1C_keypad_v3_daughter.kicad_pcb")):
         src = os.path.join(REPO, rel); dst = os.path.join(CACHE, key + ".step")
         if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-            subprocess.run([KICAD_CLI, "pcb", "export", "step", "-o", dst, "--subst-models", "-f", src],
+            tmp = os.path.join(CACHE, "%s_%d_tmp.step" % (key, os.getpid()))
+            subprocess.run([KICAD_CLI, "pcb", "export", "step", "-o", tmp, "--subst-models", "-f", src],
                            cwd=os.path.dirname(src), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if not os.path.exists(tmp) or not os.path.getsize(tmp):
+                raise RuntimeError("KiCad STEP export failed: " + rel)
+            os.replace(tmp, dst)        # never keep an old file after a failed export
         out[key] = dst
     return out
 
@@ -398,8 +405,9 @@ try:
         else:
             render(vn, variant(vn))
 except Exception:
+    RC = 1
     log(traceback.format_exc())
 finally:
-    log("end")
+    log("end" if RC == 0 else "FAILED")
     LOG.close()
-    os._exit(0)
+    os._exit(RC)      # 1 = failed: outputs are old or incomplete, see the log

@@ -39,6 +39,9 @@ cable to the D-Sub and the three USB adapter cables (tied to the frame), back pl
    `img/`. Balloons are placed automatically next to their anchor points.
 3. `ASSY_STEP=1 freecad.exe make_assembly.py` writes the two assembly STEP files.
 
+`make_assembly.py` ends with exit code 1 if something failed (details in `cache/make_assembly*.log`);
+the outputs are then old or incomplete, do not go on with step 2.
+
 ## Models
 
 - `models/JC8012P4A1_envelope.step`: envelope model of the display made from
