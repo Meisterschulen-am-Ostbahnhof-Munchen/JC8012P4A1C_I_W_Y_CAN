@@ -3793,7 +3793,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R"
+		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R_Ring"
 			(at 66.04 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -4103,7 +4103,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R"
+		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R_Ring"
 			(at 30.48 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -5059,7 +5059,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R"
+		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R_Ring"
 			(at 48.26 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -5260,7 +5260,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R"
+		(property "Footprint" "Keypad:A_Wurth_WA-SMSI_9774030151R_Ring"
 			(at 83.82 151.13 0)
 			(hide yes)
 			(show_name no)
