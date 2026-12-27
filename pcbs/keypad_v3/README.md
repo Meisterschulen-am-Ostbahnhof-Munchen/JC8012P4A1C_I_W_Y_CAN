@@ -146,9 +146,10 @@ LED12 or one of LED13-LED17 fails, the LEDs behind it stay dark. The BI tracks r
 - Outline 48 x 150 mm, corner radius 1.5 mm, the same for foil, plexiglass and PCB.
 - Plexiglass (glass clear): 16.3 x 16.3 mm pockets for the keys, dia 6.6 mm holes for the
   spacers H1-H4, a notch 5.8 x 1.45 mm per pocket for the diode, merged with a 3 x 3 mm
-  pocket for the window LED at the outer top corner, and 6 pockets 4.75 x 4.0 mm in the
-  centre strip for the side views and their 100n (C15-C20). Each window LED
-  pocket is extended inwards by 1.4 x 2.9 mm for the 100n of the LED (C3-C14). Every part of the front has at least 0.2 mm clearance to the
+  pocket for the window LED at the outer top corner, and 6 pockets 3.8 x 4.0 mm in the
+  centre strip for the side views and their 100n (C15-C20, centred above the LED). The 100n of the
+  window LEDs (C3-C14) need no pocket of their own: they sit between the diode and the LED,
+  in the top row inside the key pocket. Every part of the front has at least 0.2 mm clearance to the
   pocket walls (keys 0.15 mm), checked against the PCB.
 - Foil: window dia 3 mm, translucent white, centre 8.6 mm beside and 9.6 mm above the key
   centre. Key fields and the grey background printed translucent (no opaque underprint),
@@ -241,8 +242,9 @@ rev26b, WR-WTB rev26c, WR-FPC rev26a, WR-PHD rev26e); only the 3D path points to
 (works from this project and from the daughter board).
 Exception: in the side view LED 1313210530000 the 3D model is turned (rotate -90 0 0, offset 0 0.24 0.5);
 in the Würth file the lens points up instead of to the side. Pads and STEP file are the originals.
-The WL-ICLED footprints carry the Würth silkscreen with the pin 1 mark. H1-H4 have "allow solder
-mask bridges" set on the board, because the Würth pad covers the NPTH of the spacer.
+The WL-ICLED footprints carry the Würth silkscreen with the pin 1 mark. Exception: H1-H4 use `A_Wurth_WA-SMSI_9774030151R_Ring`, a copy of the Würth footprint with the pad
+as a ring 4.1 / 6.0 mm: 0.2 mm clearance to the 3.7 mm hole, so that the manufacturer keeps the hole
+**non-plated**. The solder paste is cut to the ring, everything else is as in the original.
 
 ## Manufacturing
 

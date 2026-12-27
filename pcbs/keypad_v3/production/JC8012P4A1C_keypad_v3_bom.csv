@@ -1,7 +1,7 @@
 "Reference","Qty","Value","Manufacturer","MPN","Footprint","DNP"
 "C3-C20","18","100n","Wurth Elektronik","885012206095","Capacitor_SMD:C_0603_1608Metric",""
 "D1-D12","12","BAT43W","Panjit","BAT43W_R1_00001","Diode_SMD:D_SOD-123",""
-"H1-H4","4","Spacer M2.5 L3","Wurth Elektronik","9774030151R","Keypad:A_Wurth_WA-SMSI_9774030151R",""
+"H1-H4","4","Spacer M2.5 L3","Wurth Elektronik","9774030151R","Keypad:A_Wurth_WA-SMSI_9774030151R_Ring",""
 "J3,J4","2","61030621121","Wurth Elektronik","61030621121","Keypad:J_Wurth_WR-PHD_61030621121",""
 "LED1-LED12","12","1312121320437","Wurth Elektronik","1312121320437","Keypad:U_Wurth_WL-ICLED_1312121320437",""
 "LED13-LED18","6","1313210530000","Wurth Elektronik","1313210530000","Keypad:U_Wurth_WL-ICLED_1313210530000",""
