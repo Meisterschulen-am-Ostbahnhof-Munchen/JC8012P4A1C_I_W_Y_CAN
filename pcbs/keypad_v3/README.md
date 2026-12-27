@@ -156,7 +156,8 @@ LED12 or one of LED13-LED17 fails, the LEDs behind it stay dark. The BI tracks r
   PCB) pushes the foil about 0.4 mm outwards.
 - Drawing for Folika (1:1, A4) and DXF: [docs/folika_keypad_12_2b.pdf](docs/folika_keypad_12_2b.pdf),
   [docs/folika_keypad_12_2b.dxf](docs/folika_keypad_12_2b.dxf), made by `docs/make_folika_2b.py`
-  (PyMuPDF + shapely; the school logo comes from `docs/logo_source_folika_keypad_12.pdf`).
+  (PyMuPDF + shapely; the school logo is [docs/logo_meisterschulen.svg](docs/logo_meisterschulen.svg), in the
+  official colours).
 - Print file, foil only: print image with 2 mm bleed and the cut line as a magenta hairline,
   1:1 on a 58 x 160 mm page, labels and logo as curves (CorelDraw imports it directly):
   [docs/folika_keypad_12_2b_print.svg](docs/folika_keypad_12_2b_print.svg),
