@@ -9,7 +9,7 @@ the FFC needs no 90° fold. J1, J2 and the level shifter sit on a small **daught
 back of the keypad: both boards are assembled from one side only and can be reflowed on a hot plate. Successor of the keypads of variant 2 (12 keys) and 2b (backlight
 with WL-ICLED); the earlier revisions are removed from the repository (git history). KiCad 10 project.
 
-| front (keys, LEDs, all 100n) | back (only the pin headers J3 / J4 for the daughter board) |
+| front (keys, LEDs, all 100n) | back (pin headers J3 / J4 for the daughter board, R3 / R4) |
 |---|---|
 | ![front, iso](docs/keypad_iso.png) | ![back, iso](docs/keypad_iso_back.png) |
 | ![front](docs/keypad_front.png) | ![back](docs/keypad_back.png) |
@@ -36,7 +36,7 @@ described below. Foil and plexiglass files (from variant 2b, unchanged):
   headers J3 (top) and J4 (bottom), Würth WR-PHD 61030621121 (2 x 3, 2.54 mm); the daughter board
   sits on them with two bottom entry sockets 610306243021. The 18 x 100n C3-C20 moved to the front
   (C3-C14 sat on the 3 mm ledge of the frame where the PCB rests), each pad with its own via to the
-  GND / +5V plane. **The keypad is now assembled from the front only, plus J3 / J4 on the back.**
+  GND / +5V plane. **The keypad is now assembled from the front only, plus J3 / J4 and R3 on the back.**
 
 ## J3 / J4 (to the daughter board)
 
@@ -118,7 +118,7 @@ keyboard_btn_config_t cfg = {
 
 ### LED chains
 
-Two chains **in parallel** on the same data line LD0 (5 V, behind U1 and R2):
+Two chains **in parallel** on the same data line LD0 (5 V, behind U1 and R2), with R3 fitted (default):
 
 | chain | LED | index | position |
 |---|---|---|---|
@@ -143,6 +143,17 @@ period 1.2 µs. The chains are told apart by the pause, the 2121 reset earlier t
   reset times (50 µs / 200 µs), so repeat the test on the first new boards.
 - Why not one chain: the 2121 send a 1 with only 0.60 µs HIGH at their output (measured at LED13 DIN),
   the side views need at least 0.75 µs and lost bits. A buffer does not lengthen the pulses.
+
+**Selection with R3 / R4** (0 ohm, 0603, back side above the daughter board; fit one of them, **never both**,
+otherwise U1 and the output of LED18 drive against each other):
+
+| fitted | LED1 gets its data from | frame |
+|---|---|---|
+| **R3** (default) | LD0, chains parallel | side views, 100 µs pause, 2121, as above |
+| R4 (reserve, not fitted) | DOUT of LED18, one chain: LED13-LED18, then LED1-LED12 | side views 6 x 24 bit, 2121 12 x 48 bit without a pause, then at least 300 µs LOW |
+
+R4 is for the case that the pause does not work reliably on the new boards. It is not tested on a real board yet.
+Disadvantage: the side views have no bypass, one failed side view turns off all key windows behind it.
 
 Night: current gain 0-1 and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
 **BI** (bypass input) as in the Würth datasheet: BI of LED2-LED12 is connected to DIN of the LED before it,
@@ -232,7 +243,7 @@ In4.Cu GND planes; signals on F.Cu and B.Cu, only the BI tracks of the LEDs on I
 GND stitching vias about every 10 mm, along the edges and next to signal vias. The GND / +5V vias of the 100n, of the side view LEDs
 and of J3 / J4 are placed in the pads, so the vias **must be epoxy filled and capped** (via-in-pad;
 otherwise solder is drawn into the holes). C3-C14 sit 2.4 mm from the centre of their LED. Front: keys, diodes, LEDs,
-spacers and all 100n (C3-C20). Back: only J3 / J4, the matrix and LED nets are routed to them on
+spacers and all 100n (C3-C20). Back: only J3 / J4 and R3 / R4, the matrix and LED nets are routed to them on
 B.Cu / F.Cu. **Solder mask white** (silkscreen black): the PCB is the reflector behind the plexiglass, white
 gives more and colour neutral light. All parts on the front have their name on the silkscreen, except in the
 centre strip (LED13-LED18, C15-C20), where dark text would disturb the background light. ERC, DRC and schematic parity: no errors.
@@ -248,6 +259,7 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_ibom.html](production/JC8012P4
 | J3, J4 | Würth WR-PHD 61030621121 (SMD pin header 2 x 3, 2.54 mm) |
 | LED1-LED12 | Würth WL-ICLED 1312121320437 (2121, RGB, 12 bit) |
 | LED13-LED18 | Würth WL-ICLED 1313210530000 (side view 3210, RGB) |
+| R3 (R4 not fitted) | 0 ohm 0603, Yageo RC0603JR-070RL, data source of LED1, see LED chains |
 | C3-C20 | 100 nF 0603 Würth 885012206095 |
 
 J1, J2, U1, R1, R2, C1, C2 and the sockets: see [../keypad_v3_daughter](../keypad_v3_daughter).
@@ -266,7 +278,7 @@ as a ring 4.1 / 6.0 mm: 0.2 mm clearance to the 3.7 mm hole, so that the manufac
 
 Gerber and drill files: `production/JC8012P4A1C_keypad_v3_gerber.zip` (6 layers, 1.6 mm,
 **solder mask white**, via covering "Epoxy Filled & Capped").
-Assembly: front (keys, diodes, LEDs, 100n, spacers), then J3 / J4 on the back (SMD, easy to
+Assembly: front (keys, diodes, LEDs, 100n, spacers), then J3 / J4 and R3 (not R4) on the back (SMD, easy to
 solder by hand). Commands as for the back plate (see `../backplate/README.md`) with the project
 name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu`.
 

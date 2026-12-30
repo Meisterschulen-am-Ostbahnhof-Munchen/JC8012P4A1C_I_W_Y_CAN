@@ -1846,7 +1846,7 @@
 		)
 		(uuid "894e440b-868e-40fb-93c6-a0b455ef226c")
 	)
-	(text "2 Ketten parallel an LD0. Kette 1: LED1-LED6 = F7-F12 (linke Reihe, oben -> unten), LED7-LED12 = F6-F1 (rechte Reihe, unten -> oben)."
+	(text "2 Ketten, mit R3 parallel an LD0. Kette 1: LED1-LED6 = F7-F12 (linke Reihe, oben -> unten), LED7-LED12 = F6-F1 (rechte Reihe, unten -> oben)."
 		(exclude_from_sim no)
 		(at 25.40 50.80 0)
 		(effects
@@ -2301,29 +2301,15 @@
 			)
 		)
 	)
-	(global_label "LD0"
-		(shape input)
+	(label "LD_K1"
 		(at 29.21 107.95 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "51919cff-a52b-485b-8fe9-8e66e3eede43")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 29.21 107.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		)
+		(uuid "6ab19131-c53a-42b2-83db-2bd353c8c12a")
 	)
 	(text "F7"
 		(exclude_from_sim no)
@@ -2950,29 +2936,15 @@
 		)
 		(uuid "337b26b8-ed9e-45e0-a9d9-e53a67bf6e72")
 	)
-	(global_label "LD0"
-		(shape input)
+	(label "LD_K1"
 		(at 72.39 111.76 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "f7de14a0-9dc5-4621-a48a-71332ae31a9c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 72.39 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		)
+		(uuid "658d1413-9bf0-4a42-9aa4-0dbb39b25e18")
 	)
 	(label "LD1"
 		(at 72.39 107.95 180)
@@ -13013,9 +12985,305 @@
 			)
 		)
 	)
-	(no_connect
-		(at 262.89 180.34)
-		(uuid "cb9ab76a-e1d9-4606-a4d6-94c3fd1597d3")
+	(label "LD18"
+		(at 262.89 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e79a3feb-fef2-406c-9d75-38040b0a39a1")
+	)
+	(global_label "LD0"
+		(shape input)
+		(at 97.79 78.74 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e78560d5-6d57-4481-8e74-e09ab63926cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 97.79 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 78.74 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c3000000-0000-4000-8000-0000000000a3")
+		(property "Reference" "R3"
+			(at 101.6 76.2 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 101.6 81.28 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper: LED chains parallel (default)"
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603JR-070RL"
+			(at 101.6 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4c11efc3-ca74-49bf-8e53-2975cc16d7ad")
+		)
+		(pin "2"
+			(uuid "97fe445d-a9ba-46d9-b869-40dffe6dddb3")
+		)
+		(instances
+			(project "JC8012P4A1C_keypad_v3"
+				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 88.9 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "c3000000-0000-4000-8000-0000000000a4")
+		(property "Reference" "R4"
+			(at 101.6 86.36 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 101.6 91.44 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 101.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Jumper: side views first (reserve, not fitted)"
+			(at 101.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 101.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603JR-070RL"
+			(at 101.6 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b239b312-daf3-4e74-b954-b323c1fabd04")
+		)
+		(pin "2"
+			(uuid "94df16b1-2405-4dc6-a5f6-10f1d01a7a26")
+		)
+		(instances
+			(project "JC8012P4A1C_keypad_v3"
+				(path "/3d717ebe-2c48-4d74-a932-f01128cae071/e3000000-0000-0000-0000-000000000003"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LD_K1"
+		(at 105.41 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "963b31a2-1d9e-4c32-8631-aa46aa0010ff")
+	)
+	(label "LD18"
+		(at 97.79 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "49b54e60-bf41-4921-9987-10ad99f93eed")
+	)
+	(label "LD_K1"
+		(at 105.41 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "918e15ca-e5e6-4934-98bd-c0a25fd47f94")
+	)
+	(text "Umschaltung LED-Daten: NUR R3 ODER NUR R4 bestücken, nie beide."
+		(exclude_from_sim no)
+		(at 83.82 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2623bcb9-3c83-4a0d-b694-30def2ce863b")
+	)
+	(text "R3 (Standard): beide Ketten parallel an LD0, Pause 100 µs zwischen den Daten"
+		(exclude_from_sim no)
+		(at 121.92 79.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "564823eb-0cb3-4b3c-87b9-d7ab5c9f882d")
+	)
+	(text "R4 (Reserve, nicht bestückt): eine Kette, erst LED13-LED18, dann LED1-LED12"
+		(exclude_from_sim no)
+		(at 121.92 89.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4638afdb-cc1d-45b8-8ae3-a367872b31e2")
 	)
 	(embedded_fonts no)
 )

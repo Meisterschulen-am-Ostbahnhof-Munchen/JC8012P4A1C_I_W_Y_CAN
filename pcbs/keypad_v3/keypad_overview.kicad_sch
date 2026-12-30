@@ -423,7 +423,7 @@
 		)
 		(uuid "9ad43116-2d34-4567-9fc6-24dcbc03daf0")
 	)
-	(text "• Taster, Dioden, LEDs, 100n, H1–H4 vorne (F), nur J3 / J4 hinten (B)"
+	(text "• Taster, Dioden, LEDs, 100n, H1–H4 vorne (F), J3 / J4 und R3 / R4 hinten (B)"
 		(exclude_from_sim no)
 		(at 159.5 141 0)
 		(effects

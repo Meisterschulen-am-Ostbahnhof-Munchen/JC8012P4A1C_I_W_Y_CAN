@@ -5,4 +5,6 @@
 "J3,J4","2","61030621121","Wurth Elektronik","61030621121","Keypad:J_Wurth_WR-PHD_61030621121",""
 "LED1-LED12","12","1312121320437","Wurth Elektronik","1312121320437","Keypad:U_Wurth_WL-ICLED_1312121320437",""
 "LED13-LED18","6","1313210530000","Wurth Elektronik","1313210530000","Keypad:U_Wurth_WL-ICLED_1313210530000",""
+"R3","1","0R","Yageo","RC0603JR-070RL","Resistor_SMD:R_0603_1608Metric",""
+"R4","1","0R","Yageo","RC0603JR-070RL","Resistor_SMD:R_0603_1608Metric","Nicht bestücken"
 "S1-S12","12","430162043826","Wurth Elektronik","430162043826","Keypad:SW_Wurth_WS-TASV_430162043826",""
