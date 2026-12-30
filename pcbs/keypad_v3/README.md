@@ -193,8 +193,8 @@ The LED data (GPIO45) is in the VO4 domain as well: at 1.8 V U1 does not see a h
 
 ## J2 (5 V from the CAN board v3, on the daughter board)
 
-Würth WR-WTB 653104131822 (4 pin, 1.25 mm, SMT horizontal) on the daughter board below J1,
-centre y = 78.9, opening towards the display edge like J1. Same pinout as J3 of the CAN board:
+Würth WR-WTB 653104131822 (4 pin, 1.25 mm, SMT horizontal) on the daughter board below J4,
+centre y = 92.2, opening towards the display edge like J1. Same pinout as J3 of the CAN board:
 
 | Pin | Signal |
 |---|---|
@@ -207,7 +207,7 @@ pre-crimped wires as the 5 V cable of the display, only the length differs. Pins
 on purpose: plugged into CN2 of the display by mistake, the cable still only carries 5 V/GND
 (CN2 pins 2/3 are UART0). The 2 wires run together with the FFC through the groove.
 
-The front of J2 is 5.3 mm away from the wall of the keypad chamber, room for the plug.
+The front of J2 is 11 mm away from the wall of the keypad chamber, room for the plug.
 
 ## PCB
 
@@ -256,10 +256,10 @@ name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,In3.Cu,In
 
 ## Open points
 
-- J1 now sits about 8.9 mm further back (on the daughter board): check on the frame that the FFC
-  still comes straight from the cable groove into J1 and that the daughter board clears the back plate.
-- FFC from FPC3 to J1: 152 mm or 200 mm (2026-12-22, exact length is being measured on the
-  test assembly); type (contacts on the same or opposite sides) still to be checked; pin 1 must end on pin 1 (pin 1 of J1 is at the end towards J2).
+- J1 now sits 4.1 mm further back (on the daughter board): check on the real frame that the FFC
+  runs well from the cable groove into J1.
+- ~~FFC from FPC3 to J1~~: Würth 687714200002, 200 mm, type 2 (contacts on opposite sides), pin 1 to pin 1; measured on
+  the real part (2026-12-30), 152 mm is just too short. Type 2 because the cable is folded once by 90°: the fold swaps top and bottom.
 - No 3D models for J3 / J4 and the sockets yet.
 - Check on the real frame that the J2 plug and the 2 wires fit between J2 and the chamber wall.
 - Firmware: new pins, VO4 at 3.3 V, RMT encoder for the mixed chain (48 bit / 24 bit).
