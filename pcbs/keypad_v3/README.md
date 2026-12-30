@@ -133,12 +133,18 @@ period 1.2 µs. The chains are told apart by the pause, the 2121 reset earlier t
 
 1. side views: 6 x 24 bit
 2. **100 µs LOW**: the 2121 reset, the side views do not
-3. 2121: 12 x 48 bit (the side views are full and only pass these bits on)
-4. at least 300 µs LOW: both take over their data
+3. LED1-LED3 only, with their right values: 3 x 48 bit (the side views are full and only pass these bits on)
+4. **100 µs LOW**: LED1-LED3 take over their values
+5. all 2121: 12 x 48 bit
+6. at least 300 µs LOW: all take over their data
 
-- The pause has to be a LOW symbol inside the same RMT transmission, not a software delay.
-- Send only when something changes: LED1-LED3 show wrong values for less than 1 ms per update.
-- Measured on one converted board of the previous version (2026-12-30): pause 50-160 µs correct; at 40 µs
+- The pauses have to be LOW symbols inside the same RMT transmission, not software delays.
+- Steps 3 and 4 are against flicker: LED1-LED3 (F7-F9) take in the side view data of step 1 and show wrong
+  values until step 4, about 0.3 ms (calculated). Without steps 3 and 4 it is about 0.8 ms, visible when the
+  brightness changes. With them no flicker was visible on the converted board and
+  all 6 side views stayed right (2026-12-30).
+- Send only when something changes.
+- Measured on one converted board of the previous version (2026-12-30), with one pause (without steps 3 and 4): 50-160 µs correct; at 40 µs
   a 2121 does not reset, at 200 µs the last side views do. The datasheets only give minimum
   reset times (50 µs / 200 µs), so repeat the test on the first new boards.
 - Why not one chain: the 2121 send a 1 with only 0.60 µs HIGH at their output (measured at LED13 DIN),
@@ -149,13 +155,15 @@ otherwise U1 and the output of LED18 drive against each other):
 
 | fitted | LED1 gets its data from | frame |
 |---|---|---|
-| **R3** (default) | LD0, chains parallel | side views, 100 µs pause, 2121, as above |
+| **R3** (default) | LD0, chains parallel | 6 steps as above |
 | R4 (reserve, not fitted) | DOUT of LED18, one chain: LED13-LED18, then LED1-LED12 | side views 6 x 24 bit, 2121 12 x 48 bit without a pause, then at least 300 µs LOW |
 
 R4 is for the case that the pause does not work reliably on the new boards. It is not tested on a real board yet.
 Disadvantage: the side views have no bypass, one failed side view turns off all key windows behind it.
 
 Night: current gain 0-1 and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
+Checked by eye on the converted board (2026-12-30): all 18 LEDs light evenly in white even at the smallest
+steps (2121 gain 0, PWM 1; side views 1 of 255).
 **BI** (bypass input) as in the Würth datasheet: BI of LED2-LED12 is connected to DIN of the LED before it,
 BI of LED1 to GND. If one of LED1-LED11 fails, the chain goes on behind it. The side views have no BI: if
 one of LED13-LED17 fails, the side views behind it stay dark, the key windows are not affected.
@@ -236,6 +244,17 @@ on purpose: plugged into CN2 of the display by mistake, the cable still only car
 
 The front of J2 is 11 mm away from the wall of the keypad chamber, room for the plug.
 
+**Current:** J2 is rated 1 A per contact (Würth datasheet) and +5V uses one contact. Supply current at J2 of one
+converted board of the previous version, all 18 LEDs full white (2121 PWM 4095, side views 255), 2026-12-30:
+
+| 2121 current gain | current | |
+|---|---|---|
+| 7 | 0.49 A | measured |
+| 15 (maximum) | about 0.85 A | extrapolated |
+
+Recommendation for the firmware: gain 7 at most, set the brightness with the PWM.
+All LEDs off: 6.5 mA. The 6 side views at full white take about 0.09 A of the total (extrapolated).
+
 ## PCB
 
 48 x 150 mm, 1.6 mm, **6 layers**, same stack as the CAN board: In1.Cu GND, In2.Cu +5V, In3.Cu GND,
@@ -290,5 +309,5 @@ name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,In3.Cu,In
   the real part (2026-12-30), 152 mm is just too short. Type 2 because the cable is folded once by 90°: the fold swaps top and bottom.
 - No 3D models for J3 / J4 and the sockets yet.
 - Check on the real frame that the J2 plug and the 2 wires fit between J2 and the chamber wall.
-- Firmware: new pins, VO4 at 3.3 V, RMT frame for the two parallel chains (side views, 100 µs pause, 2121).
+- Firmware: new pins, VO4 at 3.3 V, RMT frame for the two parallel chains (6 steps, see LED chains), current gain 7 at most (recommendation, see J2).
 - Repeat the pause test (30-200 µs) on the first new boards, warm as well.
