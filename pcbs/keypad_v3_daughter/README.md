@@ -17,7 +17,7 @@ Schematic: [docs/JC8012P4A1C_keypad_v3_daughter_schematic.pdf](docs/JC8012P4A1C_
 
 Two Würth WR-PHD **610306243021** SMD sockets 2 x 3, 2.54 mm, **bottom entry**: the pins of the
 keypad headers J3 / J4 (61030621121) come through the 1.1 mm holes of the daughter board from
-below into the sockets on the top side. J3 at the top end, J4 at the bottom end of the board,
+below into the sockets on the top side. J3 at the top end, J4 above J2 at the lower end of the board,
 about 33 mm apart, which gives a stable seat. Stack about 8.9 mm (header insulator 2.54 mm +
 PCB 1.6 mm + socket 4.7 mm), 18 mm are free behind the keypad.
 
@@ -33,9 +33,10 @@ PCB 1.6 mm + socket 4.7 mm), 18 mm are free behind the keypad.
 ## J1, J2, U1
 
 - **J1** Würth WR-FPC 68711414522 (14 pin, 0.5 mm, bottom contact), opening towards the display
-  edge, at the same height (y = 62.5 in keypad coordinates) as before under the cable groove
-  of the frame. LED data on pin 3 (GPIO45) next to GND on pin 2, OUT0 on pin 10 (GPIO2), see [../keypad_v3/README.md](../keypad_v3/README.md#j1--fpc3-extend1-on-the-daughter-board).
+  edge, at the same place (x = 141.9, y = 62.5 in keypad coordinates) as on the first v3 keypad, under the
+  cable groove of the frame. 11 mm free between J1 and the wall of the keypad chamber, room to bend the FFC. LED data on pin 3 (GPIO45) next to GND on pin 2, OUT0 on pin 10 (GPIO2), see [../keypad_v3/README.md](../keypad_v3/README.md#j1--fpc3-extend1-on-the-daughter-board).
 - **J2** Würth WR-WTB 653104131822 (4 pin, 1.25 mm): pin 1 +5V, pin 4 GND, pins 2 / 3 free.
+  Below J4 (centre y = 92.2), also 11 mm in front of the chamber wall, room for the plug and the wires.
 - **U1** SN74AHCT1G125 lifts the LED data (GPIO45, 3.3 V) to 5 V, R1 100k pull-down keeps the chain
   dark without data, R2 33 R in series to LED1 (over J3 pin 5). C1 10 µF, C2 100 nF.
 - **C3** 220 pF NP0 0603 (Würth 885012006010) from the LED data input of U1 to GND: filter at the
@@ -44,9 +45,9 @@ PCB 1.6 mm + socket 4.7 mm), 18 mm are free behind the keypad.
 
 ## PCB
 
-21 x 43 mm, 1.6 mm, 2 layers, GND zone on both sides, stitched with
+21 x 56.5 mm, 1.6 mm, 2 layers, GND zone on both sides, stitched with
 GND vias about every 5 mm. In keypad coordinates the board covers
-x 129.5-150.5 / y 43-86 (it is mirrored: the top side of the daughter board faces away from the
+x 129.5-150.5 / y 43-99.5 (it is mirrored: the top side of the daughter board faces away from the
 keypad). ERC, DRC and schematic parity: no errors.
 
 ## Parts
@@ -64,6 +65,7 @@ interactive BOM [production/JC8012P4A1C_keypad_v3_daughter_ibom.html](production
 | R2 | 33 R 0603 Yageo RC0603FR-0733RL |
 | C1 | 10 µF 50 V 1210 Würth 885012209073 |
 | C2 | 100 nF 0603 Würth 885012206095 |
+| C3 | 220 pF NP0 0603 Würth 885012006010 |
 
 ## Manufacturing
 
@@ -73,5 +75,6 @@ Commands as for the back plate (see `../backplate/README.md`) with the project n
 
 ## Open points
 
-- Check on the frame that the FFC still runs straight from the cable groove into J1 (J1 is now
-  about 8.9 mm further back than on the keypad) and that the board clears the back plate.
+- Check on the real frame that the FFC runs well from the cable groove into J1. J1 sits 4.1 mm further back
+  than on the first v3 keypad (header insulator 2.54 mm + PCB 1.6 mm). In the 3D model nothing touches: 0.8 mm
+  between the board and the chamber wall.
