@@ -94,8 +94,17 @@ USB-C plugs of the display board stay in while the cover is mounted):
 
 ![cover mounted with the USB-C cables plugged in](docs/cover_usb_plugged.jpg)
 
-Cutout: depth = full height of the side wall (see 1.). Still open: width (distance
-between the two saw cuts) and position (distance of the first cut from a corner of the cover).
+Cutout: depth = full height of the side wall (see 1.). Position on the long side of the cover that
+faces the D-Sub, measured on the test assembly with a folding rule (2026-12-30, about ±1 mm):
+
+| measured from the end of the cover with the USB-C cables | mm |
+|---|---|
+| first saw cut | 62 |
+| second saw cut | 82 |
+| **width of the cutout** | **20** |
+| rest up to the other end of the cover (speaker side), for checking | about 54 |
+
+![position of the cutout, folding rule at the USB-C end of the cover](docs/cover_cutout_ruler.jpg)
 
 | cutout above J1 / IDC socket | edge of the cover, outside |
 |---|---|
