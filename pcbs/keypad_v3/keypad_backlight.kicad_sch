@@ -1846,7 +1846,7 @@
 		)
 		(uuid "894e440b-868e-40fb-93c6-a0b455ef226c")
 	)
-	(text "Kette: LED1-LED6 = F7-F12 (linke Reihe, oben -> unten), LED7-LED12 = F6-F1 (rechte Reihe, unten -> oben),"
+	(text "2 Ketten parallel an LD0. Kette 1: LED1-LED6 = F7-F12 (linke Reihe, oben -> unten), LED7-LED12 = F6-F1 (rechte Reihe, unten -> oben)."
 		(exclude_from_sim no)
 		(at 25.40 50.80 0)
 		(effects
@@ -1857,7 +1857,7 @@
 		)
 		(uuid "0d0c4c73-8846-4d30-bb2e-374cbe77bac1")
 	)
-	(text "LED13-LED18 = Hintergrund (Side View in der Plexiglasplatte). BI (Bypass) von LED2-LED12 liegt am DIN der LED davor: fällt eine aus, läuft die Kette weiter. LED1: BI auf GND."
+	(text "Kette 2: LED13-LED18 = Hintergrund (Side View). BI (Bypass) von LED2-LED12 liegt am DIN der LED davor: fällt eine aus, läuft die Kette weiter. LED1: BI auf GND."
 		(exclude_from_sim no)
 		(at 25.40 53.34 0)
 		(effects
@@ -9404,15 +9404,9 @@
 			)
 		)
 	)
-	(label "LD12"
-		(at 262.89 144.78 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "99d7f526-b278-4c39-8646-766b4dbc7f4a")
+	(no_connect
+		(at 262.89 144.78)
+		(uuid "274a1aef-ee3e-4a64-8475-cdcf20c27121")
 	)
 	(label "LD10"
 		(at 245.11 147.32 180)
@@ -9976,15 +9970,29 @@
 			)
 		)
 	)
-	(label "LD12"
+	(global_label "LD0"
+		(shape input)
 		(at 29.21 180.34 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify right)
 		)
-		(uuid "c404cd34-823d-4700-9c51-933877e72783")
+		(uuid "963dc6f8-d0a9-44f5-9e92-2aa7d5f92ba0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 29.21 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		)
 	)
 	(text "Hintergrund"
 		(exclude_from_sim no)

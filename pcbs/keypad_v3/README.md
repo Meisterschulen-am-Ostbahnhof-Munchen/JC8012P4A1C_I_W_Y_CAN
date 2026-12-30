@@ -113,26 +113,42 @@ keyboard_btn_config_t cfg = {
     .ticks_interval = 500,
     .enable_power_save = false,
 };
-// LED chain: RMT on GPIO45 (encoder below)
+// LED chains: RMT on GPIO45 (frame below)
 ```
 
-### LED chain
+### LED chains
 
-| LED | index | position |
-|---|---|---|
-| LED1-LED6 | 0-5 | windows of F7-F12 (left column, top to bottom) |
-| LED7-LED12 | 6-11 | windows of F6-F1 (right column, bottom to top) |
-| LED13-LED18 | 12-17 | background, side views in the centre strip, top to bottom |
+Two chains **in parallel** on the same data line LD0 (5 V, behind U1 and R2):
 
-The 2121 take 48 bit per LED (per colour 4 bit current + 12 bit PWM), the side views
-24 bit (8 bit per colour, like WS2812). Both use the same bit timing (T0H 0.3 µs,
-T1H 0.9 µs, period 1.2 µs). The chain therefore needs its own encoder (RMT) instead of
-the stock `led_strip` component: 12 x 48 bit, then 6 x 24 bit, then the reset
-(at least 200 µs, the side views need it; the 2121 need 50 µs). Night: current gain 0-1
-and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
+| chain | LED | index | position |
+|---|---|---|---|
+| 1, 2121, 48 bit | LED1-LED6 | 0-5 | windows of F7-F12 (left column, top to bottom) |
+| 1, 2121, 48 bit | LED7-LED12 | 6-11 | windows of F6-F1 (right column, bottom to top) |
+| 2, side view, 24 bit | LED13-LED18 | 0-5 | background, side views in the centre strip, top to bottom |
+
+The 2121 take 48 bit per LED (R, G, B, per colour 4 bit current + 12 bit PWM), the side views
+24 bit (G, R, B, 8 bit per colour, like WS2812). Same bit timing for both: T0H 0.3 µs, T1H 0.9 µs,
+period 1.2 µs. The chains are told apart by the pause, the 2121 reset earlier than the side views.
+**One RMT transmission per update:**
+
+1. side views: 6 x 24 bit
+2. **100 µs LOW**: the 2121 reset, the side views do not
+3. 2121: 12 x 48 bit (the side views are full and only pass these bits on)
+4. at least 300 µs LOW: both take over their data
+
+- The pause has to be a LOW symbol inside the same RMT transmission, not a software delay.
+- Send only when something changes: LED1-LED3 show wrong values for less than 1 ms per update.
+- Measured on one converted board of the previous version (2026-12-30): pause 50-160 µs correct; at 40 µs
+  a 2121 does not reset, at 200 µs the last side views do. The datasheets only give minimum
+  reset times (50 µs / 200 µs), so repeat the test on the first new boards.
+- Why not one chain: the 2121 send a 1 with only 0.60 µs HIGH at their output (measured at LED13 DIN),
+  the side views need at least 0.75 µs and lost bits. A buffer does not lengthen the pulses.
+
+Night: current gain 0-1 and PWM a few counts of 4095 for the windows, the side views on 1-3 of 255.
 **BI** (bypass input) as in the Würth datasheet: BI of LED2-LED12 is connected to DIN of the LED before it,
 BI of LED1 to GND. If one of LED1-LED11 fails, the chain goes on behind it. The side views have no BI: if
-LED12 or one of LED13-LED17 fails, the LEDs behind it stay dark. The BI tracks run on In3.Cu.
+one of LED13-LED17 fails, the side views behind it stay dark, the key windows are not affected.
+The BI tracks run on In3.Cu.
 
 ## Sandwich, plexiglass and foil
 
@@ -262,4 +278,5 @@ name `JC8012P4A1C_keypad_v3` and the copper layers `F.Cu,In1.Cu,In2.Cu,In3.Cu,In
   the real part (2026-12-30), 152 mm is just too short. Type 2 because the cable is folded once by 90°: the fold swaps top and bottom.
 - No 3D models for J3 / J4 and the sockets yet.
 - Check on the real frame that the J2 plug and the 2 wires fit between J2 and the chamber wall.
-- Firmware: new pins, VO4 at 3.3 V, RMT encoder for the mixed chain (48 bit / 24 bit).
+- Firmware: new pins, VO4 at 3.3 V, RMT frame for the two parallel chains (side views, 100 µs pause, 2121).
+- Repeat the pause test (30-200 µs) on the first new boards, warm as well.
